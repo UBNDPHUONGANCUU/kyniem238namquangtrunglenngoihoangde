@@ -1,912 +1,1392 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hệ Thống Xử Lý Hues - Phường An Cựu</title>
-    <!-- Tailwind CSS CDN -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỷ Niệm 238 Năm Nguyễn Huệ Lên Ngôi Hoàng Đế Tại Núi Bân | UBND Phường An Cựu - TP. Huế</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Playfair Display & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        hues: {
-                            50: '#eef8ff',
-                            100: '#d8f0ff',
-                            500: '#0084ff',
-                            600: '#0062cc',
-                            700: '#004ca3',
-                            800: '#00377a',
-                            900: '#002554',
+                        tayson: {
+                            red: '#9B1B1B',
+                            crimson: '#B91C1C',
+                            dark: '#5C0B0B',
+                            gold: '#D97706',
+                            amber: '#F59E0B',
+                            lightgold: '#FEF3C7',
+                            paper: '#FDFBF7',
+                            parchment: '#F5EFE2',
+                            forest: '#1E4620',
+                            leaf: '#2D6A32'
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "radial-gradient(circle at 50% 35%, rgba(217, 119, 6, 0.22) 0%, rgba(155, 27, 27, 0.92) 65%, rgba(75, 8, 8, 0.98) 100%)",
                     }
                 }
             }
         }
     </script>
+
     <style>
+        /* Custom Patterns & Animations */
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            -webkit-tap-highlight-color: transparent;
+            background-color: #FDFBF7;
+            color: #291D18;
+            overflow-x: hidden;
         }
-        .gradient-header {
-            background: linear-gradient(135deg, #00377a 0%, #004ca3 50%, #0062cc 100%);
+
+        /* Trống Đồng Subtle Watermark */
+        .dong-son-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D97706' stroke-width='0.7' stroke-opacity='0.14'%3E%3Ccircle cx='60' cy='60' r='55'/%3E%3Ccircle cx='60' cy='60' r='44' stroke-dasharray='4 4'/%3E%3Ccircle cx='60' cy='60' r='32'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Cpath d='M60 5 L64 44 L115 60 L64 76 L60 115 L56 76 L5 60 L56 44 Z'/%3E%3C/g%3E%3C/svg%3E");
         }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
+
+        /* Imperial Scroll / Giấy Dó Frame */
+        .imperial-border {
+            border: 2px solid #D97706;
+            box-shadow: 0 0 0 4px #FDFBF7, 0 0 0 6px rgba(155, 27, 27, 0.35);
         }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
+
+        /* Slow Spin for Sunburst / Bronze Drum */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+        .animate-spin-slow {
+            animation: slowSpin 65s linear infinite;
+        }
+
+        /* Flag Wave */
+        @keyframes flagWave {
+            0%, 100% { transform: skewY(0deg) scaleX(1); }
+            50% { transform: skewY(1.5deg) scaleX(0.98); }
+        }
+        .animate-flag {
+            animation: flagWave 4s ease-in-out infinite;
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5EFE2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9B1B1B;
             border-radius: 4px;
         }
-        .table-row-hover:hover {
-            background-color: #f1f5f9;
-        }
-        .urgent-row {
-            background-color: #fef2f2 !important;
-        }
-        .urgent-row:hover {
-            background-color: #ffe4e6 !important;
-        }
-        @keyframes pulse-red {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.85; transform: scale(0.98); }
-        }
-        .animate-pulse-red {
-            animation: pulse-red 1.8s infinite;
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97706;
         }
     </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden text-slate-800">
+<body class="font-sans antialiased selection:bg-tayson-red selection:text-amber-100">
 
-    <!-- HEADER BANNER -->
-    <header class="gradient-header text-white shadow-xl z-30 flex-none border-b border-blue-300/30">
-        <div class="px-3 py-2 flex items-center justify-between gap-2">
-            
-            <!-- Left Branding & Mobile Toggle -->
-            <div class="flex items-center space-x-2 md:space-x-3">
-                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-white/10 text-white hover:bg-white/20 focus:outline-none">
-                    <i class="fa-solid fa-bars text-lg"></i>
-                </button>
-
-                <div class="relative group flex-none">
-                    <img src="https://lh3.googleusercontent.com/d/1X3q7Xo5J0L8n8Y7n6q9-9Z-9Z9Z9Z9Z9=w200" 
-                         alt="Logo Phường An Cựu" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/100x100/004ca3/ffffff?text=HUE-S';"
-                         class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-yellow-400 object-cover shadow-lg bg-white p-0.5" />
-                </div>
-                
-                <div>
-                    <h1 class="text-sm md:text-lg font-black tracking-wide uppercase flex items-center gap-1.5">
-                        HỆ THỐNG XỬ LÝ <span class="bg-yellow-400 text-blue-950 text-[10px] md:text-xs px-2 py-0.5 rounded font-black shadow-sm tracking-normal">HUES</span>
-                    </h1>
-                    <p class="text-[10px] md:text-xs text-yellow-200 font-bold tracking-wide flex items-center gap-1">
-                        <i class="fa-solid fa-building-flag"></i>
-                        <span class="truncate">TRUNG TÂM DVSNC PHƯỜNG AN CỰU</span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Middle Quick Actions -->
-            <div class="hidden sm:flex items-center space-x-2 text-xs">
-                <button onclick="openAddModal()" class="bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-black px-3 py-1.5 rounded-xl shadow-md transition transform active:scale-95 flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-plus text-sm"></i>
-                    <span>TẠO PHẢN ÁNH MỚI</span>
-                </button>
-
-                <a href="https://zalo.me/0562242242" target="_blank" rel="noopener noreferrer" 
-                   class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold px-3 py-1.5 rounded-xl shadow-md transition transform active:scale-95 flex items-center gap-2 border border-emerald-300/40">
-                    <i class="fa-solid fa-paper-plane text-yellow-200 text-sm"></i>
-                    <span>Zalo (0562242242)</span>
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-tayson-dark/95 backdrop-blur-md border-b border-amber-500/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand / Organizer -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-md flex-shrink-0 group-hover:scale-105 transition">
+                        <div class="w-full h-full rounded-full bg-tayson-red flex items-center justify-center text-amber-300">
+                            <!-- Imperial Crest SVG -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" fill-opacity="0.25"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-amber-300">UBND Phường An Cựu • TP. Huế</span>
+                        <span class="block font-serif font-bold text-sm sm:text-base md:text-lg text-white tracking-wide">NÚI BÂN – HÀO KHÍ TÂY SƠN</span>
+                    </div>
                 </a>
-            </div>
 
-            <!-- Right User Info -->
-            <div class="flex items-center space-x-2 text-xs">
-                <button onclick="openAddModal()" class="sm:hidden bg-yellow-400 text-blue-950 font-black p-2 rounded-lg text-xs flex items-center justify-center">
-                    <i class="fa-solid fa-plus text-sm"></i>
-                </button>
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-amber-50">
+                    <a href="#lich-su" class="hover:text-amber-400 transition py-2">Dấu Ấn Lịch Sử</a>
+                    <a href="#lich-trinh" class="hover:text-amber-400 transition py-2">Lịch Trình 01–03/01</a>
+                    <a href="#so-do" class="hover:text-amber-400 transition py-2">Sơ Đồ & Trải Nghiệm</a>
+                    <a href="#co-nguoi" class="hover:text-amber-400 transition py-2">Hội Thi Cờ Người</a>
+                    <a href="#giay-moi" class="hover:text-amber-400 transition py-2">Giấy Mời & Chỉ Dẫn</a>
+                </nav>
 
-                <div id="authorNavInfo" class="bg-blue-950/60 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-white/20 text-blue-100 flex items-center gap-2 shadow-inner">
-                    <span id="displayUserName" class="font-bold text-white flex items-center gap-1 text-[11px] md:text-xs">
-                        <i class="fa-solid fa-user-shield text-emerald-400"></i>
-                        <span class="hidden md:inline">Quản lý:</span> Trần Anh Khoa
-                    </span>
+                <!-- CTA & Mobile Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#dang-ky" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-tayson-dark font-bold text-xs md:text-sm shadow-md transition transform hover:-translate-y-0.5">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        <span>Đăng Ký Tham Dự</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2 rounded-lg text-amber-200 hover:bg-tayson-red/60 transition">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
                 </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-tayson-dark border-t border-amber-500/20 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+            <a href="#lich-su" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Dấu Ấn Lịch Sử Núi Bân</a>
+            <a href="#lich-trinh" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Lịch Trình Lễ Hội (01–03/01/2027)</a>
+            <a href="#so-do" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Sơ Đồ 6 Phân Khu & 11 Trải Nghiệm</a>
+            <a href="#co-nguoi" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Thi Đấu Cờ Người (Đội Xanh vs Đội Đỏ)</a>
+            <a href="#giay-moi" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Giấy Mời Điện Tử & Chỉ Dẫn</a>
+            <div class="pt-2">
+                <a href="#dang-ky" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-amber-500 text-tayson-dark font-bold text-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Đăng Ký Check-in Đầu Năm
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- MAIN WORKSPACE -->
-    <div class="flex flex-1 overflow-hidden relative">
+    <!-- ==================== 1. HERO BANNER HÀO HÙNG ==================== -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-tayson-dark text-white">
+        <!-- Rich Gradient & Bronze Drum SVG Backdrop -->
+        <div class="absolute inset-0 bg-hero-pattern z-0"></div>
         
-        <!-- SIDEBAR BACKDROP (For Mobile) -->
-        <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+        <!-- Giant Rotating Bronze Drum Motif -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15 z-0">
+            <svg class="w-[750px] h-[750px] md:w-[980px] md:h-[980px] animate-spin-slow text-amber-400" viewBox="0 0 400 400" fill="none" stroke="currentColor">
+                <circle cx="200" cy="200" r="192" stroke-width="2"/>
+                <circle cx="200" cy="200" r="175" stroke-width="1" stroke-dasharray="6 4"/>
+                <circle cx="200" cy="200" r="150" stroke-width="2"/>
+                <circle cx="200" cy="200" r="120" stroke-width="1.5" stroke-dasharray="3 5"/>
+                <circle cx="200" cy="200" r="85" stroke-width="2"/>
+                <circle cx="200" cy="200" r="42" stroke-width="2"/>
+                <!-- 16-point Dong Son Sun -->
+                <path d="M200 10 L212 145 L334 66 L248 175 L390 200 L248 225 L334 334 L212 255 L200 390 L188 255 L66 334 L152 225 L10 200 L152 175 L66 66 L188 145 Z" stroke-width="1.2" fill="currentColor" fill-opacity="0.08"/>
+            </svg>
+        </div>
 
-        <!-- SIDEBAR -->
-        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 w-64 bg-white border-r border-slate-200 flex flex-col z-40 transition-transform transform -translate-x-full lg:translate-x-0 shadow-lg lg:shadow-none">
-            <div class="p-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Danh Mục Phản Ánh</span>
-                <span class="bg-blue-100 text-blue-800 text-[10px] px-2 py-0.5 rounded-full font-black">An Cựu</span>
+        <!-- Decorative Tay Son Pennant Flags (Left & Right on Desktop) -->
+        <div class="hidden xl:block absolute left-8 top-28 z-10 animate-flag opacity-90">
+            <svg width="90" height="320" viewBox="0 0 90 320">
+                <rect x="8" y="0" width="5" height="320" rx="2" fill="#F59E0B"/>
+                <circle cx="10.5" cy="8" r="7" fill="#FBBF24"/>
+                <path d="M13 20 L82 20 L70 110 L82 200 L45 235 L13 200 Z" fill="#B91C1C" stroke="#F59E0B" stroke-width="3"/>
+                <text x="46" y="88" fill="#FDE68A" font-family="Playfair Display, serif" font-weight="bold" font-size="18" text-anchor="middle">TÂY</text>
+                <text x="46" y="122" fill="#FDE68A" font-family="Playfair Display, serif" font-weight="bold" font-size="18" text-anchor="middle">SƠN</text>
+                <circle cx="46" cy="158" r="12" fill="none" stroke="#F59E0B" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="hidden xl:block absolute right-8 top-28 z-10 animate-flag opacity-90" style="animation-delay: 1.5s;">
+            <svg width="90" height="320" viewBox="0 0 90 320">
+                <rect x="77" y="0" width="5" height="320" rx="2" fill="#F59E0B"/>
+                <circle cx="79.5" cy="8" r="7" fill="#FBBF24"/>
+                <path d="M77 20 L8 20 L20 110 L8 200 L45 235 L77 200 Z" fill="#B91C1C" stroke="#F59E0B" stroke-width="3"/>
+                <text x="44" y="88" fill="#FDE68A" font-family="Playfair Display, serif" font-weight="bold" font-size="16" text-anchor="middle">QUANG</text>
+                <text x="44" y="122" fill="#FDE68A" font-family="Playfair Display, serif" font-weight="bold" font-size="16" text-anchor="middle">TRUNG</text>
+                <circle cx="44" cy="158" r="12" fill="none" stroke="#F59E0B" stroke-width="2"/>
+            </svg>
+        </div>
+
+        <!-- Main Hero Content -->
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Organizer Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-6 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <span>Ủy Ban Nhân Dân Phường An Cựu • Thành Phố Huế</span>
             </div>
-            
-            <nav class="p-2 space-y-1 overflow-y-auto custom-scrollbar flex-1 text-xs">
-                <button onclick="switchCategory('active')" id="nav-active" class="w-full nav-item active flex items-center justify-between px-3 py-2.5 rounded-lg font-bold bg-blue-50 text-hues-700 border border-blue-200 shadow-sm text-left">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-list-check text-hues-600"></i>
-                        <span>Phản ánh của bộ phận</span>
-                    </div>
-                    <span id="activeBadgeCount" class="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-extrabold">0</span>
-                </button>
 
-                <button onclick="switchCategory('urgent')" id="nav-urgent" class="w-full nav-item flex items-center justify-between px-3 py-2.5 rounded-lg font-medium text-slate-600 hover:bg-slate-100 transition text-left">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-triangle-exclamation text-red-500"></i>
-                        <span class="font-bold text-red-600">Đến hạn / Quá hạn</span>
-                    </div>
-                    <span id="urgentBadgeCount" class="bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-black animate-pulse">0</span>
-                </button>
+            <!-- Epic Milestone Subtitle -->
+            <p class="font-serif italic text-amber-300 text-lg sm:text-2xl md:text-3xl mb-3 drop-shadow">
+                “Núi Bân – Hào khí Tây Sơn” • Chào Xuân 2027
+            </p>
 
-                <button onclick="switchCategory('other_unit')" id="nav-other_unit" class="w-full nav-item flex items-center justify-between px-3 py-2.5 rounded-lg font-medium text-slate-600 hover:bg-slate-100 transition text-left">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-share-from-square text-purple-600"></i>
-                        <span class="font-bold text-purple-700">Phản ánh của đơn vị khác</span>
-                    </div>
-                    <span id="otherUnitBadgeCount" class="bg-purple-100 text-purple-700 border border-purple-200 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
-                </button>
+            <!-- Main Headline -->
+            <h1 class="font-serif font-black text-3xl sm:text-5xl md:text-6xl lg:text-[64px] leading-tight tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)] mb-5">
+                LỄ KỶ NIỆM <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-300">238 NĂM</span><br>
+                NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ TẠI NÚI BÂN
+                <span class="block text-xl sm:text-3xl md:text-4xl font-bold text-amber-100 mt-3">
+                    VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (1789 – 2027)
+                </span>
+            </h1>
 
-                <button onclick="switchCategory('completed')" id="nav-completed" class="w-full nav-item flex items-center justify-between px-3 py-2.5 rounded-lg font-medium text-slate-600 hover:bg-slate-100 transition text-left">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
-                        <span>Đã hoàn thành</span>
-                    </div>
-                    <span id="completedBadgeCount" class="bg-slate-100 text-slate-600 text-[10px] px-2 py-0.5 rounded-full font-semibold">0</span>
-                </button>
-            </nav>
-
-            <div class="p-2 border-t border-slate-100">
-                <button onclick="openAddModal()" class="w-full bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-black py-2 rounded-lg shadow transition text-xs flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-plus-circle"></i>
-                    <span>THÊM PHẢN ÁNH MỚI</span>
-                </button>
+            <!-- Event Time & Venue Pills -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base text-amber-50/95 my-7">
+                <div class="flex items-center gap-2.5 bg-black/30 border border-amber-500/30 px-4 py-2.5 rounded-xl backdrop-blur-sm">
+                    <i data-lucide="calendar" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
+                    <span><strong>01/01 – 03/01/2027</strong> (Thứ Sáu – Chủ Nhật)</span>
+                </div>
+                <div class="flex items-center gap-2.5 bg-black/30 border border-amber-500/30 px-4 py-2.5 rounded-xl backdrop-blur-sm">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
+                    <span>Tượng đài Hoàng đế Quang Trung – Núi Bân, P. An Cựu, TP. Huế</span>
+                </div>
             </div>
-        </aside>
 
-        <!-- CONTENT AREA -->
-        <main class="flex-1 flex flex-col min-w-0 bg-slate-50 overflow-hidden">
-            
-            <!-- Filter Bar -->
-            <div class="bg-white p-2.5 md:p-3 border-b border-slate-200 shadow-sm flex-none">
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
-                    <div>
-                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Từ ngày</label>
-                        <input type="text" value="28/09/2025" class="w-full text-xs border border-slate-300 rounded px-2 py-1 focus:ring-1 focus:ring-hues-500 focus:outline-none">
+            <!-- Live Countdown Timer to 07:00 on 01/01/2027 -->
+            <div class="max-w-2xl mx-auto my-8 p-4 sm:p-6 rounded-2xl bg-gradient-to-b from-tayson-red/80 to-black/60 border border-amber-400/40 shadow-2xl backdrop-blur-md">
+                <p id="countdown-label" class="text-xs sm:text-sm uppercase tracking-widest text-amber-300 font-semibold mb-3">
+                    Đếm ngược đến giờ Khai hội Quảng diễn (07:00 • 01/01/2027)
+                </p>
+                <div id="countdown-boxes" class="grid grid-cols-4 gap-2 sm:gap-4">
+                    <div class="bg-tayson-dark/90 border border-amber-500/30 rounded-xl p-3 sm:p-4">
+                        <span id="cd-days" class="block font-serif font-extrabold text-2xl sm:text-4xl text-amber-400">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-amber-100/80">Ngày</span>
                     </div>
-
-                    <div>
-                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Đến ngày</label>
-                        <input type="text" value="28/09/2026" class="w-full text-xs border border-slate-300 rounded px-2 py-1 focus:ring-1 focus:ring-hues-500 focus:outline-none">
+                    <div class="bg-tayson-dark/90 border border-amber-500/30 rounded-xl p-3 sm:p-4">
+                        <span id="cd-hours" class="block font-serif font-extrabold text-2xl sm:text-4xl text-amber-400">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-amber-100/80">Giờ</span>
                     </div>
-
-                    <div>
-                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Nguồn</label>
-                        <select class="w-full text-xs border border-slate-300 rounded px-2 py-1 focus:ring-1 focus:ring-hues-500 focus:outline-none bg-white">
-                            <option>[Tất cả]</option>
-                            <option>App Hue-S</option>
-                            <option>Tổng đài 1900 1075</option>
-                        </select>
+                    <div class="bg-tayson-dark/90 border border-amber-500/30 rounded-xl p-3 sm:p-4">
+                        <span id="cd-minutes" class="block font-serif font-extrabold text-2xl sm:text-4xl text-amber-400">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-amber-100/80">Phút</span>
                     </div>
-
-                    <div>
-                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Bộ phận / Đơn vị</label>
-                        <select id="filterStatus" onchange="syncCategoryFromDropdown()" class="w-full text-xs border border-slate-300 rounded px-2 py-1 focus:ring-1 focus:ring-hues-500 focus:outline-none bg-white font-medium">
-                            <option value="active">Phản ánh của bộ phận</option>
-                            <option value="urgent">🚨 Đến hạn / Quá hạn</option>
-                            <option value="other_unit">➡️ Phản ánh của đơn vị khác</option>
-                            <option value="completed">Đã hoàn thành</option>
-                        </select>
-                    </div>
-
-                    <div class="col-span-2 sm:col-span-1">
-                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Từ khóa</label>
-                        <input type="text" id="filterKeyword" onkeyup="renderTable()" placeholder="Mã, tên hoặc nội dung..." class="w-full text-xs border border-slate-300 rounded px-2 py-1 focus:ring-1 focus:ring-hues-500 focus:outline-none">
-                    </div>
-
-                    <div class="col-span-2 sm:col-span-1 flex items-end">
-                        <button onclick="renderTable()" class="w-full bg-hues-600 hover:bg-hues-700 text-white text-xs font-bold py-1.5 px-3 rounded shadow-sm transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                            <span>Tìm kiếm</span>
-                        </button>
+                    <div class="bg-tayson-dark/90 border border-amber-500/30 rounded-xl p-3 sm:p-4">
+                        <span id="cd-seconds" class="block font-serif font-extrabold text-2xl sm:text-4xl text-amber-400">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-amber-100/80">Giây</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Table / Mobile Cards Area -->
-            <div class="flex-1 overflow-auto p-2 md:p-3 custom-scrollbar">
-                <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
-                    
-                    <!-- Title Bar Header -->
-                    <div class="bg-slate-100 p-2.5 border-b border-slate-200 flex items-center justify-between">
-                        <h2 id="sectionTitle" class="font-extrabold text-xs md:text-sm text-slate-700 uppercase flex items-center gap-2">
-                            <i class="fa-solid fa-list-check text-hues-600"></i> Phản ánh của bộ phận
-                        </h2>
-                        <span id="currentListCount" class="text-[11px] font-bold bg-white border border-slate-200 px-2 py-0.5 rounded-full text-slate-600">
-                            Hiển thị: 0 phản ánh
+            <!-- Quick Navigation CTAs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8">
+                <a href="#lich-trinh" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-tayson-dark font-extrabold text-sm sm:text-base shadow-xl transition transform hover:-translate-y-0.5">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                    <span>Xem Lịch Trình</span>
+                </a>
+                <a href="#so-do" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-tayson-red/90 hover:bg-tayson-crimson text-white border border-amber-400/60 font-bold text-sm sm:text-base shadow-xl transition transform hover:-translate-y-0.5">
+                    <i data-lucide="map" class="w-5 h-5 text-amber-300"></i>
+                    <span>Khám Phá Sơ Đồ</span>
+                </a>
+                <a href="#co-nguoi" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-tayson-forest/90 hover:bg-tayson-leaf text-white border border-emerald-400/50 font-bold text-sm sm:text-base shadow-xl transition transform hover:-translate-y-0.5">
+                    <i data-lucide="swords" class="w-5 h-5 text-amber-300"></i>
+                    <span>Trải Nghiệm & Cờ Người</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative Mountain Silhouette Wave Bottom -->
+        <div class="absolute bottom-0 left-0 right-0 pointer-events-none z-10">
+            <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-20 preserve-3d">
+                <path d="M0 90L0 52C210 15 410 75 720 35C1030 -5 1250 65 1440 30L1440 90H0Z" fill="#FDFBF7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ==================== 2. Ý NGHĨA LỊCH SỬ & DẤU ẤN NÚI BÂN ==================== -->
+    <section id="lich-su" class="py-16 sm:py-24 dong-son-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Visual Artwork Card (Custom Historical SVG Illustration) -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative rounded-3xl overflow-hidden imperial-border bg-gradient-to-b from-tayson-red via-tayson-dark to-tayson-forest p-6 sm:p-8 text-white shadow-2xl">
+                        <!-- Custom SVG Monument & Sacred Mountain Illustration -->
+                        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-amber-500/20 to-black/50 border border-amber-400/30 p-5 mb-6">
+                            <svg viewBox="0 0 400 280" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Radiant Sun -->
+                                <circle cx="200" cy="110" r="78" fill="url(#sunGrad)" opacity="0.85"/>
+                                <defs>
+                                    <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#FDE68A"/>
+                                        <stop offset="60%" stop-color="#F59E0B"/>
+                                        <stop offset="100%" stop-color="#B91C1C" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- Clouds -->
+                                <path d="M45 75 Q65 55 90 70 Q110 60 125 78 L35 78 Z" fill="#FDE68A" opacity="0.3"/>
+                                <path d="M275 65 Q295 45 320 60 Q340 50 355 68 L265 68 Z" fill="#FDE68A" opacity="0.3"/>
+                                <!-- Nui Ban Layered Hills -->
+                                <path d="M0 245 Q90 155 200 175 Q310 155 400 245 L400 280 L0 280 Z" fill="#1E4620"/>
+                                <path d="M30 265 Q130 185 200 190 Q270 185 370 265 L370 280 L30 280 Z" fill="#2D6A32"/>
+                                <!-- 3-Tiered Altar Platform (Đàn tế trời đất Núi Bân) -->
+                                <rect x="115" y="218" width="170" height="16" rx="2" fill="#D6D3D1" stroke="#78716C"/>
+                                <rect x="135" y="202" width="130" height="16" rx="2" fill="#E7E5E4" stroke="#78716C"/>
+                                <rect x="155" y="186" width="90" height="16" rx="2" fill="#F5F5F4" stroke="#78716C"/>
+                                <!-- Pedestal & Statue Silhouette -->
+                                <rect x="176" y="146" width="48" height="40" fill="#A8A29E" stroke="#57534E"/>
+                                <circle cx="200" cy="166" r="9" fill="#F59E0B"/>
+                                <!-- Heroic Silhouette -->
+                                <path d="M188 146 L184 112 L192 94 L208 94 L216 112 L212 146 Z" fill="#44403C"/>
+                                <circle cx="200" cy="84" r="9" fill="#44403C"/>
+                                <path d="M190 80 L210 80 L205 72 L195 72 Z" fill="#F59E0B"/>
+                                <!-- Red Banners Flanking -->
+                                <line x1="125" y1="150" x2="125" y2="218" stroke="#F59E0B" stroke-width="3"/>
+                                <polygon points="125,152 152,160 125,172" fill="#DC2626"/>
+                                <line x1="275" y1="150" x2="275" y2="218" stroke="#F59E0B" stroke-width="3"/>
+                                <polygon points="275,152 248,160 275,172" fill="#DC2626"/>
+                            </svg>
+                        </div>
+
+                        <div class="text-center space-y-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                                Di Tích Lịch Sử Quốc Gia
+                            </span>
+                            <h3 class="font-serif text-2xl font-bold text-amber-100">Đàn Tế Trời Đất Núi Bân</h3>
+                            <p class="text-sm text-amber-100/80 leading-relaxed">
+                                Ngày 25 tháng Chạp năm Mậu Thân (22/12/1788), tại Núi Bân, Bắc Bình Vương Nguyễn Huệ cho đắp đàn tế cáo trời đất, chính thức lên ngôi Hoàng đế lấy niên hiệu <strong>Quang Trung</strong>, phát lệnh xuất quân thần tốc đại phá 29 vạn quân Thanh mùa Xuân Kỷ Dậu 1789.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Historical Narrative & New Year Invitation -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <div class="inline-flex items-center gap-2 text-tayson-red font-bold text-sm uppercase tracking-widest">
+                        <span class="w-8 h-0.5 bg-tayson-red"></span>
+                        <span>Chạm Vào Lịch Sử • Hòa Mình Vào Thiên Nhiên</span>
+                    </div>
+
+                    <h2 class="font-serif font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-tayson-dark leading-tight">
+                        Đầu Năm Về Huế – Lên Núi Bân, Trải Nghiệm Hào Khí Quang Trung!
+                    </h2>
+
+                    <p class="text-stone-700 text-base sm:text-lg leading-relaxed">
+                        Kỷ niệm <strong>238 năm</strong> sự kiện trọng đại của dân tộc (1789 – 2027), <strong>UBND Phường An Cựu, thành phố Huế</strong> long trọng tổ chức chuỗi hoạt động văn hóa, nghệ thuật sử thi và trải nghiệm dân gian đặc sắc ngay dưới chân Tượng đài Hoàng đế Quang Trung – Núi Bân.
+                    </p>
+
+                    <p class="text-stone-700 text-base leading-relaxed">
+                        Giữa không gian thiên nhiên xanh mát của núi rừng đầu Xuân 2027, Nhân dân và du khách không chỉ được sống lại những trang sử vàng hào hùng qua đại cảnh sân khấu hóa và màn quảng diễn đường phố rộn ràng, mà còn được trực tiếp hòa mình vào <strong>11 trò chơi dân gian</strong>, không gian nghề truyền thống Huế, ẩm thực quê hương và những trận <strong>Cờ Người</strong> đỉnh cao.
+                    </p>
+
+                    <!-- 3 Key Pillars -->
+                    <div class="grid sm:grid-cols-3 gap-4 pt-3">
+                        <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm hover:shadow-md transition">
+                            <div class="w-10 h-10 rounded-xl bg-red-100 text-tayson-red flex items-center justify-center mb-3">
+                                <i data-lucide="flame" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-serif font-bold text-lg text-tayson-dark mb-1">Sử Thi Hào Hùng</h4>
+                            <p class="text-xs sm:text-sm text-stone-600">Quảng diễn đường phố & chương trình nghệ thuật “Hoàng đế Quang Trung lên ngôi”.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm hover:shadow-md transition">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-tayson-forest flex items-center justify-center mb-3">
+                                <i data-lucide="trees" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-serif font-bold text-lg text-tayson-forest mb-1">Trải Nghiệm Xanh</h4>
+                            <p class="text-xs sm:text-sm text-stone-600">11 trò chơi dân gian & nghề truyền thống Huế giữa rừng thông Núi Bân xanh mát.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm hover:shadow-md transition">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
+                                <i data-lucide="swords" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-serif font-bold text-lg text-amber-800 mb-1">Hội Thi Cờ Người</h4>
+                            <p class="text-xs sm:text-sm text-stone-600">Màn đấu trí kết hợp võ thuật cổ truyền kịch tính giữa Đội Xanh và Đội Đỏ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. LỊCH TRÌNH CHUỖI HOẠT ĐỘNG (01/01 – 03/01/2027) ==================== -->
+    <section id="lich-trinh" class="py-16 sm:py-24 bg-tayson-parchment border-y border-amber-200/80 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-tayson-red/10 text-tayson-red font-bold text-xs uppercase tracking-widest mb-3">
+                    Chương Trình Chi Tiết
+                </span>
+                <h2 class="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl text-tayson-dark mb-4">
+                    Chuỗi Hoạt Động Lễ Hội 01 – 03/01/2027
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base">
+                    Chọn từng ngày bên dưới để theo dõi đầy đủ khung giờ nghi lễ, biểu diễn nghệ thuật sử thi, thi đấu Cờ Người và các hoạt động vui chơi cộng đồng.
+                </p>
+            </div>
+
+            <!-- Interactive Day Tabs -->
+            <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-10 reveal" role="tablist">
+                <button onclick="switchScheduleDay('day1')" id="tab-day1" class="schedule-tab active-tab flex items-center justify-between sm:justify-center gap-3 px-6 py-4 rounded-2xl font-bold text-left sm:text-center transition-all shadow-md bg-tayson-red text-white border-2 border-amber-400">
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-amber-200">Ngày Thứ Nhất • Thứ Sáu</span>
+                        <span class="font-serif text-lg sm:text-xl">01/01/2027</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 text-xs">Khai Mạc & Sử Thi</span>
+                </button>
+
+                <button onclick="switchScheduleDay('day2')" id="tab-day2" class="schedule-tab flex items-center justify-between sm:justify-center gap-3 px-6 py-4 rounded-2xl font-bold text-left sm:text-center transition-all bg-white text-stone-700 hover:bg-amber-50 border-2 border-amber-200/80">
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-stone-500">Ngày Thứ Hai • Thứ Bảy</span>
+                        <span class="font-serif text-lg sm:text-xl">02/01/2027</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs">Tưởng Niệm & Chào Năm Mới</span>
+                </button>
+
+                <button onclick="switchScheduleDay('day3')" id="tab-day3" class="schedule-tab flex items-center justify-between sm:justify-center gap-3 px-6 py-4 rounded-2xl font-bold text-left sm:text-center transition-all bg-white text-stone-700 hover:bg-amber-50 border-2 border-amber-200/80">
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-stone-500">Ngày Thứ Ba • Chủ Nhật</span>
+                        <span class="font-serif text-lg sm:text-xl">03/01/2027</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs">Giao Lưu & Bế Mạc</span>
+                </button>
+            </div>
+
+            <!-- Schedule Panels -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-amber-200/90 reveal">
+                
+                <!-- DAY 1 CONTENT -->
+                <div id="panel-day1" class="schedule-panel space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+                        <div>
+                            <h3 class="font-serif font-bold text-2xl text-tayson-red">Thứ Sáu, Ngày 01/01/2027</h3>
+                            <p class="text-sm text-stone-600">Khai mạc không gian văn hóa – Hoạt động trải nghiệm – Chương trình nghệ thuật sử thi</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-50 text-tayson-red text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Điểm nhấn Khai hội
                         </span>
                     </div>
 
-                    <!-- Desktop Table View (Tự động ẩn/hiện bằng CSS Responsive) -->
-                    <div id="desktopContainer" class="hidden md:block overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="bg-blue-50/90 text-slate-700 border-b border-blue-100 font-bold uppercase tracking-wider text-[11px]">
-                                    <th class="py-2.5 px-2 text-center w-10">STT</th>
-                                    <th class="py-2.5 px-3">Mã & Ảnh</th>
-                                    <th class="py-2.5 px-3">Thời gian</th>
-                                    <th class="py-2.5 px-3">Tên & Nội dung phản ánh</th>
-                                    <th class="py-2.5 px-3 text-center">Hình thức</th>
-                                    <th class="py-2.5 px-3 text-center">Hạn xử lý</th>
-                                    <th class="py-2.5 px-3 text-center">Trạng thái</th>
-                                    <th class="py-2.5 px-3 text-center min-w-[170px]">Thao tác</th>
-                                </tr>
-                            </thead>
-                            <tbody id="reflectTableBody" class="divide-y divide-slate-100">
-                                <!-- Dynamic Render -->
-                            </tbody>
-                        </table>
+                    <div class="relative border-l-2 border-amber-400 ml-3 sm:ml-6 space-y-8 py-2">
+                        <!-- Event 1 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-red border-4 border-amber-200"></span>
+                            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
+                                <span class="inline-block w-fit px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">07:00 – 08:00</span>
+                                <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Chương trình Quảng diễn đường phố</h4>
+                            </div>
+                            <p class="text-stone-600 text-sm sm:text-base">
+                                Đoàn rước cờ hội, đội trống trận Tây Sơn và biểu diễn nghệ thuật đường phố xuất phát từ <strong>đường Duy Tân</strong> tiến về <strong>Tượng đài Hoàng đế Quang Trung – Núi Bân</strong>, mở đầu không khí lễ hội rộn ràng.
+                            </p>
+                        </div>
+
+                        <!-- Event 2 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-500 border-4 border-amber-100"></span>
+                            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
+                                <span class="inline-block w-fit px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">08:00 – 09:00</span>
+                                <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Khai mạc không gian văn hóa, ẩm thực và trò chơi dân gian</h4>
+                            </div>
+                            <p class="text-stone-600 text-sm sm:text-base">
+                                Chính thức mở cửa 6 phân khu chủ đề, 16 gian hàng đặc sản quê hương và khu vực trải nghiệm cộng đồng tại khuôn viên Núi Bân.
+                            </p>
+                        </div>
+
+                        <!-- Event 3 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-forest border-4 border-emerald-100"></span>
+                            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
+                                <span class="inline-block w-fit px-3 py-1 rounded-lg bg-emerald-100 text-tayson-forest font-bold text-sm">08:30 – 11:00 & 14:00 – 17:00</span>
+                                <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Hoạt động trải nghiệm, Hội thi và trò chơi dân gian</h4>
+                            </div>
+                            <p class="text-stone-600 text-sm sm:text-base">
+                                Du khách tham gia 11 hoạt động tương tác: Thần công Ngọc Hồi, bịt mắt đánh trống, phi tiêu, cầu thăng bằng, ném vòng, cờ tướng nhỏ, làm nón lá, in tranh, ghép tranh, làm hoa và chụp ảnh cổ phục.
+                            </p>
+                        </div>
+
+                        <!-- Event 4 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></span>
+                            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
+                                <span class="inline-block w-fit px-3 py-1 rounded-lg bg-red-100 text-tayson-red font-bold text-sm">15:00</span>
+                                <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Thi đấu Cờ Người – Trận thứ nhất (Đội Xanh vs Đội Đỏ)</h4>
+                            </div>
+                            <p class="text-stone-600 text-sm sm:text-base">
+                                Màn đấu trí kết hợp biểu diễn võ thuật cổ truyền và múa thương điêu luyện ngay tại sân Tượng đài Hoàng đế Quang Trung.
+                            </p>
+                        </div>
+
+                        <!-- Event 5 (Highlight) -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[10px] top-1.5 w-5 h-5 rounded-full bg-tayson-red ring-4 ring-amber-300"></span>
+                            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-50 to-amber-50 border border-amber-300">
+                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
+                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-tayson-red text-white font-bold text-sm">19:00 – 21:00</span>
+                                    <h4 class="font-serif font-extrabold text-lg sm:text-xl text-tayson-red">Chương trình Nghệ thuật Sử thi – Sân khấu hóa: “Hoàng đế Quang Trung lên ngôi”</h4>
+                                </div>
+                                <p class="text-stone-700 text-sm sm:text-base">
+                                    Chủ đề <strong>“Núi Bân – Hào khí Tây Sơn”</strong>: Đại cảnh sân khấu hóa hoành tráng tái hiện lễ tế cáo trời đất, đăng quang Hoàng đế và khí thế xuất quân thần tốc với âm nhạc sử thi, múa trống trận và võ thuật đỉnh cao.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 2 CONTENT -->
+                <div id="panel-day2" class="schedule-panel hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+                        <div>
+                            <h3 class="font-serif font-bold text-2xl text-tayson-red">Thứ Bảy, Ngày 02/01/2027</h3>
+                            <p class="text-sm text-stone-600">Lễ dâng hoa, dâng hương tưởng niệm – Hoạt động cộng đồng – Văn nghệ Chào năm mới 2027</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                            <i data-lucide="award" class="w-4 h-4"></i> Tri Ân & Chào Xuân
+                        </span>
                     </div>
 
-                    <!-- Mobile Card View (Tự động ẩn/hiện bằng CSS Responsive) -->
-                    <div id="mobileContainer" class="block md:hidden divide-y divide-slate-200">
-                        <div id="reflectMobileBody">
-                            <!-- Dynamic Render Mobile Cards -->
+                    <div class="relative border-l-2 border-amber-400 ml-3 sm:ml-6 space-y-8 py-2">
+                        <!-- Event 1 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-red border-4 border-amber-200"></span>
+                            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
+                                <span class="inline-block w-fit px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">07:00</span>
+                                <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Lễ dâng hoa, dâng hương tưởng niệm Hoàng đế Quang Trung</h4>
+                            </div>
+                            <p class="text-stone-600 text-sm sm:text-base">
+                                Nghi thức trang trọng bày tỏ lòng thành kính và tri ân công lao to lớn của người anh hùng áo vải cờ đào Quang Trung – Nguyễn Huệ tại Tượng đài Núi Bân.
+                            </p>
+                        </div>
+
+                        <!-- Event 2 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></span>
+                            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
+                                <span class="inline-block w-fit px-3 py-1 rounded-lg bg-red-100 text-tayson-red font-bold text-sm">08:00</span>
+                                <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Thi đấu Cờ Người – Trận thứ hai (Đội Xanh vs Đội Đỏ)</h4>
+                            </div>
+                            <p class="text-stone-600 text-sm sm:text-base">
+                                Trận tranh tài quyết liệt tiếp theo giữa hai đội quân cờ người cùng tiếng trống hội rộn ràng cổ vũ đầu năm mới.
+                            </p>
+                        </div>
+
+                        <!-- Event 3 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-forest border-4 border-emerald-100"></span>
+                            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
+                                <span class="inline-block w-fit px-3 py-1 rounded-lg bg-emerald-100 text-tayson-forest font-bold text-sm">08:00 – 17:00</span>
+                                <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Trưng bày, trải nghiệm văn hóa - lịch sử và trò chơi dân gian</h4>
+                            </div>
+                            <p class="text-stone-600 text-sm sm:text-base">
+                                Tiếp tục mở cửa toàn bộ các phân khu trải nghiệm, gian hàng ẩm thực Huế, hội thi dân gian và giao lưu cộng đồng suốt cả ngày.
+                            </p>
+                        </div>
+
+                        <!-- Event 4 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[10px] top-1.5 w-5 h-5 rounded-full bg-amber-500 ring-4 ring-amber-200"></span>
+                            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300">
+                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
+                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-amber-600 text-white font-bold text-sm">19:00 – 21:00</span>
+                                    <h4 class="font-serif font-extrabold text-lg sm:text-xl text-amber-900">Chương trình văn nghệ “Chào năm mới – 2027”</h4>
+                                </div>
+                                <p class="text-stone-700 text-sm sm:text-base">
+                                    Đêm giao lưu âm nhạc, ca múa nhạc đặc sắc ca ngợi quê hương đất nước, mùa xuân xứ Huế và khát vọng phát triển năm 2027.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 3 CONTENT -->
+                <div id="panel-day3" class="schedule-panel hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+                        <div>
+                            <h3 class="font-serif font-bold text-2xl text-tayson-red">Chủ Nhật, Ngày 03/01/2027</h3>
+                            <p class="text-sm text-stone-600">Hoạt động trải nghiệm – Giao lưu cộng đồng – Tổng kết, trao giải và Bế mạc</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 text-tayson-forest text-xs font-bold">
+                            <i data-lucide="trophy" class="w-4 h-4"></i> Trao Giải & Bế Mạc
+                        </span>
+                    </div>
+
+                    <div class="relative border-l-2 border-amber-400 ml-3 sm:ml-6 space-y-8 py-2">
+                        <!-- Event 1 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-forest border-4 border-emerald-100"></span>
+                            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
+                                <span class="inline-block w-fit px-3 py-1 rounded-lg bg-emerald-100 text-tayson-forest font-bold text-sm">08:00 – 14:30</span>
+                                <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Hoạt động trưng bày, trải nghiệm văn hóa, trò chơi dân gian & giao lưu cộng đồng</h4>
+                            </div>
+                            <p class="text-stone-600 text-sm sm:text-base">
+                                Cơ hội cuối tuần để các gia đình, bạn trẻ và du khách tham quan các gian hàng sản vật An Cựu, check-in cổ phục và trải nghiệm trò chơi dân gian trên Núi Bân.
+                            </p>
+                        </div>
+
+                        <!-- Event 2 -->
+                        <div class="relative pl-7 sm:pl-9">
+                            <span class="absolute -left-[10px] top-1.5 w-5 h-5 rounded-full bg-tayson-red ring-4 ring-amber-300"></span>
+                            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-50 to-amber-50 border border-amber-300">
+                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
+                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-tayson-red text-white font-bold text-sm">Từ 09:00 & 14:30</span>
+                                    <h4 class="font-serif font-extrabold text-lg sm:text-xl text-tayson-red">Tổng kết, trao giải các hội thi và Lễ Bế mạc chương trình</h4>
+                                </div>
+                                <p class="text-stone-700 text-sm sm:text-base">
+                                    Vinh danh và trao giải cho các đội thi xuất sắc trong khuôn khổ lễ hội kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân (chính thức bế mạc lúc 14:30).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SƠ ĐỒ KHÔNG GIAN LỄ HỘI & 11 HOẠT ĐỘNG TRẢI NGHIỆM ==================== -->
+    <section id="so-do" class="py-16 sm:py-24 dong-son-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-tayson-forest/10 text-tayson-forest font-bold text-xs uppercase tracking-widest mb-3">
+                    Bản Đồ Tham Quan Tương Tác
+                </span>
+                <h2 class="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl text-tayson-dark mb-4">
+                    Sơ Đồ Không Gian Lễ Hội & Khu Vực Trải Nghiệm
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base">
+                    Chạm vào từng phân khu trên sơ đồ tuyến đường tiến lên Tượng đài Hoàng đế Quang Trung hoặc khám phá 11 hoạt động dân gian đặc sắc bên dưới.
+                </p>
+            </div>
+
+            <!-- PART A: INTERACTIVE 6 ZONES & 16 BOOTHS MASTERPLAN -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start mb-20 reveal">
+                <!-- Interactive Architectural Map Visual (Left 7 cols) -->
+                <div class="lg:col-span-7 bg-gradient-to-b from-emerald-950 via-tayson-forest to-emerald-900 rounded-3xl p-5 sm:p-8 text-white shadow-2xl border-2 border-amber-400/50 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                            <i data-lucide="compass" class="w-4 h-4"></i> Sơ Đồ Tổng Thể Tuyến Lễ Hội Núi Bân
+                        </span>
+                        <span class="text-[11px] bg-white/10 px-2.5 py-1 rounded-full text-emerald-100">Nhấn vào từng Khu để xem chi tiết</span>
+                    </div>
+
+                    <!-- Top Monument Plaza -->
+                    <div class="bg-amber-100/95 text-tayson-dark rounded-t-[48px] rounded-b-2xl p-4 sm:p-5 text-center border-2 border-amber-500 shadow-inner mb-4">
+                        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-tayson-red text-amber-300 mb-1 shadow">
+                            <i data-lucide="crown" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-serif font-extrabold text-base sm:text-lg text-tayson-red uppercase">Quảng Trường Tượng Đài Hoàng Đế Quang Trung</h4>
+                        <p class="text-xs text-stone-700 font-medium">Sân khấu Sử thi • Lễ dâng hương • Sân thi đấu Cờ Người</p>
+                    </div>
+
+                    <!-- Central Procession Axis (6 Zones) -->
+                    <div class="relative max-w-md mx-auto space-y-2.5 my-3">
+                        <!-- Zone 6 -->
+                        <button onclick="selectZone(6)" id="zone-btn-6" class="zone-node w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-2 border-amber-300/70 text-white font-bold text-xs sm:text-sm flex items-center justify-between shadow-md transition transform hover:scale-[1.02]">
+                            <span>KHU 6: LƯƠNG THỰC HÀNH QUÂN – NÔNG SẢN QUÊ</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+
+                        <!-- Zone 4 & Zone 5 -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="selectZone(4)" id="zone-btn-4" class="zone-node py-3 px-3 rounded-xl bg-purple-700 hover:bg-purple-600 border-2 border-white/30 text-white font-bold text-xs sm:text-sm text-center shadow-md transition transform hover:scale-[1.02]">
+                                KHU 4<br><span class="font-normal text-[11px] text-purple-100">Hào Khí Tây Sơn</span>
+                            </button>
+                            <button onclick="selectZone(5)" id="zone-btn-5" class="zone-node py-3 px-3 rounded-xl bg-rose-700 hover:bg-rose-600 border-2 border-white/30 text-white font-bold text-xs sm:text-sm text-center shadow-md transition transform hover:scale-[1.02]">
+                                KHU 5<br><span class="font-normal text-[11px] text-rose-100">Hội Ngộ Kết Nối & Dân Sinh</span>
+                            </button>
+                        </div>
+
+                        <!-- Zone 2 & Zone 3 -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="selectZone(2)" id="zone-btn-2" class="zone-node py-3 px-3 rounded-xl bg-sky-700 hover:bg-sky-600 border-2 border-white/30 text-white font-bold text-xs sm:text-sm text-center shadow-md transition transform hover:scale-[1.02]">
+                                KHU 2<br><span class="font-normal text-[11px] text-sky-100">Nghề Di Sản Huế</span>
+                            </button>
+                            <button onclick="selectZone(3)" id="zone-btn-3" class="zone-node py-3 px-3 rounded-xl bg-orange-600 hover:bg-orange-500 border-2 border-white/30 text-white font-bold text-xs sm:text-sm text-center shadow-md transition transform hover:scale-[1.02]">
+                                KHU 3<br><span class="font-normal text-[11px] text-orange-100">Hồi Quân Thắng Trận</span>
+                            </button>
+                        </div>
+
+                        <!-- Zone 1 -->
+                        <button onclick="selectZone(1)" id="zone-btn-1" class="zone-node w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 border-2 border-amber-300 text-white font-bold text-xs sm:text-sm flex items-center justify-between shadow-lg transition transform hover:scale-[1.02]">
+                            <span>KHU 1: HÀNH QUÂN THẦN TỐC (CỔNG CHÀO)</span>
+                            <i data-lucide="arrow-up-circle" class="w-4 h-4 text-amber-300"></i>
+                        </button>
+                    </div>
+
+                    <!-- 16 Booths Wing (8 Left + 8 Right) -->
+                    <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-emerald-700/80">
+                        <button onclick="selectZone(0)" class="p-3 rounded-xl bg-tayson-red/90 hover:bg-tayson-crimson border border-amber-400/50 text-center transition">
+                            <span class="block font-bold text-xs sm:text-sm text-amber-200">08 GIAN HÀNG BÊN TRÁI</span>
+                            <span class="text-[11px] text-amber-100/80">Đặc sản An Cựu & Thủ công</span>
+                        </button>
+                        <button onclick="selectZone(0)" class="p-3 rounded-xl bg-tayson-red/90 hover:bg-tayson-crimson border border-amber-400/50 text-center transition">
+                            <span class="block font-bold text-xs sm:text-sm text-amber-200">08 GIAN HÀNG BÊN PHẢI</span>
+                            <span class="text-[11px] text-amber-100/80">Ẩm thực Huế & Sản phẩm OCOP</span>
+                        </button>
+                    </div>
+                    <div class="mt-3 text-center text-[11px] uppercase tracking-widest text-emerald-200/80">
+                        ▲ Lối vào từ Đường Ngự Bình – Phường An Cựu ▲
+                    </div>
+                </div>
+
+                <!-- Zone Detail Info Box (Right 5 cols) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-200 sticky top-24">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tayson-red mb-2">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                        <span>Thông Tin Chi Tiết Phân Khu</span>
+                    </div>
+                    <div id="zone-detail-card" class="space-y-4">
+                        <span id="zone-badge" class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">
+                            KHU 1 • ĐIỂM KHỞI ĐẦU HÀNH TRÌNH
+                        </span>
+                        <h3 id="zone-title" class="font-serif font-extrabold text-2xl sm:text-3xl text-tayson-dark">
+                            Khu 1: Hành Quân Thần Tốc
+                        </h3>
+                        <p id="zone-desc" class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                            Không gian chào đón du khách ngay trục chính tiến lên Núi Bân, tái hiện khí thế hành quân thần tốc của nghĩa quân Tây Sơn với hệ thống cờ phướn rực rỡ, trống trận hào hùng và các thử thách vận động mở màn.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-tayson-parchment border border-amber-200/80 space-y-2">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-amber-900">Hoạt động tiêu biểu tại khu vực:</h4>
+                            <ul id="zone-highlights" class="text-sm text-stone-700 space-y-1.5 list-disc list-inside">
+                                <li>Check-in cổng chào sử thi Tây Sơn – Quang Trung</li>
+                                <li>Đón đoàn Quảng diễn đường phố từ đường Duy Tân</li>
+                                <li>Trải nghiệm nhịp trống xuất quân đầu năm</li>
+                            </ul>
                         </div>
                     </div>
 
+                    <!-- Quick Zone Selector Pills -->
+                    <div class="mt-6 pt-5 border-t border-stone-100">
+                        <p class="text-xs text-stone-500 mb-2.5 font-medium">Chuyển nhanh phân khu:</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="selectZone(1)" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700 transition">Khu 1</button>
+                            <button onclick="selectZone(2)" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700 transition">Khu 2</button>
+                            <button onclick="selectZone(3)" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700 transition">Khu 3</button>
+                            <button onclick="selectZone(4)" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700 transition">Khu 4</button>
+                            <button onclick="selectZone(5)" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700 transition">Khu 5</button>
+                            <button onclick="selectZone(6)" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 text-xs font-bold text-stone-700 transition">Khu 6</button>
+                            <button onclick="selectZone(0)" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-xs font-bold text-tayson-red transition">16 Gian hàng</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-        </main>
-    </div>
+            <!-- PART B: 11 FOLK GAMES & CULTURAL EXPERIENCES GRID -->
+            <div class="reveal">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-tayson-red font-bold text-xs uppercase tracking-widest">Khám Phá Sự Khéo Léo & Bản Lĩnh</span>
+                        <h3 class="font-serif font-extrabold text-2xl sm:text-3xl text-tayson-dark mt-1">
+                            11 Không Gian Trải Nghiệm Dân Gian & Văn Hóa Huế
+                        </h3>
+                    </div>
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterActivities('all')" class="act-filter px-4 py-2 rounded-full bg-tayson-red text-white text-xs font-bold shadow-sm transition">Tất cả (11)</button>
+                        <button onclick="filterActivities('game')" class="act-filter px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 hover:border-amber-400 text-xs font-bold transition">Trò chơi dân gian (6)</button>
+                        <button onclick="filterActivities('craft')" class="act-filter px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 hover:border-amber-400 text-xs font-bold transition">Thủ công & Cổ phục (5)</button>
+                    </div>
+                </div>
 
-    <!-- FOOTER NHÀ PHÁT HÀNH -->
-    <footer class="bg-slate-900 text-slate-300 py-2 px-4 text-center text-xs flex-none border-t border-slate-800 shadow-lg z-20">
-        <div class="flex items-center justify-center gap-2">
-            <i class="fa-solid fa-code text-yellow-400"></i>
-            <span>Nhà phát hành 2026 <strong>Trần Anh Khoa</strong> | Hệ Thống Xử Lý Phản Ánh Hues Phường An Cựu</span>
+                <div id="activities-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Populated cleanly via JS for filter interactivity -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ĐIỂM NHẤN ĐẶC SẮC: THI ĐẤU CỜ NGƯỜI ==================== -->
+    <section id="co-nguoi" class="py-16 sm:py-24 bg-gradient-to-br from-tayson-dark via-tayson-red to-tayson-dark text-white relative overflow-hidden">
+        <!-- Decorative Chess Grid Overlay -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: linear-gradient(to right, #F59E0B 1px, transparent 1px), linear-gradient(to bottom, #F59E0B 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-bold uppercase tracking-widest mb-3">
+                    <i data-lucide="swords" class="w-4 h-4"></i> Điểm Nhấn Đặc Sắc Ngày Hội
+                </span>
+                <h2 class="font-serif font-black text-3xl sm:text-5xl text-white mb-4">
+                    CỜ NGƯỜI – ĐẤU TRÍ, SO TÀI, RỘN RÀNG NGÀY HỘI!
+                </h2>
+                <p class="text-amber-100/90 text-sm sm:text-base leading-relaxed">
+                    Không chỉ là những nước cờ cân não trên bàn cờ khổng lồ trước Tượng đài Hoàng đế Quang Trung, mỗi nước đi còn là một màn biểu diễn <strong>võ thuật cổ truyền</strong> đẹp mắt, những đường thương điêu luyện hòa cùng tiếng trống hội vang dội Núi Bân!
+                </p>
+            </div>
+
+            <!-- Match Schedule Cards -->
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12 reveal">
+                <div class="p-6 rounded-2xl bg-black/35 border border-amber-400/40 backdrop-blur-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-tayson-dark flex items-center justify-center font-serif font-black text-xl flex-shrink-0 shadow">
+                        I
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Trận Thứ Nhất</span>
+                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-white mt-0.5">15:00 • Thứ Sáu, 01/01/2027</h3>
+                        <p class="text-sm text-amber-100/80 mt-1.5 flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+                            <span>Sân Tượng đài Hoàng đế Quang Trung, đường Ngự Bình, P. An Cựu</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-black/35 border border-amber-400/40 backdrop-blur-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-tayson-dark flex items-center justify-center font-serif font-black text-xl flex-shrink-0 shadow">
+                        II
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Trận Thứ Hai</span>
+                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-white mt-0.5">08:00 • Thứ Bảy, 02/01/2027</h3>
+                        <p class="text-sm text-amber-100/80 mt-1.5 flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+                            <span>Sân Tượng đài Hoàng đế Quang Trung, đường Ngự Bình, P. An Cựu</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Team Cheer / Voting Arena -->
+            <div class="max-w-4xl mx-auto rounded-3xl bg-white/10 border border-amber-300/40 p-6 sm:p-8 backdrop-blur-md shadow-2xl reveal">
+                <div class="text-center mb-6">
+                    <h3 class="font-serif font-bold text-2xl sm:text-3xl text-amber-300">
+                        Đội Xanh Hay Đội Đỏ Sẽ Giành Chiến Thắng?
+                    </h3>
+                    <p class="text-sm text-amber-100/85 mt-1">Bình chọn cổ vũ cho đội quân cờ bạn yêu thích ngay hôm nay!</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5 items-center">
+                    <!-- Team Blue -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-800/90 to-teal-950/90 border-2 border-emerald-400/60 text-center">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-300 text-emerald-300 font-serif font-black text-2xl mb-3">
+                            將
+                        </div>
+                        <h4 class="font-serif font-extrabold text-2xl text-emerald-300">ĐỘI XANH</h4>
+                        <p class="text-xs text-emerald-100/80 mb-4">Mưu lược thâm sâu • Thế trận vững vàng</p>
+                        <button onclick="voteChessTeam('blue')" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-sm shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2">
+                            <i data-lucide="thumbs-up" class="w-4 h-4"></i>
+                            <span>Cổ Vũ Đội Xanh</span>
+                        </button>
+                    </div>
+
+                    <!-- Team Red -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-red-800/90 to-rose-950/90 border-2 border-amber-400/70 text-center">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-500/20 border border-amber-300 text-amber-300 font-serif font-black text-2xl mb-3">
+                            帥
+                        </div>
+                        <h4 class="font-serif font-extrabold text-2xl text-amber-300">ĐỘI ĐỎ</h4>
+                        <p class="text-xs text-amber-100/80 mb-4">Tiến công thần tốc • Hào khí Tây Sơn</p>
+                        <button onclick="voteChessTeam('red')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-tayson-dark font-extrabold text-sm shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2">
+                            <i data-lucide="flame" class="w-4 h-4"></i>
+                            <span>Cổ Vũ Đội Đỏ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Poll Progress Bar -->
+                <div class="mt-6 pt-5 border-t border-white/15">
+                    <div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
+                        <span class="text-emerald-300">Đội Xanh: <span id="blue-percent">48%</span> (<span id="blue-count">142</span> lượt)</span>
+                        <span class="text-amber-300">Đội Đỏ: <span id="red-percent">52%</span> (<span id="red-count">154</span> lượt)</span>
+                    </div>
+                    <div class="w-full h-3.5 rounded-full bg-black/40 overflow-hidden flex p-0.5 border border-white/20">
+                        <div id="blue-bar" class="h-full bg-emerald-400 rounded-l-full transition-all duration-500" style="width: 48%"></div>
+                        <div id="red-bar" class="h-full bg-amber-400 rounded-r-full transition-all duration-500" style="width: 52%"></div>
+                    </div>
+                    <p id="vote-feedback" class="text-center text-xs text-amber-200 mt-2.5 h-4 font-medium"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. GIẤY MỜI ĐIỆN TỬ, ĐĂNG KÝ & CHỈ DẪN THAM QUAN ==================== -->
+    <section id="giay-moi" class="py-16 sm:py-24 dong-son-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+                
+                <!-- LEFT: DIGITAL IMPERIAL INVITATION SCROLL (6 cols) -->
+                <div class="lg:col-span-6 reveal flex">
+                    <div class="w-full rounded-3xl bg-gradient-to-b from-[#F9EED7] via-[#F4E2BE] to-[#EAD09E] text-tayson-dark p-6 sm:p-10 imperial-border shadow-2xl relative flex flex-col justify-between">
+                        <!-- Corner Ornaments -->
+                        <div class="text-center border-b-2 border-tayson-red/30 pb-5">
+                            <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-tayson-red">
+                                Ủy Ban Nhân Dân Phường An Cựu • Thành Phố Huế
+                            </p>
+                            <h3 class="font-serif font-black text-3xl sm:text-4xl text-tayson-red tracking-wide mt-2">
+                                GIẤY MỜI
+                            </h3>
+                            <p class="font-serif italic text-base sm:text-lg text-amber-900 mt-1">
+                                Trân trọng kính mời Nhân dân và Quý du khách
+                            </p>
+                        </div>
+
+                        <div class="my-6 space-y-4 text-sm sm:text-base">
+                            <p class="text-center font-medium text-stone-800">
+                                Đến tham dự chuỗi hoạt động <strong>Lễ Kỷ Niệm 238 Năm Nguyễn Huệ Lên Ngôi Hoàng Đế Tại Núi Bân Và Xuất Binh Ra Bắc Đại Phá Quân Thanh</strong> • Chủ đề: <span class="text-tayson-red font-bold">“Núi Bân – Hào khí Tây Sơn”</span>.
+                            </p>
+
+                            <div class="p-4 rounded-2xl bg-white/65 border border-amber-500/40 space-y-3">
+                                <div>
+                                    <h4 class="font-serif font-bold text-tayson-red">✦ Chương trình Nghệ thuật Sử thi – Sân khấu hóa “Hoàng đế Quang Trung lên ngôi”</h4>
+                                    <p class="text-xs sm:text-sm text-stone-700 mt-0.5"><strong>Thời gian:</strong> 19:00 (đón khách từ 18:30), Thứ Sáu ngày 01/01/2027</p>
+                                </div>
+                                <div class="border-t border-amber-300/60 pt-2.5">
+                                    <h4 class="font-serif font-bold text-tayson-red">✦ Lễ Dâng hoa, Dâng hương tưởng niệm Hoàng đế Quang Trung</h4>
+                                    <p class="text-xs sm:text-sm text-stone-700 mt-0.5"><strong>Thời gian:</strong> 07:00 (đón khách từ 06:30), Thứ Bảy ngày 02/01/2027</p>
+                                </div>
+                                <div class="border-t border-amber-300/60 pt-2.5">
+                                    <p class="text-xs sm:text-sm text-stone-800">
+                                        <strong>Địa điểm:</strong> Khu vực Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, thành phố Huế.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-tayson-red/20">
+                            <div class="text-center sm:text-left">
+                                <p class="italic text-xs sm:text-sm text-stone-700">Rất hân hạnh được đón tiếp!</p>
+                                <p class="font-bold text-xs uppercase text-tayson-red mt-0.5">TM. Ủy Ban Nhân Dân Phường An Cựu</p>
+                            </div>
+                            <button onclick="copyEventInvite()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tayson-red hover:bg-tayson-crimson text-amber-100 font-bold text-xs sm:text-sm shadow transition">
+                                <i data-lucide="share-2" class="w-4 h-4"></i>
+                                <span>Sao Chép Lời Mời</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: GROUP REGISTRATION & LOCATION GUIDE (6 cols) -->
+                <div id="dang-ky" class="lg:col-span-6 reveal flex flex-col gap-6">
+                    <!-- Registration Form -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-200">
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-tayson-forest font-bold text-xs uppercase tracking-wider mb-2">
+                            Check-in Đầu Năm 2027
+                        </span>
+                        <h3 class="font-serif font-extrabold text-2xl sm:text-3xl text-tayson-dark mb-2">
+                            Đăng Ký Trải Nghiệm Nhóm & Gia Đình
+                        </h3>
+                        <p class="text-stone-600 text-sm mb-5">
+                            Đăng ký trước thông tin để nhận nhắc lịch các khung giờ biểu diễn sử thi, thi đấu Cờ Người và hướng dẫn tham gia 11 trò chơi dân gian tại Núi Bân.
+                        </p>
+
+                        <form id="rsvp-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Họ và tên đại diện *</label>
+                                    <input type="text" id="reg-name" required placeholder="VD: Nguyễn Văn An" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-tayson-red focus:ring-2 focus:ring-tayson-red/20 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Số điện thoại / Zalo *</label>
+                                    <input type="tel" id="reg-phone" required placeholder="VD: 0905 xxx xxx" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-tayson-red focus:ring-2 focus:ring-tayson-red/20 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Ngày dự kiến tham dự</label>
+                                    <select id="reg-day" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-tayson-red outline-none text-sm bg-white">
+                                        <option value="Ngày 01/01/2027 (Khai mạc & Sử thi)">Ngày 01/01/2027 (Khai mạc & Sử thi)</option>
+                                        <option value="Ngày 02/01/2027 (Dâng hương & Cờ người)">Ngày 02/01/2027 (Dâng hương & Cờ người)</option>
+                                        <option value="Ngày 03/01/2027 (Trải nghiệm & Bế mạc)">Ngày 03/01/2027 (Trải nghiệm & Bế mạc)</option>
+                                        <option value="Cả 3 ngày lễ hội (01 - 03/01/2027)">Cả 3 ngày lễ hội (01 – 03/01/2027)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Số lượng thành viên</label>
+                                    <select id="reg-size" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-tayson-red outline-none text-sm bg-white">
+                                        <option value="Cá nhân / Cặp đôi (1-2 người)">Cá nhân / Cặp đôi (1–2 người)</option>
+                                        <option value="Gia đình (3-5 người)">Gia đình (3–5 người)</option>
+                                        <option value="Nhóm bạn / Đoàn thể (Trên 5 người)">Nhóm bạn / Đoàn thể (Trên 5 người)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-tayson-red to-tayson-crimson hover:from-tayson-crimson hover:to-red-700 text-white font-bold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Xác Nhận Đăng Ký Tham Gia</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Location & Official Facebook Video Link Card -->
+                    <div class="bg-tayson-forest text-white rounded-3xl p-6 shadow-xl border border-emerald-600/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <h4 class="font-serif font-bold text-lg text-amber-300 flex items-center gap-2">
+                                <i data-lucide="navigation" class="w-5 h-5"></i>
+                                <span>Chỉ Dẫn Đường Đến Núi Bân</span>
+                            </h4>
+                            <p class="text-xs sm:text-sm text-emerald-100">
+                                Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, thành phố Huế.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap sm:flex-col gap-2 w-full sm:w-auto flex-shrink-0">
+                            <a href="https://maps.google.com/?q=Tuong+dai+Quang+Trung+Nui+Ban+Hue" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-tayson-dark font-bold text-xs shadow transition">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span>Mở Google Maps</span>
+                            </a>
+                            <a href="https://www.facebook.com/share/v/1CnqkeAxcH/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs transition">
+                                <i data-lucide="video" class="w-4 h-4 text-amber-300"></i>
+                                <span>Xem Video Sự Kiện</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-tayson-dark text-amber-100/85 border-t-4 border-amber-500 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-amber-500/20">
+                <div>
+                    <h4 class="font-serif font-bold text-xl text-amber-300 mb-2">Núi Bân – Hào Khí Tây Sơn</h4>
+                    <p class="text-sm text-amber-100/75 leading-relaxed">
+                        Lễ kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân và xuất binh ra Bắc đại phá quân Thanh (1789 – 2027). Một vùng đất lịch sử – Một bản hùng ca bất diệt – Một điểm hẹn đầu năm 2027!
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif font-bold text-lg text-white mb-2">Thông Tin Tổ Chức</h4>
+                    <ul class="text-sm space-y-2 text-amber-100/80">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="landmark" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
+                            <span>Đơn vị tổ chức: <strong>UBND Phường An Cựu, Thành phố Huế</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="calendar" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
+                            <span>Thời gian: <strong>Từ 01/01 đến 03/01/2027</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
+                            <span>Địa điểm: Tượng đài Quang Trung – Núi Bân, đường Ngự Bình, P. An Cựu, TP. Huế</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif font-bold text-lg text-white mb-2">Kết Nối & Truyền Thông</h4>
+                    <p class="text-sm text-amber-100/75 mb-3">
+                        Theo dõi thông tin cập nhật mới nhất và video giới thiệu lễ hội từ UBND Phường An Cựu:
+                    </p>
+                    <a href="https://www.facebook.com/share/v/1CnqkeAxcH/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow transition">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>Fanpage & Video Lễ Hội Núi Bân</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-amber-200/60">
+                <p>© 2027 UBND Phường An Cựu, Thành phố Huế. Kỷ niệm 238 năm Hoàng đế Quang Trung lên ngôi tại Núi Bân.</p>
+                <p>Đầu năm đến Huế, nhất định phải ghé An Cựu!</p>
+            </div>
         </div>
     </footer>
 
-    <!-- MODAL 1: THÊM PHẢN ÁNH MỚI -->
-    <div id="addModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 md:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-4 md:p-6 border border-slate-100 relative max-h-[95vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <h3 class="text-xs md:text-sm font-extrabold text-blue-900 flex items-center gap-2 uppercase">
-                    <i class="fa-solid fa-circle-plus text-yellow-500 text-base"></i>
-                    <span>Thêm Phản Ánh Mới (Nhảy Lên Bộ Phận)</span>
-                </h3>
-                <button onclick="closeAddModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+    <!-- ==================== CUSTOM MODAL / TOAST NOTIFICATION (NO ALERT) ==================== -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-400 text-center transform transition-all">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-tayson-forest flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
             </div>
-
-            <form id="addReflectForm" onsubmit="saveNewReflection(event)" class="py-3 md:py-4 overflow-y-auto space-y-3 custom-scrollbar flex-1 text-xs">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Mã phản ánh <span class="text-red-500">*</span></label>
-                        <input type="text" id="addCode" required placeholder="Ví dụ: 280926999" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-hues-500 focus:outline-none font-bold text-hues-700">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Thời gian gửi <span class="text-red-500">*</span></label>
-                        <input type="text" id="addTime" required class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-hues-500 focus:outline-none">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Tên phản ánh (Tiêu đề) <span class="text-red-500">*</span></label>
-                        <input type="text" id="addName" required placeholder="Nhập tên/tiêu đề phản ánh..." class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-hues-500 focus:outline-none font-bold">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Hình thức</label>
-                        <select id="addType" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-hues-500 focus:outline-none font-bold">
-                            <option value="Phản ánh">Phản ánh</option>
-                            <option value="Hỏi đáp">Hỏi đáp</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">Nội dung phản ánh chi tiết <span class="text-red-500">*</span></label>
-                    <textarea id="addContent" rows="3" required placeholder="Nhập nội dung chi tiết người dân phản ánh..." class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-hues-500 focus:outline-none"></textarea>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Hạn xử lý (Đến ngày) <span class="text-red-500">*</span></label>
-                        <input type="date" id="addEndDate" required class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-hues-500 focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Trạng thái ban đầu</label>
-                        <select id="addStatus" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-hues-500 focus:outline-none font-bold">
-                            <option value="Đang xử lý">Đang xử lý</option>
-                            <option value="Hoàn thành">Hoàn thành</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">Hình ảnh phản ánh</label>
-                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-3 bg-slate-50 text-center">
-                        <input type="file" id="addImageInput" accept="image/*" onchange="previewImage(event)" class="hidden">
-                        <div id="imagePreviewContainer" class="hidden relative inline-block">
-                            <img id="imagePreview" src="" alt="Xem trước ảnh" class="max-h-32 rounded-lg border shadow-sm mx-auto">
-                            <button type="button" onclick="removeSelectedImage()" class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs shadow-md hover:bg-red-700">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
-                        </div>
-                        <div id="imageUploadBtn">
-                            <button type="button" onclick="document.getElementById('addImageInput').click()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-image text-hues-600"></i>
-                                <span>Tải ảnh phản ánh lên</span>
-                            </button>
-                            <p class="text-[10px] text-slate-400 mt-1">Hỗ trợ JPG, PNG, WEBP</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
-                    <button type="button" onclick="closeAddModal()" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
-                        Hủy
-                    </button>
-                    <button type="submit" class="px-5 py-2 rounded-lg bg-hues-600 hover:bg-hues-700 text-white font-extrabold flex items-center gap-1.5 shadow-md transition">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>Lưu & Nhảy Lên Bộ Phận</span>
-                    </button>
-                </div>
-            </form>
+            <h3 id="modal-title" class="font-serif font-extrabold text-2xl text-tayson-dark mb-2">Thông Báo</h3>
+            <p id="modal-message" class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6"></p>
+            <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-tayson-red hover:bg-tayson-crimson text-white font-bold text-sm transition">
+                Đóng Thông Báo
+            </button>
         </div>
     </div>
 
-    <!-- MODAL 2: CẬP NHẬT / SỬA -->
-    <div id="editModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 md:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-4 md:p-6 border border-slate-100 relative max-h-[95vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <h3 class="text-xs md:text-sm font-extrabold text-slate-800 flex items-center gap-2 uppercase">
-                    <i class="fa-solid fa-pen-to-square text-hues-600"></i>
-                    <span>Cập Nhật / Chuyển Đơn Vị Phản Ánh</span>
-                </h3>
-                <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div class="py-3 md:py-4 overflow-y-auto space-y-3 custom-scrollbar flex-1 text-xs">
-                <div class="bg-blue-50/80 p-3 rounded-lg border border-blue-100 space-y-1">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-slate-500">Mã phản ánh:</span>
-                        <span id="editCode" class="font-black text-hues-700 text-sm">--</span>
-                    </div>
-                    <div>
-                        <span class="font-bold text-slate-500">Tên / Nội dung phản ánh:</span>
-                        <p id="editTitle" class="text-slate-800 font-semibold mt-0.5">--</p>
-                    </div>
-                    <div id="editImageDisplay" class="pt-1"></div>
-                    <div id="editDeadlineBadge" class="pt-1"></div>
-                </div>
-
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">Nội dung giải trình / Lý do chuyển đơn vị khác:</label>
-                    <textarea id="editProcessContent" rows="3" 
-                              placeholder="Quản lý hệ thống Trần Anh Khoa nhập nội dung giải quyết..."
-                              class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-hues-500 focus:outline-none text-xs"></textarea>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Trạng thái phản ánh</label>
-                        <select id="editStatus" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-hues-500 focus:outline-none font-bold text-slate-800">
-                            <option value="Đang xử lý">Đang xử lý</option>
-                            <option value="Hoàn thành">Hoàn thành</option>
-                            <option value="Chuyển đơn vị khác">Chuyển đơn vị khác</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Cán bộ phụ trách</label>
-                        <input type="text" value="Quản lý: Trần Anh Khoa" readonly class="w-full p-2 border border-slate-200 bg-slate-100 rounded-lg text-slate-700 font-bold">
-                    </div>
-                </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <button onclick="executeTransferFromModal()" class="w-full sm:w-auto px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow transition">
-                    <i class="fa-solid fa-share-from-square"></i>
-                    <span>Chuyển sang Đơn vị khác</span>
-                </button>
-
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                    <button onclick="closeEditModal()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-                        Hủy
-                    </button>
-                    <button onclick="saveEditInfo()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition">
-                        <i class="fa-solid fa-circle-check text-sm"></i>
-                        <span>Cập nhật & Lưu</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SCRIPT XỬ LÝ DỮ LIỆU & TỰ ĐỘNG BÁO ĐẾN HẠN -->
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
     <script>
-        const SYSTEM_CURRENT_DATE = new Date(2026, 8, 28);
-        const STORAGE_KEY = 'HUES_REFLECTIONS_DATA_2026_V2';
-        
-        const syncChannel = 'BroadcastChannel' in window ? new BroadcastChannel('HUES_SYNC_CHANNEL') : null;
+        // Initialize Lucide Icons
+        lucide.createIcons();
 
-        let uploadedImageBase64 = null;
-
-        const defaultReflectionsList = [
-            { id: '270926100', name: 'Hát karaoke gây ô nhiễm tiếng ồn tại số 24/56 Hải Triều', time: '27/09/2026 19:50', content: 'Hát karaoke gây ô nhiễm tiếng ồn tại số 24/56 Hải Triều', type: 'Phản ánh', dateRange: '28/09/2026 - 07/10/2026', endDate: '07/10/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '270926070', name: 'Kiến nghị nâng cấp đường Nhất Đông', time: '27/09/2026 15:55', content: 'Kiến nghị nâng cấp đường Nhất Đông', type: 'Phản ánh', dateRange: '27/09/2026 - 07/10/2026', endDate: '07/10/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '270926013', name: 'Làm mái che lấn chiếm tại 22 Nguyễn Khánh Toàn (lần 6)', time: '27/09/2026 08:13', content: 'Làm mái che lấn chiếm tại 22 Nguyễn Khánh Toàn (lần 6)', type: 'Phản ánh', dateRange: '28/09/2026 - 07/10/2026', endDate: '07/10/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '250926073', name: 'Nuôi gà gây ô nhiễm tại 3/35/135 Đặng Văn Ngữ', time: '25/09/2026 13:43', content: 'Nuôi gà gây ô nhiễm tại 3/35/135 Đặng Văn Ngữ', type: 'Phản ánh', dateRange: '25/09/2026 - 06/10/2026', endDate: '06/10/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '240926068', name: 'Kiến nghị thu gom cành cây và dải hạ tại 33 Nguyễn Khoa Chiêm', time: '24/09/2026 15:57', content: 'Kiến nghị thu gom cành cây và dải hạ tại 33 Nguyễn Khoa Chiêm', type: 'Phản ánh', dateRange: '24/09/2026 - 05/10/2026', endDate: '05/10/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '240926060', name: 'Hỏi về thời gian nhận tiền hỗ trợ miễn giảm học phí tại trường Mầm non Thảo Nguyên Xanh', time: '24/09/2026 15:11', content: 'Hỏi về thời gian nhận tiền hỗ trợ miễn giảm học phí tại trường Mầm non Thảo Nguyên Xanh', type: 'Hỏi đáp', dateRange: '24/09/2026 - 05/10/2026', endDate: '05/10/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '230926028', name: 'Làm mái hiên chiếm đường đi tại cuối kiệt 121 đường Tôn Quang Phiệt', time: '23/09/2026 09:34', content: 'Làm mái hiên chiếm đường đi tại cuối kiệt 121 đường Tôn Quang Phiệt', type: 'Phản ánh', dateRange: '23/09/2026 - 02/10/2026', endDate: '02/10/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '170926086', name: 'Buôn bán lấn chiếm lề đường tại 36 đường Nguyễn Khánh Toàn', time: '17/09/2026 18:57', content: 'Buôn bán lấn chiếm lề đường tại 36 đường Nguyễn Khánh Toàn', type: 'Phản ánh', dateRange: '17/09/2026 - 28/09/2026', endDate: '28/09/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '170926044', name: 'Tự ý chôn mốc, rào quanh trụ điện tại nhà 1H kiệt 56 Duy Tân', time: '17/09/2026 14:14', content: 'Tự ý chôn mốc, rào quanh trụ điện tại nhà 1H kiệt 56 Duy Tân', type: 'Phản ánh', dateRange: '17/09/2026 - 28/09/2026', endDate: '28/09/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '170926037', name: 'Kiểm tra cơi nới lấn chiếm đất tại nhà 29 kiệt 8 đường Tôn Thất Cảnh', time: '17/09/2026 12:59', content: 'Kiểm tra cơi nới lấn chiếm đất tại nhà 29 kiệt 8 đường Tôn Thất Cảnh', type: 'Phản ánh', dateRange: '18/09/2026 - 29/09/2026', endDate: '29/09/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '100926126', name: 'Kiến nghị làm rõ khoản thu "Hoạt động Sao đội" và "Quỹ nhà trường"', time: '10/09/2026 20:23', content: 'Kiến nghị làm rõ khoản thu "Hoạt động Sao đội" và "Quỹ nhà trường"', type: 'Phản ánh', dateRange: '10/09/2026 - 21/09/2026', endDate: '21/09/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '090926082', name: 'Xe máy bks 75H124800 bỏ hoang tại đường luồng phía sau cửa hàng ô tô điện lô OSH 3-2 đường Võ Nguyên Giáp', time: '09/09/2026 15:22', content: 'Xe máy bks 75H124800 bỏ hoang tại đường luồng phía sau cửa hàng ô tô điện lô OSH 3-2 đường Võ Nguyên Giáp', type: 'Phản ánh', dateRange: '09/09/2026 - 18/09/2026', endDate: '18/09/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false },
-            { id: '270826056', name: 'Chưa hoàn trả mặt bằng tại 38 Trần Anh Liên (lần 2)', time: '27/08/2026 15:36', content: 'Chưa hoàn trả mặt bằng tại 38 Trần Anh Liên (lần 2)', type: 'Phản ánh', dateRange: '11/09/2026 - 22/09/2026', endDate: '22/09/2026', status: 'Đang xử lý', image: '', notes: '', isOtherUnit: false }
-        ];
-
-        let reflectionsList = [];
-        let selectedId = null;
-        let currentCategory = 'active';
-
-        if (syncChannel) {
-            syncChannel.onmessage = (event) => {
-                if (event.data && event.data.type === 'DATA_UPDATED') {
-                    loadStorageData();
-                    renderTable();
-                }
-            };
-        }
-
-        window.addEventListener('storage', (e) => {
-            if (e.key === STORAGE_KEY) {
-                loadStorageData();
-                renderTable();
-            }
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        function notifyOtherTabs() {
-            if (syncChannel) {
-                syncChannel.postMessage({ type: 'DATA_UPDATED', timestamp: Date.now() });
-            }
-        }
+        // 2. Countdown Timer to 07:00 on January 1, 2027 (Vietnam Time UTC+7)
+        const targetDate = new Date('2027-01-01T07:00:00+07:00').getTime();
 
-        function loadStorageData() {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) {
-                try {
-                    reflectionsList = JSON.parse(saved);
-                } catch(e) {
-                    reflectionsList = [...defaultReflectionsList];
-                }
-            } else {
-                reflectionsList = [...defaultReflectionsList];
-                saveStorageData();
-            }
-        }
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
 
-        function saveStorageData() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(reflectionsList));
-            notifyOtherTabs();
-        }
-
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full');
-            document.getElementById('sidebarBackdrop').classList.toggle('hidden');
-        }
-
-        function switchCategory(catKey) {
-            currentCategory = catKey;
-            
-            document.querySelectorAll('.nav-item').forEach(el => {
-                el.classList.remove('active', 'bg-blue-50', 'text-hues-700', 'border', 'border-blue-200', 'shadow-sm');
-                el.classList.add('text-slate-600');
-            });
-            const navBtn = document.getElementById(`nav-${catKey}`);
-            if (navBtn) {
-                navBtn.classList.add('active', 'bg-blue-50', 'text-hues-700', 'border', 'border-blue-200', 'shadow-sm');
-            }
-
-            document.getElementById('filterStatus').value = catKey;
-
-            const titleMap = {
-                'active': '<i class="fa-solid fa-list-check text-hues-600"></i> Phản ánh của bộ phận',
-                'urgent': '<i class="fa-solid fa-triangle-exclamation text-red-500"></i> Phản ánh Đến hạn / Quá hạn',
-                'other_unit': '<i class="fa-solid fa-share-from-square text-purple-600"></i> Phản ánh của đơn vị khác',
-                'completed': '<i class="fa-solid fa-circle-check text-emerald-500"></i> Phản ánh đã hoàn thành'
-            };
-            document.getElementById('sectionTitle').innerHTML = titleMap[catKey] || titleMap['active'];
-
-            renderTable();
-            if (window.innerWidth < 1024 && !document.getElementById('sidebarBackdrop').classList.contains('hidden')) {
-                toggleSidebar();
-            }
-        }
-
-        function syncCategoryFromDropdown() {
-            const val = document.getElementById('filterStatus').value;
-            switchCategory(val);
-        }
-
-        function checkDeadlineStatus(endDateStr, status) {
-            if (status === 'Hoàn thành') return { isUrgent: false, type: 'completed', text: 'Hoàn thành' };
-
-            const parts = endDateStr.split('-');
-            let endDate;
-            if (parts.length === 3 && parts[0].length === 4) {
-                endDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-            } else {
-                const p2 = endDateStr.split('/');
-                if (p2.length === 3) {
-                    endDate = new Date(parseInt(p2[2]), parseInt(p2[1]) - 1, parseInt(p2[0]));
-                } else {
-                    return { isUrgent: false, type: 'normal', text: 'Còn hạn' };
-                }
-            }
-
-            const diffDays = Math.ceil((endDate - SYSTEM_CURRENT_DATE) / (1000 * 60 * 60 * 24));
-
-            if (diffDays < 0) {
-                return { isUrgent: true, type: 'overdue', text: `QUÁ HẠN (${Math.abs(diffDays)}d)` };
-            } else if (diffDays <= 2) {
-                return { isUrgent: true, type: 'due-soon', text: diffDays === 0 ? 'ĐẾN HẠN HÔM NAY' : `ĐẾN HẠN (${diffDays}d)` };
-            }
-
-            return { isUrgent: false, type: 'normal', text: 'Còn hạn' };
-        }
-
-        function transferToOtherUnit(id) {
-            const record = reflectionsList.find(r => r.id === id);
-            if (!record) return;
-
-            if (confirm(`Xác nhận chuyển phản ánh #${id} sang "MỤC CỦA ĐƠN VỊ KHÁC"?`)) {
-                record.isOtherUnit = true;
-                record.notes = (record.notes ? record.notes + ' | ' : '') + 'Đã chuyển sang đơn vị khác xử lý.';
-                
-                saveStorageData();
-                renderTable();
-                if (!document.getElementById('editModal').classList.contains('hidden')) {
-                    closeEditModal();
-                }
-            }
-        }
-
-        function backToOurUnit(id) {
-            const record = reflectionsList.find(r => r.id === id);
-            if (!record) return;
-
-            if (confirm(`Khôi phục phản ánh #${id} trở về "PHẢN ÁNH CỦA BỘ PHẬN"?`)) {
-                record.isOtherUnit = false;
-                record.notes = (record.notes ? record.notes + ' | ' : '') + 'Đã thu hồi quay lại bộ phận.';
-                
-                saveStorageData();
-                renderTable();
-            }
-        }
-
-        function openAddModal() {
-            document.getElementById('addReflectForm').reset();
-            uploadedImageBase64 = null;
-            removeSelectedImage();
-            
-            const now = new Date();
-            const timeStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-            document.getElementById('addTime').value = timeStr;
-            
-            const end = new Date();
-            end.setDate(end.getDate() + 7);
-            document.getElementById('addEndDate').value = end.toISOString().split('T')[0];
-
-            document.getElementById('addModal').classList.remove('hidden');
-        }
-
-        function closeAddModal() {
-            document.getElementById('addModal').classList.add('hidden');
-        }
-
-        function previewImage(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    uploadedImageBase64 = e.target.result;
-                    document.getElementById('imagePreview').src = uploadedImageBase64;
-                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
-                    document.getElementById('imageUploadBtn').classList.add('hidden');
-                }
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function removeSelectedImage() {
-            uploadedImageBase64 = null;
-            document.getElementById('addImageInput').value = '';
-            document.getElementById('imagePreview').src = '';
-            document.getElementById('imagePreviewContainer').classList.add('hidden');
-            document.getElementById('imageUploadBtn').classList.remove('hidden');
-        }
-
-        function saveNewReflection(e) {
-            e.preventDefault();
-
-            const code = document.getElementById('addCode').value.trim();
-            const time = document.getElementById('addTime').value.trim();
-            const name = document.getElementById('addName').value.trim();
-            const type = document.getElementById('addType').value;
-            const content = document.getElementById('addContent').value.trim();
-            const endDateRaw = document.getElementById('addEndDate').value;
-            const status = document.getElementById('addStatus').value;
-
-            const dParts = endDateRaw.split('-');
-            const endDateDisplay = `${dParts[2]}/${dParts[1]}/${dParts[0]}`;
-            const dateRangeStr = `${time.split(' ')[0]} - ${endDateDisplay}`;
-
-            const newObj = {
-                id: code,
-                name: name,
-                time: time,
-                content: content,
-                type: type,
-                dateRange: dateRangeStr,
-                endDate: endDateRaw,
-                status: status,
-                image: uploadedImageBase64 || '',
-                notes: 'Mới khởi tạo bởi Quản lý Trần Anh Khoa',
-                isOtherUnit: false
-            };
-
-            reflectionsList.unshift(newObj);
-            saveStorageData();
-
-            closeAddModal();
-            switchCategory('active');
-            alert(`Đã thêm thành công phản ánh #${code}!`);
-        }
-
-        function renderTable() {
-            const tbody = document.getElementById('reflectTableBody');
-            const mobileBody = document.getElementById('reflectMobileBody');
-            const keyword = document.getElementById('filterKeyword').value.toLowerCase();
-
-            tbody.innerHTML = '';
-            mobileBody.innerHTML = '';
-
-            let activeCnt = 0;
-            let urgentCnt = 0;
-            let otherCnt = 0;
-            let completedCnt = 0;
-
-            reflectionsList.forEach(item => {
-                const dl = checkDeadlineStatus(item.endDate, item.status);
-                if (item.isOtherUnit) {
-                    otherCnt++;
-                } else if (item.status === 'Hoàn thành') {
-                    completedCnt++;
-                } else {
-                    activeCnt++;
-                    if (dl.isUrgent) urgentCnt++;
-                }
-            });
-
-            document.getElementById('activeBadgeCount').innerText = activeCnt;
-            document.getElementById('urgentBadgeCount').innerText = urgentCnt;
-            document.getElementById('otherUnitBadgeCount').innerText = otherCnt;
-            document.getElementById('completedBadgeCount').innerText = completedCnt;
-
-            const filteredList = reflectionsList.filter(item => {
-                const dl = checkDeadlineStatus(item.endDate, item.status);
-                const matchKw = item.id.toLowerCase().includes(keyword) || 
-                                item.name.toLowerCase().includes(keyword) || 
-                                item.content.toLowerCase().includes(keyword);
-
-                let matchCat = false;
-                if (currentCategory === 'active') {
-                    matchCat = !item.isOtherUnit && item.status !== 'Hoàn thành';
-                } else if (currentCategory === 'urgent') {
-                    matchCat = !item.isOtherUnit && dl.isUrgent && item.status !== 'Hoàn thành';
-                } else if (currentCategory === 'other_unit') {
-                    matchCat = item.isOtherUnit === true;
-                } else if (currentCategory === 'completed') {
-                    matchCat = !item.isOtherUnit && item.status === 'Hoàn thành';
-                }
-
-                return matchKw && matchCat;
-            });
-
-            document.getElementById('currentListCount').innerText = `Hiển thị: ${filteredList.length} phản ánh`;
-
-            if (filteredList.length === 0) {
-                const emptyMsg = `<div class="text-center py-8 text-slate-400 text-xs">
-                    <i class="fa-regular fa-folder-open text-3xl mb-1 block"></i>
-                    Không có phản ánh nào trong mục này.
-                </div>`;
-                tbody.innerHTML = `<tr><td colspan="8">${emptyMsg}</td></tr>`;
-                mobileBody.innerHTML = emptyMsg;
+            if (distance <= 0) {
+                document.getElementById('countdown-label').textContent = 'LỄ HỘI NÚI BÂN – HÀO KHÍ TÂY SƠN ĐANG DIỄN RA!';
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
                 return;
             }
 
-            filteredList.forEach((item, index) => {
-                const deadline = checkDeadlineStatus(item.endDate, item.status);
-                let statusBadge = '';
-                let rowBgClass = 'table-row-hover';
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-                if (item.isOtherUnit) {
-                    statusBadge = `<span class="bg-purple-100 text-purple-800 border border-purple-200 px-2 py-0.5 rounded-full font-bold text-[10px]"><i class="fa-solid fa-share-from-square"></i> Đơn vị khác</span>`;
-                } else if (item.status === 'Hoàn thành') {
-                    statusBadge = `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold text-[10px]"><i class="fa-solid fa-check-double"></i> Hoàn thành</span>`;
-                } else if (deadline.isUrgent) {
-                    rowBgClass = 'urgent-row border-l-4 border-l-red-600';
-                    statusBadge = `<span class="bg-red-600 text-white font-extrabold px-2 py-0.5 rounded text-[10px] animate-pulse-red inline-flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> ${deadline.text}</span>`;
-                } else {
-                    statusBadge = `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold text-[10px]"><i class="fa-solid fa-spinner animate-spin"></i> Đang xử lý</span>`;
-                }
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
 
-                const imgHtml = item.image ? `<img src="${item.image}" class="w-10 h-10 object-cover rounded border shadow-sm mt-1" alt="Ảnh PA">` : '';
-                const typeBadge = item.type === 'Hỏi đáp' ? `<span class="bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded text-[10px]">Hỏi đáp</span>` : `<span class="bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded text-[10px]">Phản ánh</span>`;
-
-                // Desktop Row
-                const tr = document.createElement('tr');
-                tr.className = `${rowBgClass} transition border-b border-slate-100 text-xs`;
-                tr.innerHTML = `
-                    <td class="py-2.5 px-2 text-center font-medium text-slate-500">${index + 1}</td>
-                    <td class="py-2.5 px-3">
-                        <span class="font-extrabold text-hues-700 hover:underline cursor-pointer" onclick="openEditModal('${item.id}')">#${item.id}</span>
-                        ${imgHtml}
-                    </td>
-                    <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap">${item.time}</td>
-                    <td class="py-2.5 px-3">
-                        <div class="font-bold text-slate-900">${item.name}</div>
-                        ${item.notes ? `<div class="text-[10px] text-blue-700 mt-1 bg-blue-50/80 p-1 rounded border border-blue-100"><i class="fa-solid fa-user-shield text-hues-600"></i> ${item.notes}</div>` : ''}
-                    </td>
-                    <td class="py-2.5 px-3 text-center">${typeBadge}</td>
-                    <td class="py-2.5 px-3 text-center text-slate-600 font-medium whitespace-nowrap text-[11px]">${item.dateRange}</td>
-                    <td class="py-2.5 px-3 text-center">${statusBadge}</td>
-                    <td class="py-2.5 px-3 text-center">
-                        <div class="flex items-center justify-center gap-1">
-                            <button onclick="openEditModal('${item.id}')" class="bg-hues-600 hover:bg-hues-700 text-white font-bold text-[11px] px-2 py-1 rounded shadow-sm transition flex items-center gap-1">
-                                <i class="fa-solid fa-pen-to-square"></i> Sửa
-                            </button>
-                            ${!item.isOtherUnit ? `
-                            <button onclick="transferToOtherUnit('${item.id}')" title="Chuyển sang Đơn vị khác" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-[11px] px-2 py-1 rounded shadow-sm transition flex items-center gap-1">
-                                <i class="fa-solid fa-share"></i> Chuyển
-                            </button>` : `
-                            <button onclick="backToOurUnit('${item.id}')" title="Quay lại nằm yên ở Bộ phận" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-2 py-1 rounded shadow-sm transition flex items-center gap-1">
-                                <i class="fa-solid fa-rotate-left"></i> Back
-                            </button>`}
-                        </div>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-
-                // Mobile Card
-                const card = document.createElement('div');
-                card.className = `p-3 ${rowBgClass} space-y-2 text-xs border-b border-slate-100`;
-                card.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <span class="font-black text-hues-700 text-sm">#${item.id}</span>
-                        <div class="flex items-center gap-1">${typeBadge} ${statusBadge}</div>
-                    </div>
-                    <div class="font-black text-slate-900">${item.name}</div>
-                    ${item.image ? `<div class="mt-1"><img src="${item.image}" class="max-h-24 rounded border shadow-sm"></div>` : ''}
-                    <div class="text-[11px] text-slate-500 flex justify-between items-center">
-                        <span><i class="fa-regular fa-clock mr-1"></i>${item.time}</span>
-                        <span><i class="fa-regular fa-calendar-check mr-1"></i>Hạn: ${item.dateRange}</span>
-                    </div>
-                    ${item.notes ? `<div class="text-[10px] text-blue-700 bg-blue-50 p-1.5 rounded border border-blue-100"><i class="fa-solid fa-user-shield"></i> ${item.notes}</div>` : ''}
-                    <div class="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
-                        ${!item.isOtherUnit ? `
-                        <button onclick="transferToOtherUnit('${item.id}')" class="bg-purple-600 text-white font-bold text-[11px] px-2.5 py-1 rounded shadow-sm flex items-center gap-1">
-                            <i class="fa-solid fa-share"></i> Chuyển Đơn Vị Khác
-                        </button>` : `
-                        <button onclick="backToOurUnit('${item.id}')" class="bg-emerald-600 text-white font-bold text-[11px] px-2.5 py-1 rounded shadow-sm flex items-center gap-1">
-                            <i class="fa-solid fa-rotate-left"></i> Quay lại Bộ Phận
-                        </button>`}
-                        <button onclick="openEditModal('${item.id}')" class="bg-hues-600 text-white font-bold text-[11px] px-2.5 py-1 rounded shadow-sm flex items-center gap-1">
-                            <i class="fa-solid fa-pen-to-square"></i> Cập Nhật
-                        </button>
-                    </div>
-                `;
-                mobileBody.appendChild(card);
+        // 3. Interactive Schedule Tabs
+        function switchScheduleDay(dayId) {
+            // Hide all panels
+            document.querySelectorAll('.schedule-panel').forEach(panel => {
+                panel.classList.add('hidden');
             });
-        }
+            // Reset all tab buttons
+            document.querySelectorAll('.schedule-tab').forEach(tab => {
+                tab.classList.remove('bg-tayson-red', 'text-white', 'border-amber-400', 'shadow-md');
+                tab.classList.add('bg-white', 'text-stone-700', 'border-amber-200/80');
+                const spans = tab.querySelectorAll('span');
+                if (spans[0]) spans[0].className = 'block text-xs uppercase tracking-wider text-stone-500';
+                if (spans[2]) spans[2].className = 'px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs';
+            });
 
-        function openEditModal(id) {
-            selectedId = id;
-            const record = reflectionsList.find(r => r.id === id);
-            if (!record) return;
-
-            document.getElementById('editCode').innerText = record.id;
-            document.getElementById('editTitle').innerText = record.name;
-            document.getElementById('editStatus').value = record.isOtherUnit ? 'Chuyển đơn vị khác' : record.status;
-            document.getElementById('editProcessContent').value = record.notes || '';
-
-            const imgBox = document.getElementById('editImageDisplay');
-            if (record.image) {
-                imgBox.innerHTML = `<span class="font-bold text-slate-500 block mb-1">Hình ảnh đính kèm:</span><img src="${record.image}" class="max-h-28 rounded border shadow-sm">`;
-            } else {
-                imgBox.innerHTML = '';
-            }
-
-            const deadline = checkDeadlineStatus(record.endDate, record.status);
-            const badgeBox = document.getElementById('editDeadlineBadge');
-            
-            if (deadline.isUrgent && !record.isOtherUnit) {
-                badgeBox.innerHTML = `
-                    <div class="bg-red-100 border border-red-300 text-red-800 p-2 rounded-lg text-xs font-bold flex items-center justify-between">
-                        <span><i class="fa-solid fa-triangle-exclamation text-red-600 mr-1"></i> TÌNH TRẠNG:</span>
-                        <span class="bg-red-600 text-white px-2 py-0.5 rounded text-[10px] animate-pulse">${deadline.text}</span>
-                    </div>
-                `;
-            } else {
-                badgeBox.innerHTML = `<div class="text-[11px] text-slate-500">Hạn giải quyết: <strong class="text-slate-700">${record.dateRange}</strong></div>`;
-            }
-
-            document.getElementById('editModal').classList.remove('hidden');
-        }
-
-        function closeEditModal() {
-            document.getElementById('editModal').classList.add('hidden');
-            selectedId = null;
-        }
-
-        function executeTransferFromModal() {
-            if (selectedId) transferToOtherUnit(selectedId);
-        }
-
-        function saveEditInfo() {
-            if (!selectedId) return;
-
-            const record = reflectionsList.find(r => r.id === selectedId);
-            if (record) {
-                const statusVal = document.getElementById('editStatus').value;
-                if (statusVal === 'Chuyển đơn vị khác') {
-                    record.isOtherUnit = true;
-                } else {
-                    record.status = statusVal;
-                    record.isOtherUnit = false;
-                }
-                record.notes = document.getElementById('editProcessContent').value;
-
-                saveStorageData();
-                renderTable();
-                closeEditModal();
+            // Activate chosen tab & panel
+            const activePanel = document.getElementById('panel-' + dayId);
+            const activeTab = document.getElementById('tab-' + dayId);
+            if (activePanel && activeTab) {
+                activePanel.classList.remove('hidden');
+                activeTab.classList.remove('bg-white', 'text-stone-700', 'border-amber-200/80');
+                activeTab.classList.add('bg-tayson-red', 'text-white', 'border-amber-400', 'shadow-md');
+                const spans = activeTab.querySelectorAll('span');
+                if (spans[0]) spans[0].className = 'block text-xs uppercase tracking-wider text-amber-200';
+                if (spans[2]) spans[2].className = 'px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 text-xs';
             }
         }
 
-        window.onload = function() {
-            loadStorageData();
-            renderTable();
+        // 4. Interactive Masterplan Zones Data
+        const zoneData = {
+            1: {
+                badge: 'KHU 1 • ĐIỂM KHỞI ĐẦU HÀNH TRÌNH',
+                badgeClass: 'bg-blue-100 text-blue-800',
+                title: 'Khu 1: Hành Quân Thần Tốc',
+                desc: 'Không gian chào đón du khách ngay trục chính tiến lên Núi Bân, tái hiện khí thế hành quân thần tốc của nghĩa quân Tây Sơn với hệ thống cờ phướn rực rỡ, trống trận hào hùng và các thử thách vận động mở màn.',
+                highlights: [
+                    'Check-in cổng chào sử thi Tây Sơn – Quang Trung',
+                    'Đón đoàn Quảng diễn đường phố từ đường Duy Tân',
+                    'Trải nghiệm nhịp trống xuất quân đầu năm'
+                ]
+            },
+            2: {
+                badge: 'KHU 2 • TINH HOA THỦ CÔNG HUẾ',
+                badgeClass: 'bg-sky-100 text-sky-800',
+                title: 'Khu 2: Nghề Di Sản',
+                desc: 'Tôn vinh bàn tay tài hoa của nghệ nhân xứ Huế. Du khách được trực tiếp trải nghiệm chằm nón lá, in tranh dân gian truyền thống và làm hoa thủ công dưới tán cây xanh mát.',
+                highlights: [
+                    'Trải nghiệm chằm nón lá Huế cùng nghệ nhân',
+                    'In tranh dân gian và làm hoa giấy truyền thống',
+                    'Lưu giữ tác phẩm thủ công làm quà kỷ niệm đầu Xuân'
+                ]
+            },
+            3: {
+                badge: 'KHU 3 • TRÒ CHƠI BIẾN ĐỘNG & RÈN LUYỆN',
+                badgeClass: 'bg-orange-100 text-orange-800',
+                title: 'Khu 3: Hồi Quân Thắng Trận (Biến Động)',
+                desc: 'Không gian vận động sôi nổi lấy cảm hứng từ thao trường luyện binh của nghĩa quân Tây Sơn với các trò chơi thử thách sự khéo léo, chính xác và tinh thần đồng đội.',
+                highlights: [
+                    'Thử tài bắn Thần công Ngọc Hồi & Phi tiêu',
+                    'Vượt cầu thăng bằng & Ném vòng chinh phục mục tiêu',
+                    'Bịt mắt đánh trống rộn ràng tiếng cười ngày hội'
+                ]
+            },
+            4: {
+                badge: 'KHU 4 • KHÔNG GIAN LỊCH SỬ & CỔ PHỤC',
+                badgeClass: 'bg-purple-100 text-purple-800',
+                title: 'Khu 4: Hào Khí Tây Sơn',
+                desc: 'Nơi giao thoa giữa ký ức lịch sử và trải nghiệm thị giác. Du khách khoác lên mình những bộ cổ phục Việt, trang phục võ tướng Tây Sơn để ghi lại khoảnh khắc đáng nhớ trên vùng đất thiêng.',
+                highlights: [
+                    'Hóa thân trong trang phục truyền thống & cổ phục',
+                    'Ghép tranh lịch sử chiến thắng Ngọc Hồi – Đống Đa',
+                    'Đấu trí Cờ tướng nhỏ giữa không gian núi rừng'
+                ]
+            },
+            5: {
+                badge: 'KHU 5 • KẾT NỐI CỘNG ĐỒNG AN CỰU',
+                badgeClass: 'bg-rose-100 text-rose-800',
+                title: 'Khu 5: Hội Ngộ Kết Nối – Trưng Bày Dân Sinh',
+                desc: 'Không gian giao lưu ấm áp của Nhân dân phường An Cựu và du khách thập phương, giới thiệu nét đẹp đời sống văn hóa, sinh hoạt cộng đồng và thành tựu phát triển địa phương.',
+                highlights: [
+                    'Trưng bày hình ảnh, tư liệu văn hóa phường An Cựu',
+                    'Không gian giao lưu văn nghệ, sinh hoạt cộng đồng',
+                    'Điểm dừng chân kết nối các thế hệ đầu năm mới'
+                ]
+            },
+            6: {
+                badge: 'KHU 6 • ẨM THỰC & SẢN VẬT QUÊ HƯƠNG',
+                badgeClass: 'bg-emerald-100 text-emerald-800',
+                title: 'Khu 6: Lương Thực Hành Quân – Nông Sản Quê',
+                desc: 'Gợi nhắc hậu cần lương thảo nghĩa quân năm xưa qua hương vị ẩm thực dân dã đậm chất Huế và các sản vật nông nghiệp đặc trưng của địa phương.',
+                highlights: [
+                    'Thưởng thức ẩm thực truyền thống Huế & bánh trái quê nhà',
+                    'Giới thiệu nông sản sạch, đặc sản phường An Cựu',
+                    'Không gian thưởng trà đầu Xuân thanh tịnh'
+                ]
+            },
+            0: {
+                badge: 'HỆ THỐNG 16 GIAN HÀNG LỄ HỘI',
+                badgeClass: 'bg-red-100 text-tayson-red',
+                title: '16 Gian Hàng Văn Hóa & Ẩm Thực (08 Trái – 08 Phải)',
+                desc: 'Bố trí đối xứng hai bên trục đường tiến lên Tượng đài Quang Trung, tạo nên tuyến phố lễ hội sầm uất phục vụ Nhân dân và du khách suốt 3 ngày 01–03/01/2027.',
+                highlights: [
+                    '08 gian hàng bên trái: Thủ công mỹ nghệ, quà lưu niệm Huế',
+                    '08 gian hàng bên phải: Ẩm thực dân gian, nước giải khát & OCOP',
+                    'Mở cửa liên tục từ 08:00 ngày 01/01 đến 14:30 ngày 03/01/2027'
+                ]
+            }
         };
+
+        function selectZone(zoneId) {
+            const data = zoneData[zoneId];
+            if (!data) return;
+
+            const badgeEl = document.getElementById('zone-badge');
+            badgeEl.className = `inline-block px-3 py-1 rounded-full text-xs font-extrabold ${data.badgeClass}`;
+            badgeEl.textContent = data.badge;
+
+            document.getElementById('zone-title').textContent = data.title;
+            document.getElementById('zone-desc').textContent = data.desc;
+
+            const listEl = document.getElementById('zone-highlights');
+            listEl.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+        }
+
+        // 5. 11 Folk Games & Cultural Activities Data & Filtering
+        const activities = [
+            { title: 'Thần Công Ngọc Hồi', cat: 'game', icon: 'crosshair', color: 'bg-red-100 text-tayson-red', desc: 'Mô phỏng pháo thần công Tây Sơn, thử tài ngắm bắn chính xác vào mục tiêu.' },
+            { title: 'Bịt Mắt Đánh Trống', cat: 'game', icon: 'drum', color: 'bg-amber-100 text-amber-800', desc: 'Trò chơi dân gian vui nhộn, lắng nghe tiếng reo hò cổ vũ để gõ vang trống hội.' },
+            { title: 'Phi Tiêu', cat: 'game', icon: 'target', color: 'bg-orange-100 text-orange-700', desc: 'Rèn luyện sự tập trung và bản lĩnh thiện xạ qua từng lượt phi tiêu chuẩn xác.' },
+            { title: 'Cầu Thăng Bằng', cat: 'game', icon: 'footprints', color: 'bg-emerald-100 text-tayson-forest', desc: 'Giữ vững nhịp bước khéo léo trên cầu tre giữa tiếng cười rộn rã của bạn bè.' },
+            { title: 'Ném Vòng', cat: 'game', icon: 'circle-dot', color: 'bg-sky-100 text-sky-700', desc: 'Thử tài khéo tay ném vòng vào chóp nón lá truyền thống để nhận quà ngày hội.' },
+            { title: 'Cờ Tướng Nhỏ', cat: 'game', icon: 'grid', color: 'bg-stone-200 text-stone-800', desc: 'Góc đấu trí nhẹ nhàng dành cho người yêu cờ dưới bóng cây xanh Núi Bân.' },
+            { title: 'Trải Nghiệm Làm Nón', cat: 'craft', icon: 'sun', color: 'bg-yellow-100 text-yellow-800', desc: 'Tự tay chằm từng mũi kim trên khung nón lá Huế thanh tao cùng nghệ nhân.' },
+            { title: 'In Tranh Dân Gian', cat: 'craft', icon: 'stamp', color: 'bg-rose-100 text-rose-700', desc: 'Trải nghiệm kỹ thuật in mộc bản truyền thống với sắc màu rực rỡ đầu năm.' },
+            { title: 'Ghép Tranh Lịch Sử', cat: 'craft', icon: 'puzzle', color: 'bg-purple-100 text-purple-700', desc: 'Khám phá câu chuyện hào hùng Tây Sơn qua những mảnh ghép bức tranh chiến trận.' },
+            { title: 'Làm Hoa Truyền Thống', cat: 'craft', icon: 'flower-2', color: 'bg-pink-100 text-pink-700', desc: 'Khéo léo tạo hình những đóa hoa giấy, hoa ngũ sắc tươi thắm đón Xuân 2027.' },
+            { title: 'Chụp Ảnh Trang Phục', cat: 'craft', icon: 'camera', color: 'bg-indigo-100 text-indigo-700', desc: 'Hóa thân trong trang phục truyền thống, lưu giữ khoảnh khắc đẹp trên Núi Bân.' }
+        ];
+
+        function renderActivities(filter = 'all') {
+            const grid = document.getElementById('activities-grid');
+            const filtered = filter === 'all' ? activities : activities.filter(a => a.cat === filter);
+
+            grid.innerHTML = filtered.map((act, idx) => `
+                <div class="p-5 rounded-2xl bg-white border border-amber-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl ${act.color} flex items-center justify-center">
+                                <i data-lucide="${act.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                                ${act.cat === 'game' ? 'Trò chơi' : 'Trải nghiệm'}
+                            </span>
+                        </div>
+                        <h4 class="font-serif font-bold text-lg text-tayson-dark mb-1.5">${act.title}</h4>
+                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${act.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterActivities(cat) {
+            document.querySelectorAll('.act-filter').forEach(btn => {
+                btn.classList.remove('bg-tayson-red', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+            });
+            event.currentTarget.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+            event.currentTarget.classList.add('bg-tayson-red', 'text-white', 'shadow-sm');
+            renderActivities(cat);
+        }
+        renderActivities('all');
+
+        // 6. Interactive Human Chess Cheer Poll
+        let blueVotes = 142;
+        let redVotes = 154;
+        let hasVoted = false;
+
+        function voteChessTeam(team) {
+            if (hasVoted) {
+                document.getElementById('vote-feedback').textContent = 'Bạn đã gửi lượt bình chọn cổ vũ rồi! Hẹn gặp bạn tại sân Tượng đài Quang Trung.';
+                return;
+            }
+            if (team === 'blue') blueVotes++;
+            if (team === 'red') redVotes++;
+            hasVoted = true;
+
+            const total = blueVotes + redVotes;
+            const bluePct = Math.round((blueVotes / total) * 100);
+            const redPct = 100 - bluePct;
+
+            document.getElementById('blue-count').textContent = blueVotes;
+            document.getElementById('red-count').textContent = redVotes;
+            document.getElementById('blue-percent').textContent = bluePct + '%';
+            document.getElementById('red-percent').textContent = redPct + '%';
+            document.getElementById('blue-bar').style.width = bluePct + '%';
+            document.getElementById('red-bar').style.width = redPct + '%';
+
+            const teamName = team === 'blue' ? 'Đội Xanh' : 'Đội Đỏ';
+            document.getElementById('vote-feedback').textContent = `Cảm ơn bạn đã tiếp lửa cổ vũ cho ${teamName}!`;
+        }
+
+        // 7. Custom Modal Helpers & RSVP / Copy Invite
+        function showModal(title, message) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const day = document.getElementById('reg-day').value;
+            const size = document.getElementById('reg-size').value;
+
+            showModal(
+                'Đăng Ký Thành Công!',
+                `Trân trọng cảm ơn ${name} (${size}) đã đăng ký tham dự Lễ kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân vào ${day}. UBND Phường An Cựu hân hạnh đón tiếp!`
+            );
+            this.reset();
+        });
+
+        function copyEventInvite() {
+            const inviteText = `TRÂN TRỌNG KÍNH MỜI THAM DỰ LỄ KỶ NIỆM 238 NĂM NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ TẠI NÚI BÂN VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (01/01 - 03/01/2027) tại Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, TP. Huế.`;
+            const textarea = document.createElement('textarea');
+            textarea.value = inviteText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            showModal(
+                'Đã Sao Chép Giấy Mời!',
+                'Nội dung Giấy mời điện tử đã được sao chép vào bộ nhớ tạm. Bạn có thể dán để chia sẻ ngay với gia đình và bạn bè!'
+            );
+        }
+
+        // 8. Scroll Reveal Animation
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     </script>
 </body>
 </html>
