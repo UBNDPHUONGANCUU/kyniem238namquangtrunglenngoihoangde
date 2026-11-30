@@ -142,9 +142,9 @@
 
                 <!-- CTA & Mobile Button -->
                 <div class="flex items-center gap-3">
-                    <a href="#dang-ky" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-tayson-dark font-bold text-xs md:text-sm shadow-md transition transform hover:-translate-y-0.5">
-                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
-                        <span>Đăng Ký Tham Dự</span>
+                    <a href="#co-nguoi" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-tayson-dark font-bold text-xs md:text-sm shadow-md transition transform hover:-translate-y-0.5">
+                        <i data-lucide="swords" class="w-4 h-4"></i>
+                        <span>Chơi Cờ Người</span>
                     </a>
                     <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2 rounded-lg text-amber-200 hover:bg-tayson-red/60 transition">
                         <i data-lucide="menu" class="w-6 h-6"></i>
@@ -158,12 +158,12 @@
             <a href="#lich-su" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Dấu Ấn Lịch Sử Núi Bân</a>
             <a href="#lich-trinh" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Lịch Trình Lễ Hội (01–03/01/2027)</a>
             <a href="#so-do" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Sơ Đồ 6 Phân Khu & 11 Trải Nghiệm</a>
-            <a href="#co-nguoi" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Thi Đấu Cờ Người (Đội Xanh vs Đội Đỏ)</a>
+            <a href="#co-nguoi" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Cờ Người Tương Tác (Đội Xanh vs Đội Đỏ)</a>
             <a href="#giay-moi" class="block px-3 py-2.5 rounded-lg text-amber-100 hover:bg-tayson-red/50 font-medium">Giấy Mời Điện Tử & Chỉ Dẫn</a>
             <div class="pt-2">
-                <a href="#dang-ky" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-amber-500 text-tayson-dark font-bold text-sm">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    Đăng Ký Check-in Đầu Năm
+                <a href="#co-nguoi" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-amber-500 text-tayson-dark font-bold text-sm">
+                    <i data-lucide="swords" class="w-4 h-4"></i>
+                    Trải Nghiệm Cờ Người Ngay
                 </a>
             </div>
         </div>
@@ -824,9 +824,9 @@
                     </div>
                     <!-- Filter Buttons -->
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="filterActivities('all')" class="act-filter px-4 py-2 rounded-full bg-tayson-red text-white text-xs font-bold shadow-sm transition">Tất cả (11)</button>
-                        <button onclick="filterActivities('game')" class="act-filter px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 hover:border-amber-400 text-xs font-bold transition">Trò chơi dân gian (6)</button>
-                        <button onclick="filterActivities('craft')" class="act-filter px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 hover:border-amber-400 text-xs font-bold transition">Thủ công & Cổ phục (5)</button>
+                        <button onclick="filterActivities('all', this)" class="act-filter px-4 py-2 rounded-full bg-tayson-red text-white text-xs font-bold shadow-sm transition">Tất cả (11)</button>
+                        <button onclick="filterActivities('game', this)" class="act-filter px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 hover:border-amber-400 text-xs font-bold transition">Trò chơi dân gian (6)</button>
+                        <button onclick="filterActivities('craft', this)" class="act-filter px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 hover:border-amber-400 text-xs font-bold transition">Thủ công & Cổ phục (5)</button>
                     </div>
                 </div>
 
@@ -852,13 +852,13 @@
         </div>
     </section>
 
-    <!-- ==================== 5. ĐIỂM NHẤN ĐẶC SẮC: THI ĐẤU CỜ NGƯỜI ==================== -->
+    <!-- ==================== 5. ĐIỂM NHẤN ĐẶC SẮC: CỜ NGƯỜI TƯƠNG TÁC ==================== -->
     <section id="co-nguoi" class="py-16 sm:py-24 bg-gradient-to-br from-tayson-dark via-tayson-red to-tayson-dark text-white relative overflow-hidden">
         <!-- Decorative Chess Grid Overlay -->
         <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: linear-gradient(to right, #F59E0B 1px, transparent 1px), linear-gradient(to bottom, #F59E0B 1px, transparent 1px); background-size: 48px 48px;"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+            <div class="text-center max-w-3xl mx-auto mb-10 reveal">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-bold uppercase tracking-widest mb-3">
                     <i data-lucide="swords" class="w-4 h-4"></i> Điểm Nhấn Đặc Sắc Ngày Hội
                 </span>
@@ -866,34 +866,34 @@
                     CỜ NGƯỜI – ĐẤU TRÍ, SO TÀI, RỘN RÀNG NGÀY HỘI!
                 </h2>
                 <p class="text-amber-100/90 text-sm sm:text-base leading-relaxed">
-                    Không chỉ là những nước cờ cân não trên bàn cờ khổng lồ trước Tượng đài Hoàng đế Quang Trung, mỗi nước đi còn là một màn biểu diễn <strong>võ thuật cổ truyền</strong> đẹp mắt, những đường thương điêu luyện hòa cùng tiếng trống hội vang dội Núi Bân!
+                    Trải nghiệm bàn cờ tướng hình người ngay trên trình duyệt: mỗi quân cờ là một võ sĩ – tướng lĩnh hóa thân trên sa bàn (<strong>Tướng, Sĩ, Tượng, Xe, Pháo, Mã, Tốt</strong>), có thể chọn quân và điều khiển nước đi trực tiếp!
                 </p>
             </div>
 
             <!-- Match Schedule Cards -->
-            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12 reveal">
-                <div class="p-6 rounded-2xl bg-black/35 border border-amber-400/40 backdrop-blur-sm flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-tayson-dark flex items-center justify-center font-serif font-black text-xl flex-shrink-0 shadow">
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10 reveal">
+                <div class="p-5 sm:p-6 rounded-2xl bg-black/35 border border-amber-400/40 backdrop-blur-sm flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500 text-tayson-dark flex items-center justify-center font-serif font-black text-lg flex-shrink-0 shadow">
                         I
                     </div>
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Buổi Biểu Diễn Thứ Nhất (Chiều)</span>
-                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-white mt-0.5">14h00 – 17h00 • Thứ Sáu, 01/01/2027</h3>
-                        <p class="text-sm text-amber-100/80 mt-1.5 flex items-center gap-1.5">
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-white mt-0.5">14h00 – 17h00 • Thứ Sáu, 01/01/2027</h3>
+                        <p class="text-xs sm:text-sm text-amber-100/80 mt-1 flex items-center gap-1.5">
                             <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
                             <span>Sân Tượng đài Hoàng đế Quang Trung, đường Ngự Bình, P. An Cựu</span>
                         </p>
                     </div>
                 </div>
 
-                <div class="p-6 rounded-2xl bg-black/35 border border-amber-400/40 backdrop-blur-sm flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-tayson-dark flex items-center justify-center font-serif font-black text-xl flex-shrink-0 shadow">
+                <div class="p-5 sm:p-6 rounded-2xl bg-black/35 border border-amber-400/40 backdrop-blur-sm flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500 text-tayson-dark flex items-center justify-center font-serif font-black text-lg flex-shrink-0 shadow">
                         II
                     </div>
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Buổi Biểu Diễn Thứ Hai (Sáng)</span>
-                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-white mt-0.5">08h00 – 11h30 • Thứ Bảy, 02/01/2027</h3>
-                        <p class="text-sm text-amber-100/80 mt-1.5 flex items-center gap-1.5">
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-white mt-0.5">08h00 – 11h30 • Thứ Bảy, 02/01/2027</h3>
+                        <p class="text-xs sm:text-sm text-amber-100/80 mt-1 flex items-center gap-1.5">
                             <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
                             <span>Sân Tượng đài Hoàng đế Quang Trung, đường Ngự Bình, P. An Cựu</span>
                         </p>
@@ -901,68 +901,165 @@
                 </div>
             </div>
 
-            <!-- Interactive Team Cheer / Voting Arena -->
-            <div class="max-w-4xl mx-auto rounded-3xl bg-white/10 border border-amber-300/40 p-6 sm:p-8 backdrop-blur-md shadow-2xl reveal">
-                <div class="text-center mb-6">
-                    <h3 class="font-serif font-bold text-2xl sm:text-3xl text-amber-300">
-                        Đội Xanh Hay Đội Đỏ Sẽ Giành Chiến Thắng?
-                    </h3>
-                    <p class="text-sm text-amber-100/85 mt-1">Bình chọn cổ vũ cho đội quân cờ bạn yêu thích ngay hôm nay!</p>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-5 items-center">
-                    <!-- Team Blue -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-800/90 to-teal-950/90 border-2 border-emerald-400/60 text-center">
-                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-300 text-emerald-300 font-serif font-black text-2xl mb-3">
-                            將
-                        </div>
-                        <h4 class="font-serif font-extrabold text-2xl text-emerald-300">ĐỘI XANH</h4>
-                        <p class="text-xs text-emerald-100/80 mb-4">Mưu lược thâm sâu • Thế trận vững vàng</p>
-                        <button onclick="voteChessTeam('blue')" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-sm shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2">
-                            <i data-lucide="thumbs-up" class="w-4 h-4"></i>
-                            <span>Cổ Vũ Đội Xanh</span>
-                        </button>
+            <!-- Interactive Playable Human Xiangqi Board -->
+            <div class="max-w-5xl mx-auto rounded-3xl bg-[#F6E6C6] text-stone-900 p-4 sm:p-7 border-2 border-amber-400 shadow-2xl reveal">
+                <!-- Board Control Bar -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 mb-5 border-b-2 border-amber-700/20">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span id="chess-turn-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-200 animate-pulse"></span>
+                            <span>Lượt đi: Đội Xanh (Bạn)</span>
+                        </span>
+                        <span id="chess-status-text" class="text-xs sm:text-sm font-semibold text-amber-950 bg-amber-200/70 px-3 py-1.5 rounded-xl">
+                            Chọn một quân Đội Xanh để xem nước đi
+                        </span>
                     </div>
 
-                    <!-- Team Red -->
-                    <div class="p-5 rounded-2xl bg-gradient-to-br from-red-800/90 to-rose-950/90 border-2 border-amber-400/70 text-center">
-                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-500/20 border border-amber-300 text-amber-300 font-serif font-black text-2xl mb-3">
-                            帥
-                        </div>
-                        <h4 class="font-serif font-extrabold text-2xl text-amber-300">ĐỘI ĐỎ</h4>
-                        <p class="text-xs text-amber-100/80 mb-4">Tiến công thần tốc • Hào khí Tây Sơn</p>
-                        <button onclick="voteChessTeam('red')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-tayson-dark font-extrabold text-sm shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2">
-                            <i data-lucide="flame" class="w-4 h-4"></i>
-                            <span>Cổ Vũ Đội Đỏ</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="chess-mode-btn" onclick="toggleChessMode()" class="px-3.5 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-amber-100 font-bold text-xs transition flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                            <span id="chess-mode-label">Chế độ: Đấu với máy (Đỏ)</span>
+                        </button>
+                        <button onclick="undoChessMove()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-stone-800 border border-amber-700/30 font-bold text-xs transition flex items-center gap-1.5">
+                            <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+                            <span>Đi lại</span>
+                        </button>
+                        <button onclick="resetChessGame()" class="px-3.5 py-2 rounded-xl bg-tayson-red hover:bg-tayson-crimson text-white font-bold text-xs transition flex items-center gap-1.5 shadow">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Ván mới</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Live Poll Progress Bar -->
-                <div class="mt-6 pt-5 border-t border-white/15">
-                    <div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
-                        <span class="text-emerald-300">Đội Xanh: <span id="blue-percent">48%</span> (<span id="blue-count">142</span> lượt)</span>
-                        <span class="text-amber-300">Đội Đỏ: <span id="red-percent">52%</span> (<span id="red-count">154</span> lượt)</span>
+                <!-- Board & Captured / Legend Side -->
+                <div class="grid lg:grid-cols-12 gap-6 items-start">
+                    <!-- Board Container (8 cols) -->
+                    <div class="lg:col-span-8 flex flex-col items-center">
+                        <div class="w-full max-w-[540px] rounded-2xl bg-[#E9C88B] p-3 sm:p-4 border-2 border-amber-900/50 shadow-inner">
+                            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-red-900 mb-2 px-1">
+                                <span>▲ Quân Đội Đỏ (Tây Sơn – Trên)</span>
+                                <span>Sân Bát Quái Núi Bân</span>
+                            </div>
+
+                            <div id="xiangqi-board-wrap" class="relative w-full aspect-[9/10] select-none rounded-lg overflow-hidden border border-amber-950/60 bg-[#F2D69E]">
+                                <!-- SVG Grid Lines -->
+                                <svg viewBox="0 0 900 1000" class="w-full h-full block">
+                                    <!-- Horizontal lines (10 rows, cell = 100, center offset = 50) -->
+                                    <g stroke="#5C2D0C" stroke-width="3">
+                                        <line x1="50" y1="50" x2="850" y2="50"/>
+                                        <line x1="50" y1="150" x2="850" y2="150"/>
+                                        <line x1="50" y1="250" x2="850" y2="250"/>
+                                        <line x1="50" y1="350" x2="850" y2="350"/>
+                                        <line x1="50" y1="450" x2="850" y2="450"/>
+                                        <line x1="50" y1="550" x2="850" y2="550"/>
+                                        <line x1="50" y1="650" x2="850" y2="650"/>
+                                        <line x1="50" y1="750" x2="850" y2="750"/>
+                                        <line x1="50" y1="850" x2="850" y2="850"/>
+                                        <line x1="50" y1="950" x2="850" y2="950"/>
+                                    </g>
+                                    <!-- Vertical lines top half (cols 0..8) -->
+                                    <g stroke="#5C2D0C" stroke-width="3">
+                                        <line x1="50" y1="50" x2="50" y2="450"/>
+                                        <line x1="150" y1="50" x2="150" y2="450"/>
+                                        <line x1="250" y1="50" x2="250" y2="450"/>
+                                        <line x1="350" y1="50" x2="350" y2="450"/>
+                                        <line x1="450" y1="50" x2="450" y2="450"/>
+                                        <line x1="550" y1="50" x2="550" y2="450"/>
+                                        <line x1="650" y1="50" x2="650" y2="450"/>
+                                        <line x1="750" y1="50" x2="750" y2="450"/>
+                                        <line x1="850" y1="50" x2="850" y2="450"/>
+                                    </g>
+                                    <!-- Vertical lines bottom half -->
+                                    <g stroke="#5C2D0C" stroke-width="3">
+                                        <line x1="50" y1="550" x2="50" y2="950"/>
+                                        <line x1="150" y1="550" x2="150" y2="950"/>
+                                        <line x1="250" y1="550" x2="250" y2="950"/>
+                                        <line x1="350" y1="550" x2="350" y2="950"/>
+                                        <line x1="450" y1="550" x2="450" y2="950"/>
+                                        <line x1="550" y1="550" x2="550" y2="950"/>
+                                        <line x1="650" y1="550" x2="650" y2="950"/>
+                                        <line x1="750" y1="550" x2="750" y2="950"/>
+                                        <line x1="850" y1="550" x2="850" y2="950"/>
+                                    </g>
+                                    <!-- Outer border lines across river -->
+                                    <line x1="50" y1="450" x2="50" y2="550" stroke="#5C2D0C" stroke-width="3"/>
+                                    <line x1="850" y1="450" x2="850" y2="550" stroke="#5C2D0C" stroke-width="3"/>
+                                    <!-- Palaces diagonals -->
+                                    <g stroke="#5C2D0C" stroke-width="2.5">
+                                        <line x1="350" y1="50" x2="550" y2="250"/>
+                                        <line x1="550" y1="50" x2="350" y2="250"/>
+                                        <line x1="350" y1="750" x2="550" y2="950"/>
+                                        <line x1="550" y1="750" x2="350" y2="950"/>
+                                    </g>
+                                    <!-- River Text -->
+                                    <text x="250" y="514" fill="#7C2D12" font-family="Playfair Display, serif" font-weight="bold" font-size="34" text-anchor="middle" opacity="0.75">SÔNG HƯƠNG</text>
+                                    <text x="650" y="514" fill="#7C2D12" font-family="Playfair Display, serif" font-weight="bold" font-size="34" text-anchor="middle" opacity="0.75">SÔNG HƯƠNG</text>
+                                </svg>
+
+                                <!-- Interactive Grid Cells & Human Pieces Overlay -->
+                                <div id="xiangqi-cells" class="absolute inset-0 grid grid-cols-9 grid-rows-10"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-950 mt-2 px-1">
+                                <span>▼ Quân Đội Xanh (Dưới – Đi trước)</span>
+                                <span id="chess-move-counter">Nước đi: 0</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="w-full h-3.5 rounded-full bg-black/40 overflow-hidden flex p-0.5 border border-white/20">
-                        <div id="blue-bar" class="h-full bg-emerald-400 rounded-l-full transition-all duration-500" style="width: 48%"></div>
-                        <div id="red-bar" class="h-full bg-amber-400 rounded-r-full transition-all duration-500" style="width: 52%"></div>
+
+                    <!-- Side Info & Captured Pieces (4 cols) -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="p-4 rounded-2xl bg-white/85 border border-amber-700/25 shadow-sm">
+                            <h4 class="font-serif font-bold text-base text-tayson-dark mb-2 flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4 text-tayson-red"></i>
+                                <span>Đội Hình Cờ Người Hóa Thân</span>
+                            </h4>
+                            <p class="text-xs text-stone-600 leading-relaxed mb-3">
+                                Mỗi quân cờ hiển thị biểu tượng võ tướng/binh chủng cùng chữ Hán – Việt để dễ nhận biết trên sân đấu:
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-stone-800">
+                                <div class="px-2.5 py-1.5 rounded-lg bg-amber-100/80"><strong>Tướng (帥/將):</strong> Chủ soái</div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-amber-100/80"><strong>Sĩ (仕/士):</strong> Cận vệ chéo</div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-amber-100/80"><strong>Tượng (相/象):</strong> Đi chéo 2 ô</div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-amber-100/80"><strong>Xe (俥/車):</strong> Đi thẳng ngang/dọc</div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-amber-100/80"><strong>Pháo (炮/砲):</strong> Phóng qua 1 quân</div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-amber-100/80"><strong>Mã (傌/馬):</strong> Đi chữ Nhật</div>
+                                <div class="col-span-2 px-2.5 py-1.5 rounded-lg bg-amber-100/80"><strong>Tốt (兵/卒):</strong> Tiến 1 ô, qua sông đi ngang</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white/85 border border-amber-700/25 shadow-sm space-y-3">
+                            <h4 class="font-serif font-bold text-sm text-tayson-dark">Quân Đã Bị Hạ Trên Sân</h4>
+                            <div>
+                                <span class="block text-[11px] font-bold text-red-800 mb-1">Quân Đỏ bị hạ:</span>
+                                <div id="captured-red" class="min-h-[28px] flex flex-wrap gap-1.5 text-xs text-stone-500 italic">Chưa có</div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-200">
+                                <span class="block text-[11px] font-bold text-emerald-800 mb-1">Quân Xanh bị hạ:</span>
+                                <div id="captured-blue" class="min-h-[28px] flex flex-wrap gap-1.5 text-xs text-stone-500 italic">Chưa có</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-amber-900/10 border border-amber-800/20">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-amber-950 mb-1.5">Lịch Sử Nước Đi Gần Nhất</h4>
+                            <ul id="chess-log" class="text-xs text-stone-700 space-y-1 max-h-32 overflow-y-auto">
+                                <li class="text-stone-500 italic">Chưa có nước đi nào. Đội Xanh đi trước!</li>
+                            </ul>
+                        </div>
                     </div>
-                    <p id="vote-feedback" class="text-center text-xs text-amber-200 mt-2.5 h-4 font-medium"></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 6. GIẤY MỜI ĐIỆN TỬ, ĐĂNG KÝ & CHỈ DẪN THAM QUAN ==================== -->
+    <!-- ==================== 6. GIẤY MỜI ĐIỆN TỬ & CHỈ DẪN THAM QUAN ==================== -->
     <section id="giay-moi" class="py-16 sm:py-24 dong-son-bg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-10 items-stretch">
                 
-                <!-- LEFT: DIGITAL IMPERIAL INVITATION SCROLL (6 cols) -->
-                <div class="lg:col-span-6 reveal flex">
+                <!-- LEFT: DIGITAL IMPERIAL INVITATION SCROLL (7 cols) -->
+                <div class="lg:col-span-7 reveal flex">
                     <div class="w-full rounded-3xl bg-gradient-to-b from-[#F9EED7] via-[#F4E2BE] to-[#EAD09E] text-tayson-dark p-6 sm:p-10 imperial-border shadow-2xl relative flex flex-col justify-between">
-                        <!-- Corner Ornaments -->
                         <div class="text-center border-b-2 border-tayson-red/30 pb-5">
                             <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-tayson-red">
                                 Ủy Ban Nhân Dân Phường An Cựu • Thành Phố Huế
@@ -1010,57 +1107,32 @@
                     </div>
                 </div>
 
-                <!-- RIGHT: GROUP REGISTRATION & LOCATION GUIDE (6 cols) -->
-                <div id="dang-ky" class="lg:col-span-6 reveal flex flex-col gap-6">
-                    <!-- Registration Form -->
-                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-200">
-                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-tayson-forest font-bold text-xs uppercase tracking-wider mb-2">
-                            Check-in Đầu Năm 2027
+                <!-- RIGHT: LOCATION GUIDE & HIGHLIGHTS (5 cols) -->
+                <div class="lg:col-span-5 reveal flex flex-col justify-between gap-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-200 space-y-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs uppercase tracking-wider">
+                            Thông Tin Tham Quan
                         </span>
-                        <h3 class="font-serif font-extrabold text-2xl sm:text-3xl text-tayson-dark mb-2">
-                            Đăng Ký Trải Nghiệm Nhóm & Gia Đình
+                        <h3 class="font-serif font-extrabold text-2xl sm:text-3xl text-tayson-dark">
+                            Điểm Hẹn Văn Hóa Đầu Năm 2027
                         </h3>
-                        <p class="text-stone-600 text-sm mb-5">
-                            Đăng ký trước thông tin để nhận nhắc lịch các khung giờ biểu diễn sử thi, thi đấu Cờ Người và hướng dẫn tham gia 11 trò chơi dân gian tại Núi Bân.
+                        <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                            Suốt 3 ngày từ <strong>01/01 đến 03/01/2027</strong>, không gian Núi Bân – đường Ngự Bình mở cửa chào đón Nhân dân và du khách tham quan miễn phí các khu trưng bày, gian hàng văn hóa – ẩm thực và khu trải nghiệm dân gian.
                         </p>
-
-                        <form id="rsvp-form" class="space-y-4">
-                            <div class="grid sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Họ và tên đại diện *</label>
-                                    <input type="text" id="reg-name" required placeholder="VD: Nguyễn Văn An" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-tayson-red focus:ring-2 focus:ring-tayson-red/20 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Số điện thoại / Zalo *</label>
-                                    <input type="tel" id="reg-phone" required placeholder="VD: 0905 xxx xxx" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-tayson-red focus:ring-2 focus:ring-tayson-red/20 outline-none text-sm">
-                                </div>
-                            </div>
-
-                            <div class="grid sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Ngày dự kiến tham dự</label>
-                                    <select id="reg-day" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-tayson-red outline-none text-sm bg-white">
-                                        <option value="Ngày 01/01/2027 (Khai mạc & Sử thi)">Ngày 01/01/2027 (Khai mạc & Sử thi)</option>
-                                        <option value="Ngày 02/01/2027 (Dâng hương & Cờ người)">Ngày 02/01/2027 (Dâng hương & Cờ người)</option>
-                                        <option value="Ngày 03/01/2027 (Trải nghiệm & Bế mạc)">Ngày 03/01/2027 (Trải nghiệm & Bế mạc)</option>
-                                        <option value="Cả 3 ngày lễ hội (01 - 03/01/2027)">Cả 3 ngày lễ hội (01 – 03/01/2027)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Số lượng thành viên</label>
-                                    <select id="reg-size" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-tayson-red outline-none text-sm bg-white">
-                                        <option value="Cá nhân / Cặp đôi (1-2 người)">Cá nhân / Cặp đôi (1–2 người)</option>
-                                        <option value="Gia đình (3-5 người)">Gia đình (3–5 người)</option>
-                                        <option value="Nhóm bạn / Đoàn thể (Trên 5 người)">Nhóm bạn / Đoàn thể (Trên 5 người)</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-tayson-red to-tayson-crimson hover:from-tayson-crimson hover:to-red-700 text-white font-bold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                                <span>Xác Nhận Đăng Ký Tham Gia</span>
-                            </button>
-                        </form>
+                        <ul class="space-y-3 text-sm text-stone-700 pt-2 border-t border-stone-100">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-tayson-forest mt-0.5 flex-shrink-0"></i>
+                                <span><strong>Quảng diễn đường phố:</strong> 07h00 – 08h00 ngày 01/01/2027 từ đường Duy Tân lên Núi Bân.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-tayson-red mt-0.5 flex-shrink-0"></i>
+                                <span><strong>Nghệ thuật Sử thi “Hoàng đế Quang Trung lên ngôi”:</strong> 19h00 – 21h00 ngày 01/01/2027.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0"></i>
+                                <span><strong>Hội thi dân gian 08 cụm thi đua & Bế mạc:</strong> Diễn ra ngày 02–03/01/2027, bế mạc 11h30 ngày 03/01/2027.</span>
+                            </li>
+                        </ul>
                     </div>
 
                     <!-- Location & Official Facebook Video Link Card -->
@@ -1140,7 +1212,7 @@
         </div>
     </footer>
 
-    <!-- ==================== CUSTOM MODAL / TOAST NOTIFICATION (NO ALERT) ==================== -->
+    <!-- ==================== CUSTOM MODAL / TOAST NOTIFICATION ==================== -->
     <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-400 text-center transform transition-all">
             <div class="w-14 h-14 rounded-full bg-emerald-100 text-tayson-forest flex items-center justify-center mx-auto mb-4">
@@ -1156,306 +1228,683 @@
 
     <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
     <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
-
-        // 1. Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        // Close mobile menu when clicking a link
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // 2. Countdown Timer to 07:00 on January 1, 2027 (Vietnam Time UTC+7)
-        const targetDate = new Date('2027-01-01T07:00:00+07:00').getTime();
-
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = targetDate - now;
-
-            if (distance <= 0) {
-                document.getElementById('countdown-label').textContent = 'LỄ HỘI NÚI BÂN – HÀO KHÍ TÂY SƠN ĐANG DIỄN RA!';
-                document.getElementById('cd-days').textContent = '00';
-                document.getElementById('cd-hours').textContent = '00';
-                document.getElementById('cd-minutes').textContent = '00';
-                document.getElementById('cd-seconds').textContent = '00';
-                return;
+        try {
+            // Initialize Lucide Icons
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                lucide.createIcons();
             }
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        // 3. Interactive Schedule Tabs
-        function switchScheduleDay(dayId) {
-            // Hide all panels
-            document.querySelectorAll('.schedule-panel').forEach(panel => {
-                panel.classList.add('hidden');
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
             });
-            // Reset all tab buttons
-            document.querySelectorAll('.schedule-tab').forEach(tab => {
-                tab.classList.remove('bg-tayson-red', 'text-white', 'border-amber-400', 'shadow-md');
-                tab.classList.add('bg-white', 'text-stone-700', 'border-amber-200/80');
-                const spans = tab.querySelectorAll('span');
-                if (spans[0]) spans[0].className = 'block text-xs uppercase tracking-wider text-stone-500';
-                if (spans[2]) spans[2].className = 'px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs';
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
             });
 
-            // Activate chosen tab & panel
-            const activePanel = document.getElementById('panel-' + dayId);
-            const activeTab = document.getElementById('tab-' + dayId);
-            if (activePanel && activeTab) {
-                activePanel.classList.remove('hidden');
-                activeTab.classList.remove('bg-white', 'text-stone-700', 'border-amber-200/80');
-                activeTab.classList.add('bg-tayson-red', 'text-white', 'border-amber-400', 'shadow-md');
-                const spans = activeTab.querySelectorAll('span');
-                if (spans[0]) spans[0].className = 'block text-xs uppercase tracking-wider text-amber-200';
-                if (spans[2]) spans[2].className = 'px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 text-xs';
-            }
-        }
+            // 2. Countdown Timer to 07:00 on January 1, 2027 (Vietnam Time UTC+7)
+            const targetDate = new Date('2027-01-01T07:00:00+07:00').getTime();
 
-        // 4. Interactive Masterplan Zones Data
-        const zoneData = {
-            1: {
-                badge: 'KHU 1 • ĐIỂM KHỞI ĐẦU HÀNH TRÌNH',
-                badgeClass: 'bg-blue-100 text-blue-800',
-                title: 'Khu 1: Hành Quân Thần Tốc',
-                desc: 'Không gian chào đón du khách ngay trục chính tiến lên Núi Bân, tái hiện khí thế hành quân thần tốc của nghĩa quân Tây Sơn với hệ thống cờ phướn rực rỡ, trống trận hào hùng và các thử thách vận động mở màn.',
-                highlights: [
-                    'Check-in cổng chào sử thi Tây Sơn – Quang Trung',
-                    'Đón đoàn Quảng diễn đường phố từ đường Duy Tân',
-                    'Trải nghiệm nhịp trống xuất quân đầu năm'
-                ]
-            },
-            2: {
-                badge: 'KHU 2 • TINH HOA THỦ CÔNG HUẾ',
-                badgeClass: 'bg-sky-100 text-sky-800',
-                title: 'Khu 2: Nghề Di Sản',
-                desc: 'Tôn vinh bàn tay tài hoa của nghệ nhân xứ Huế. Du khách được trực tiếp trải nghiệm chằm nón lá, in tranh dân gian truyền thống và làm hoa thủ công dưới tán cây xanh mát.',
-                highlights: [
-                    'Trải nghiệm chằm nón lá Huế cùng nghệ nhân',
-                    'In tranh dân gian và làm hoa giấy truyền thống',
-                    'Lưu giữ tác phẩm thủ công làm quà kỷ niệm đầu Xuân'
-                ]
-            },
-            3: {
-                badge: 'KHU 3 • TRÒ CHƠI BIẾN ĐỘNG & RÈN LUYỆN',
-                badgeClass: 'bg-orange-100 text-orange-800',
-                title: 'Khu 3: Hồi Quân Thắng Trận (Biến Động)',
-                desc: 'Không gian vận động sôi nổi lấy cảm hứng từ thao trường luyện binh của nghĩa quân Tây Sơn với các trò chơi thử thách sự khéo léo, chính xác và tinh thần đồng đội.',
-                highlights: [
-                    'Thử tài bắn Thần công Ngọc Hồi & Phi tiêu',
-                    'Vượt cầu thăng bằng & Ném vòng chinh phục mục tiêu',
-                    'Bịt mắt đánh trống rộn ràng tiếng cười ngày hội'
-                ]
-            },
-            4: {
-                badge: 'KHU 4 • KHÔNG GIAN LỊCH SỬ & CỔ PHỤC',
-                badgeClass: 'bg-purple-100 text-purple-800',
-                title: 'Khu 4: Hào Khí Tây Sơn',
-                desc: 'Nơi giao thoa giữa ký ức lịch sử và trải nghiệm thị giác. Du khách khoác lên mình những bộ cổ phục Việt, trang phục võ tướng Tây Sơn để ghi lại khoảnh khắc đáng nhớ trên vùng đất thiêng.',
-                highlights: [
-                    'Hóa thân trong trang phục truyền thống & cổ phục',
-                    'Ghép tranh lịch sử chiến thắng Ngọc Hồi – Đống Đa',
-                    'Đấu trí Cờ tướng nhỏ giữa không gian núi rừng'
-                ]
-            },
-            5: {
-                badge: 'KHU 5 • KẾT NỐI CỘNG ĐỒNG AN CỰU',
-                badgeClass: 'bg-rose-100 text-rose-800',
-                title: 'Khu 5: Hội Ngộ Kết Nối – Trưng Bày Dân Sinh',
-                desc: 'Không gian giao lưu ấm áp của Nhân dân phường An Cựu và du khách thập phương, giới thiệu nét đẹp đời sống văn hóa, sinh hoạt cộng đồng và thành tựu phát triển địa phương.',
-                highlights: [
-                    'Trưng bày hình ảnh, tư liệu văn hóa phường An Cựu',
-                    'Không gian giao lưu văn nghệ, sinh hoạt cộng đồng',
-                    'Điểm dừng chân kết nối các thế hệ đầu năm mới'
-                ]
-            },
-            6: {
-                badge: 'KHU 6 • ẨM THỰC & SẢN VẬT QUÊ HƯƠNG',
-                badgeClass: 'bg-emerald-100 text-emerald-800',
-                title: 'Khu 6: Lương Thực Hành Quân – Nông Sản Quê',
-                desc: 'Gợi nhắc hậu cần lương thảo nghĩa quân năm xưa qua hương vị ẩm thực dân dã đậm chất Huế và các sản vật nông nghiệp đặc trưng của địa phương.',
-                highlights: [
-                    'Thưởng thức ẩm thực truyền thống Huế & bánh trái quê nhà',
-                    'Giới thiệu nông sản sạch, đặc sản phường An Cựu',
-                    'Không gian thưởng trà đầu Xuân thanh tịnh'
-                ]
-            },
-            0: {
-                badge: 'HỆ THỐNG 16 GIAN HÀNG LỄ HỘI',
-                badgeClass: 'bg-red-100 text-tayson-red',
-                title: '16 Gian Hàng Văn Hóa & Ẩm Thực (08 Trái – 08 Phải)',
-                desc: 'Bố trí đối xứng hai bên trục đường tiến lên Tượng đài Quang Trung, tạo nên tuyến phố lễ hội sầm uất phục vụ Nhân dân và du khách suốt 3 ngày 01–03/01/2027.',
-                highlights: [
-                    '08 gian hàng bên trái: Thủ công mỹ nghệ, quà lưu niệm Huế',
-                    '08 gian hàng bên phải: Ẩm thực dân gian, nước giải khát & OCOP',
-                    'Mở cửa phục vụ xuyên suốt từ ngày 01/01 đến 11h30 ngày 03/01/2027'
-                ]
-            }
-        };
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
 
-        function selectZone(zoneId) {
-            const data = zoneData[zoneId];
-            if (!data) return;
-
-            const badgeEl = document.getElementById('zone-badge');
-            badgeEl.className = `inline-block px-3 py-1 rounded-full text-xs font-extrabold ${data.badgeClass}`;
-            badgeEl.textContent = data.badge;
-
-            document.getElementById('zone-title').textContent = data.title;
-            document.getElementById('zone-desc').textContent = data.desc;
-
-            const listEl = document.getElementById('zone-highlights');
-            listEl.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
-        }
-
-        // 5. 11 Folk Games & Cultural Activities Data & Filtering (Exact order 1 - 11)
-        const activities = [
-            { num: '01', title: 'Cờ tướng nhỏ', cat: 'game', icon: 'grid', color: 'bg-stone-200 text-stone-800', desc: 'Góc đấu trí nhẹ nhàng dành cho người yêu cờ dưới bóng cây xanh Núi Bân.' },
-            { num: '02', title: 'Cầu thăng bằng', cat: 'game', icon: 'footprints', color: 'bg-emerald-100 text-tayson-forest', desc: 'Giữ vững nhịp bước khéo léo trên cầu tre giữa tiếng cười rộn rã của bạn bè.' },
-            { num: '03', title: 'Ném vòng', cat: 'game', icon: 'circle-dot', color: 'bg-sky-100 text-sky-700', desc: 'Thử tài khéo tay ném vòng vào chóp nón lá truyền thống để nhận quà ngày hội.' },
-            { num: '04', title: 'Trải nghiệm làm nón', cat: 'craft', icon: 'sun', color: 'bg-yellow-100 text-yellow-800', desc: 'Tự tay chằm từng mũi kim trên khung nón lá Huế thanh tao cùng nghệ nhân.' },
-            { num: '05', title: 'Thần công Ngọc Hồi', cat: 'game', icon: 'crosshair', color: 'bg-red-100 text-tayson-red', desc: 'Mô phỏng pháo thần công Tây Sơn, thử tài ngắm bắn chính xác vào mục tiêu.' },
-            { num: '06', title: 'Bịt mắt đánh trống', cat: 'game', icon: 'drum', color: 'bg-amber-100 text-amber-800', desc: 'Trò chơi dân gian vui nhộn, lắng nghe tiếng reo hò cổ vũ để gõ vang trống hội.' },
-            { num: '07', title: 'Phi tiêu', cat: 'game', icon: 'target', color: 'bg-orange-100 text-orange-700', desc: 'Rèn luyện sự tập trung và bản lĩnh thiện xạ qua từng lượt phi tiêu chuẩn xác.' },
-            { num: '08', title: 'In tranh', cat: 'craft', icon: 'stamp', color: 'bg-rose-100 text-rose-700', desc: 'Trải nghiệm kỹ thuật in mộc bản dân gian truyền thống với sắc màu rực rỡ đầu năm.' },
-            { num: '09', title: 'Ghép tranh', cat: 'craft', icon: 'puzzle', color: 'bg-purple-100 text-purple-700', desc: 'Khám phá câu chuyện hào hùng Tây Sơn qua những mảnh ghép bức tranh lịch sử.' },
-            { num: '10', title: 'Làm hoa', cat: 'craft', icon: 'flower-2', color: 'bg-pink-100 text-pink-700', desc: 'Khéo léo tạo hình những đóa hoa giấy, hoa ngũ sắc tươi thắm đón Xuân 2027.' },
-            { num: '11', title: 'Chụp ảnh trang phục', cat: 'craft', icon: 'camera', color: 'bg-indigo-100 text-indigo-700', desc: 'Hóa thân trong trang phục truyền thống, lưu giữ khoảnh khắc đẹp trên Núi Bân.' }
-        ];
-
-        function renderActivities(filter = 'all') {
-            const grid = document.getElementById('activities-grid');
-            const filtered = filter === 'all' ? activities : activities.filter(a => a.cat === filter);
-
-            grid.innerHTML = filtered.map((act) => `
-                <div class="p-5 rounded-2xl bg-white border border-amber-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-11 h-11 rounded-xl ${act.color} flex items-center justify-center">
-                                <i data-lucide="${act.icon}" class="w-5 h-5"></i>
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                                <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold">#${act.num}</span>
-                                <span>${act.cat === 'game' ? 'Trò chơi' : 'Trải nghiệm'}</span>
-                            </span>
-                        </div>
-                        <h4 class="font-serif font-bold text-lg text-tayson-dark mb-1.5">${act.title}</h4>
-                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${act.desc}</p>
-                    </div>
-                </div>
-            `).join('');
-
-            lucide.createIcons();
-        }
-
-        function filterActivities(cat) {
-            document.querySelectorAll('.act-filter').forEach(btn => {
-                btn.classList.remove('bg-tayson-red', 'text-white', 'shadow-sm');
-                btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
-            });
-            event.currentTarget.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
-            event.currentTarget.classList.add('bg-tayson-red', 'text-white', 'shadow-sm');
-            renderActivities(cat);
-        }
-        renderActivities('all');
-
-        // 6. Interactive Human Chess Cheer Poll
-        let blueVotes = 142;
-        let redVotes = 154;
-        let hasVoted = false;
-
-        function voteChessTeam(team) {
-            if (hasVoted) {
-                document.getElementById('vote-feedback').textContent = 'Bạn đã gửi lượt bình chọn cổ vũ rồi! Hẹn gặp bạn tại sân Tượng đài Quang Trung.';
-                return;
-            }
-            if (team === 'blue') blueVotes++;
-            if (team === 'red') redVotes++;
-            hasVoted = true;
-
-            const total = blueVotes + redVotes;
-            const bluePct = Math.round((blueVotes / total) * 100);
-            const redPct = 100 - bluePct;
-
-            document.getElementById('blue-count').textContent = blueVotes;
-            document.getElementById('red-count').textContent = redVotes;
-            document.getElementById('blue-percent').textContent = bluePct + '%';
-            document.getElementById('red-percent').textContent = redPct + '%';
-            document.getElementById('blue-bar').style.width = bluePct + '%';
-            document.getElementById('red-bar').style.width = redPct + '%';
-
-            const teamName = team === 'blue' ? 'Đội Xanh' : 'Đội Đỏ';
-            document.getElementById('vote-feedback').textContent = `Cảm ơn bạn đã tiếp lửa cổ vũ cho ${teamName}!`;
-        }
-
-        // 7. Custom Modal Helpers & RSVP / Copy Invite
-        function showModal(title, message) {
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-message').textContent = message;
-            const modal = document.getElementById('custom-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('custom-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('reg-name').value.trim();
-            const day = document.getElementById('reg-day').value;
-            const size = document.getElementById('reg-size').value;
-
-            showModal(
-                'Đăng Ký Thành Công!',
-                `Trân trọng cảm ơn ${name} (${size}) đã đăng ký tham dự Lễ kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân vào ${day}. UBND Phường An Cựu hân hạnh đón tiếp!`
-            );
-            this.reset();
-        });
-
-        function copyEventInvite() {
-            const inviteText = `TRÂN TRỌNG KÍNH MỜI THAM DỰ LỄ KỶ NIỆM 238 NĂM NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ TẠI NÚI BÂN VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (01/01 - 03/01/2027) tại Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, TP. Huế.`;
-            const textarea = document.createElement('textarea');
-            textarea.value = inviteText;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-
-            showModal(
-                'Đã Sao Chép Giấy Mời!',
-                'Nội dung Giấy mời điện tử đã được sao chép vào bộ nhớ tạm. Bạn có thể dán để chia sẻ ngay với gia đình và bạn bè!'
-            );
-        }
-
-        // 8. Scroll Reveal Animation
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+                if (distance <= 0) {
+                    document.getElementById('countdown-label').textContent = 'LỄ HỘI NÚI BÂN – HÀO KHÍ TÂY SƠN ĐANG DIỄN RA!';
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-minutes').textContent = '00';
+                    document.getElementById('cd-seconds').textContent = '00';
+                    return;
                 }
-            });
-        }, { threshold: 0.12 });
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 3. Interactive Schedule Tabs
+            function switchScheduleDay(dayId) {
+                document.querySelectorAll('.schedule-panel').forEach(panel => {
+                    panel.classList.add('hidden');
+                });
+                document.querySelectorAll('.schedule-tab').forEach(tab => {
+                    tab.classList.remove('bg-tayson-red', 'text-white', 'border-amber-400', 'shadow-md');
+                    tab.classList.add('bg-white', 'text-stone-700', 'border-amber-200/80');
+                    const spans = tab.querySelectorAll('span');
+                    if (spans[0]) spans[0].className = 'block text-xs uppercase tracking-wider text-stone-500';
+                    if (spans[2]) spans[2].className = 'px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs';
+                });
+
+                const activePanel = document.getElementById('panel-' + dayId);
+                const activeTab = document.getElementById('tab-' + dayId);
+                if (activePanel && activeTab) {
+                    activePanel.classList.remove('hidden');
+                    activeTab.classList.remove('bg-white', 'text-stone-700', 'border-amber-200/80');
+                    activeTab.classList.add('bg-tayson-red', 'text-white', 'border-amber-400', 'shadow-md');
+                    const spans = activeTab.querySelectorAll('span');
+                    if (spans[0]) spans[0].className = 'block text-xs uppercase tracking-wider text-amber-200';
+                    if (spans[2]) spans[2].className = 'px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 text-xs';
+                }
+            }
+
+            // 4. Interactive Masterplan Zones Data
+            const zoneData = {
+                1: {
+                    badge: 'KHU 1 • ĐIỂM KHỞI ĐẦU HÀNH TRÌNH',
+                    badgeClass: 'bg-blue-100 text-blue-800',
+                    title: 'Khu 1: Hành Quân Thần Tốc',
+                    desc: 'Không gian chào đón du khách ngay trục chính tiến lên Núi Bân, tái hiện khí thế hành quân thần tốc của nghĩa quân Tây Sơn với hệ thống cờ phướn rực rỡ, trống trận hào hùng và các thử thách vận động mở màn.',
+                    highlights: [
+                        'Check-in cổng chào sử thi Tây Sơn – Quang Trung',
+                        'Đón đoàn Quảng diễn đường phố từ đường Duy Tân',
+                        'Trải nghiệm nhịp trống xuất quân đầu năm'
+                    ]
+                },
+                2: {
+                    badge: 'KHU 2 • TINH HOA THỦ CÔNG HUẾ',
+                    badgeClass: 'bg-sky-100 text-sky-800',
+                    title: 'Khu 2: Nghề Di Sản',
+                    desc: 'Tôn vinh bàn tay tài hoa của nghệ nhân xứ Huế. Du khách được trực tiếp trải nghiệm chằm nón lá, in tranh dân gian truyền thống và làm hoa thủ công dưới tán cây xanh mát.',
+                    highlights: [
+                        'Trải nghiệm chằm nón lá Huế cùng nghệ nhân',
+                        'In tranh dân gian và làm hoa giấy truyền thống',
+                        'Lưu giữ tác phẩm thủ công làm quà kỷ niệm đầu Xuân'
+                    ]
+                },
+                3: {
+                    badge: 'KHU 3 • TRÒ CHƠI BIẾN ĐỘNG & RÈN LUYỆN',
+                    badgeClass: 'bg-orange-100 text-orange-800',
+                    title: 'Khu 3: Hồi Quân Thắng Trận (Biến Động)',
+                    desc: 'Không gian vận động sôi nổi lấy cảm hứng từ thao trường luyện binh của nghĩa quân Tây Sơn với các trò chơi thử thách sự khéo léo, chính xác và tinh thần đồng đội.',
+                    highlights: [
+                        'Thử tài bắn Thần công Ngọc Hồi & Phi tiêu',
+                        'Vượt cầu thăng bằng & Ném vòng chinh phục mục tiêu',
+                        'Bịt mắt đánh trống rộn ràng tiếng cười ngày hội'
+                    ]
+                },
+                4: {
+                    badge: 'KHU 4 • KHÔNG GIAN LỊCH SỬ & CỔ PHỤC',
+                    badgeClass: 'bg-purple-100 text-purple-800',
+                    title: 'Khu 4: Hào Khí Tây Sơn',
+                    desc: 'Nơi giao thoa giữa ký ức lịch sử và trải nghiệm thị giác. Du khách khoác lên mình những bộ cổ phục Việt, trang phục võ tướng Tây Sơn để ghi lại khoảnh khắc đáng nhớ trên vùng đất thiêng.',
+                    highlights: [
+                        'Hóa thân trong trang phục truyền thống & cổ phục',
+                        'Ghép tranh lịch sử chiến thắng Ngọc Hồi – Đống Đa',
+                        'Đấu trí Cờ tướng nhỏ giữa không gian núi rừng'
+                    ]
+                },
+                5: {
+                    badge: 'KHU 5 • KẾT NỐI CỘNG ĐỒNG AN CỰU',
+                    badgeClass: 'bg-rose-100 text-rose-800',
+                    title: 'Khu 5: Hội Ngộ Kết Nối – Trưng Bày Dân Sinh',
+                    desc: 'Không gian giao lưu ấm áp của Nhân dân phường An Cựu và du khách thập phương, giới thiệu nét đẹp đời sống văn hóa, sinh hoạt cộng đồng và thành tựu phát triển địa phương.',
+                    highlights: [
+                        'Trưng bày hình ảnh, tư liệu văn hóa phường An Cựu',
+                        'Không gian giao lưu văn nghệ, sinh hoạt cộng đồng',
+                        'Điểm dừng chân kết nối các thế hệ đầu năm mới'
+                    ]
+                },
+                6: {
+                    badge: 'KHU 6 • ẨM THỰC & SẢN VẬT QUÊ HƯƠNG',
+                    badgeClass: 'bg-emerald-100 text-emerald-800',
+                    title: 'Khu 6: Lương Thực Hành Quân – Nông Sản Quê',
+                    desc: 'Gợi nhắc hậu cần lương thảo nghĩa quân năm xưa qua hương vị ẩm thực dân dã đậm chất Huế và các sản vật nông nghiệp đặc trưng của địa phương.',
+                    highlights: [
+                        'Thưởng thức ẩm thực truyền thống Huế & bánh trái quê nhà',
+                        'Giới thiệu nông sản sạch, đặc sản phường An Cựu',
+                        'Không gian thưởng trà đầu Xuân thanh tịnh'
+                    ]
+                },
+                0: {
+                    badge: 'HỆ THỐNG 16 GIAN HÀNG LỄ HỘI',
+                    badgeClass: 'bg-red-100 text-tayson-red',
+                    title: '16 Gian Hàng Văn Hóa & Ẩm Thực (08 Trái – 08 Phải)',
+                    desc: 'Bố trí đối xứng hai bên trục đường tiến lên Tượng đài Quang Trung, tạo nên tuyến phố lễ hội sầm uất phục vụ Nhân dân và du khách suốt 3 ngày 01–03/01/2027.',
+                    highlights: [
+                        '08 gian hàng bên trái: Thủ công mỹ nghệ, quà lưu niệm Huế',
+                        '08 gian hàng bên phải: Ẩm thực dân gian, nước giải khát & OCOP',
+                        'Mở cửa phục vụ xuyên suốt từ ngày 01/01 đến 11h30 ngày 03/01/2027'
+                    ]
+                }
+            };
+
+            function selectZone(zoneId) {
+                const data = zoneData[zoneId];
+                if (!data) return;
+
+                const badgeEl = document.getElementById('zone-badge');
+                badgeEl.className = `inline-block px-3 py-1 rounded-full text-xs font-extrabold ${data.badgeClass}`;
+                badgeEl.textContent = data.badge;
+
+                document.getElementById('zone-title').textContent = data.title;
+                document.getElementById('zone-desc').textContent = data.desc;
+
+                const listEl = document.getElementById('zone-highlights');
+                listEl.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+            }
+
+            // 5. 11 Folk Games & Cultural Activities Data & Filtering
+            const activities = [
+                { num: '01', title: 'Cờ tướng nhỏ', cat: 'game', icon: 'grid', color: 'bg-stone-200 text-stone-800', desc: 'Góc đấu trí nhẹ nhàng dành cho người yêu cờ dưới bóng cây xanh Núi Bân.' },
+                { num: '02', title: 'Cầu thăng bằng', cat: 'game', icon: 'footprints', color: 'bg-emerald-100 text-tayson-forest', desc: 'Giữ vững nhịp bước khéo léo trên cầu tre giữa tiếng cười rộn rã của bạn bè.' },
+                { num: '03', title: 'Ném vòng', cat: 'game', icon: 'circle-dot', color: 'bg-sky-100 text-sky-700', desc: 'Thử tài khéo tay ném vòng vào chóp nón lá truyền thống để nhận quà ngày hội.' },
+                { num: '04', title: 'Trải nghiệm làm nón', cat: 'craft', icon: 'sun', color: 'bg-yellow-100 text-yellow-800', desc: 'Tự tay chằm từng mũi kim trên khung nón lá Huế thanh tao cùng nghệ nhân.' },
+                { num: '05', title: 'Thần công Ngọc Hồi', cat: 'game', icon: 'crosshair', color: 'bg-red-100 text-tayson-red', desc: 'Mô phỏng pháo thần công Tây Sơn, thử tài ngắm bắn chính xác vào mục tiêu.' },
+                { num: '06', title: 'Bịt mắt đánh trống', cat: 'game', icon: 'drum', color: 'bg-amber-100 text-amber-800', desc: 'Trò chơi dân gian vui nhộn, lắng nghe tiếng reo hò cổ vũ để gõ vang trống hội.' },
+                { num: '07', title: 'Phi tiêu', cat: 'game', icon: 'target', color: 'bg-orange-100 text-orange-700', desc: 'Rèn luyện sự tập trung và bản lĩnh thiện xạ qua từng lượt phi tiêu chuẩn xác.' },
+                { num: '08', title: 'In tranh', cat: 'craft', icon: 'stamp', color: 'bg-rose-100 text-rose-700', desc: 'Trải nghiệm kỹ thuật in mộc bản dân gian truyền thống với sắc màu rực rỡ đầu năm.' },
+                { num: '09', title: 'Ghép tranh', cat: 'craft', icon: 'puzzle', color: 'bg-purple-100 text-purple-700', desc: 'Khám phá câu chuyện hào hùng Tây Sơn qua những mảnh ghép bức tranh lịch sử.' },
+                { num: '10', title: 'Làm hoa', cat: 'craft', icon: 'flower-2', color: 'bg-pink-100 text-pink-700', desc: 'Khéo léo tạo hình những đóa hoa giấy, hoa ngũ sắc tươi thắm đón Xuân 2027.' },
+                { num: '11', title: 'Chụp ảnh trang phục', cat: 'craft', icon: 'camera', color: 'bg-indigo-100 text-indigo-700', desc: 'Hóa thân trong trang phục truyền thống, lưu giữ khoảnh khắc đẹp trên Núi Bân.' }
+            ];
+
+            function renderActivities(filter = 'all') {
+                const grid = document.getElementById('activities-grid');
+                const filtered = filter === 'all' ? activities : activities.filter(a => a.cat === filter);
+
+                grid.innerHTML = filtered.map((act) => `
+                    <div class="p-5 rounded-2xl bg-white border border-amber-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-11 h-11 rounded-xl ${act.color} flex items-center justify-center">
+                                    <i data-lucide="${act.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold">#${act.num}</span>
+                                    <span>${act.cat === 'game' ? 'Trò chơi' : 'Trải nghiệm'}</span>
+                                </span>
+                            </div>
+                            <h4 class="font-serif font-bold text-lg text-tayson-dark mb-1.5">${act.title}</h4>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${act.desc}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    lucide.createIcons();
+                }
+            }
+
+            function filterActivities(cat, btnEl) {
+                document.querySelectorAll('.act-filter').forEach(btn => {
+                    btn.classList.remove('bg-tayson-red', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                });
+                if (btnEl) {
+                    btnEl.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                    btnEl.classList.add('bg-tayson-red', 'text-white', 'shadow-sm');
+                }
+                renderActivities(cat);
+            }
+            renderActivities('all');
+
+            // 6. PLAYABLE HUMAN XIANGQI ("CỜ NGƯỜI") ENGINE
+            const PIECE_META = {
+                K: { vi: 'Tướng', redChar: '帥', blueChar: '將', badge: '⚔️', val: 1000 },
+                A: { vi: 'Sĩ',     redChar: '仕', blueChar: '士', badge: '🛡️', val: 20 },
+                E: { vi: 'Tượng',  redChar: '相', blueChar: '象', badge: '🐘', val: 25 },
+                R: { vi: 'Xe',     redChar: '俥', blueChar: '車', badge: '🐎', val: 90 },
+                C: { vi: 'Pháo',   redChar: '炮', blueChar: '砲', badge: '🔥', val: 45 },
+                H: { vi: 'Mã',     redChar: '傌', blueChar: '馬', badge: '🏇', val: 40 },
+                P: { vi: 'Tốt',    redChar: '兵', blueChar: '卒', badge: '🗡️', val: 12 }
+            };
+
+            function createInitialBoard() {
+                const b = Array.from({ length: 10 }, () => Array(9).fill(null));
+                const backRank = ['R', 'H', 'E', 'A', 'K', 'A', 'E', 'H', 'R'];
+                for (let c = 0; c < 9; c++) {
+                    b[0][c] = { side: 'red', type: backRank[c] };
+                    b[9][c] = { side: 'blue', type: backRank[c] };
+                }
+                b[2][1] = { side: 'red', type: 'C' };
+                b[2][7] = { side: 'red', type: 'C' };
+                b[7][1] = { side: 'blue', type: 'C' };
+                b[7][7] = { side: 'blue', type: 'C' };
+                for (const c of [0, 2, 4, 6, 8]) {
+                    b[3][c] = { side: 'red', type: 'P' };
+                    b[6][c] = { side: 'blue', type: 'P' };
+                }
+                return b;
+            }
+
+            let chessBoard = createInitialBoard();
+            let currentTurn = 'blue';
+            let selectedCell = null;
+            let legalMoves = [];
+            let vsBot = true;
+            let moveHistory = [];
+            let capturedRed = [];
+            let capturedBlue = [];
+            let lastMove = null;
+            let gameOverSide = null;
+
+            function inBounds(r, c) {
+                return r >= 0 && r < 10 && c >= 0 && c < 9;
+            }
+
+            function getPseudoMoves(board, r, c) {
+                const piece = board[r][c];
+                if (!piece) return [];
+                const { side, type } = piece;
+                const moves = [];
+
+                const canLand = (nr, nc) => {
+                    if (!inBounds(nr, nc)) return false;
+                    const target = board[nr][nc];
+                    return !target || target.side !== side;
+                };
+
+                if (type === 'R') {
+                    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+                    for (const [dr, dc] of dirs) {
+                        let nr = r + dr, nc = c + dc;
+                        while (inBounds(nr, nc)) {
+                            if (!board[nr][nc]) {
+                                moves.push({ r: nr, c: nc });
+                            } else {
+                                if (board[nr][nc].side !== side) moves.push({ r: nr, c: nc });
+                                break;
+                            }
+                            nr += dr; nc += dc;
+                        }
+                    }
+                } else if (type === 'C') {
+                    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+                    for (const [dr, dc] of dirs) {
+                        let nr = r + dr, nc = c + dc;
+                        let jumped = false;
+                        while (inBounds(nr, nc)) {
+                            if (!jumped) {
+                                if (!board[nr][nc]) {
+                                    moves.push({ r: nr, c: nc });
+                                } else {
+                                    jumped = true;
+                                }
+                            } else {
+                                if (board[nr][nc]) {
+                                    if (board[nr][nc].side !== side) moves.push({ r: nr, c: nc });
+                                    break;
+                                }
+                            }
+                            nr += dr; nc += dc;
+                        }
+                    }
+                } else if (type === 'H') {
+                    const horseSteps = [
+                        { leg: [-1, 0], to: [-2, -1] },
+                        { leg: [-1, 0], to: [-2, 1] },
+                        { leg: [1, 0],  to: [2, -1] },
+                        { leg: [1, 0],  to: [2, 1] },
+                        { leg: [0, -1], to: [-1, -2] },
+                        { leg: [0, -1], to: [1, -2] },
+                        { leg: [0, 1],  to: [-1, 2] },
+                        { leg: [0, 1],  to: [1, 2] }
+                    ];
+                    for (const step of horseSteps) {
+                        const lr = r + step.leg[0], lc = c + step.leg[1];
+                        const nr = r + step.to[0], nc = c + step.to[1];
+                        if (inBounds(lr, lc) && !board[lr][lc] && canLand(nr, nc)) {
+                            moves.push({ r: nr, c: nc });
+                        }
+                    }
+                } else if (type === 'E') {
+                    const eleSteps = [[-2,-2],[-2,2],[2,-2],[2,2]];
+                    for (const [dr, dc] of eleSteps) {
+                        const nr = r + dr, nc = c + dc;
+                        const eyeR = r + dr / 2, eyeC = c + dc / 2;
+                        const crossesRiver = side === 'red' ? nr > 4 : nr < 5;
+                        if (!crossesRiver && inBounds(nr, nc) && !board[eyeR][eyeC] && canLand(nr, nc)) {
+                            moves.push({ r: nr, c: nc });
+                        }
+                    }
+                } else if (type === 'A') {
+                    const advSteps = [[-1,-1],[-1,1],[1,-1],[1,1]];
+                    for (const [dr, dc] of advSteps) {
+                        const nr = r + dr, nc = c + dc;
+                        const inPalace = nc >= 3 && nc <= 5 && (side === 'red' ? (nr >= 0 && nr <= 2) : (nr >= 7 && nr <= 9));
+                        if (inPalace && canLand(nr, nc)) {
+                            moves.push({ r: nr, c: nc });
+                        }
+                    }
+                } else if (type === 'K') {
+                    const kingSteps = [[-1,0],[1,0],[0,-1],[0,1]];
+                    for (const [dr, dc] of kingSteps) {
+                        const nr = r + dr, nc = c + dc;
+                        const inPalace = nc >= 3 && nc <= 5 && (side === 'red' ? (nr >= 0 && nr <= 2) : (nr >= 7 && nr <= 9));
+                        if (inPalace && canLand(nr, nc)) {
+                            moves.push({ r: nr, c: nc });
+                        }
+                    }
+                    const stepDir = side === 'red' ? 1 : -1;
+                    let kr = r + stepDir;
+                    while (inBounds(kr, c)) {
+                        if (board[kr][c]) {
+                            if (board[kr][c].type === 'K' && board[kr][c].side !== side) {
+                                moves.push({ r: kr, c });
+                            }
+                            break;
+                        }
+                        kr += stepDir;
+                    }
+                } else if (type === 'P') {
+                    const forward = side === 'red' ? 1 : -1;
+                    const crossed = side === 'red' ? r >= 5 : r <= 4;
+                    if (canLand(r + forward, c)) moves.push({ r: r + forward, c });
+                    if (crossed) {
+                        if (canLand(r, c - 1)) moves.push({ r, c: c - 1 });
+                        if (canLand(r, c + 1)) moves.push({ r, c: c + 1 });
+                    }
+                }
+                return moves;
+            }
+
+            function executeMove(fromR, fromC, toR, toC) {
+                const movingPiece = chessBoard[fromR][fromC];
+                const targetPiece = chessBoard[toR][toC];
+                if (!movingPiece) return;
+
+                moveHistory.push({
+                    fromR, fromC, toR, toC,
+                    movingPiece: { ...movingPiece },
+                    capturedPiece: targetPiece ? { ...targetPiece } : null,
+                    prevTurn: currentTurn,
+                    prevLastMove: lastMove ? { ...lastMove } : null,
+                    prevGameOver: gameOverSide
+                });
+
+                if (targetPiece) {
+                    if (targetPiece.side === 'red') capturedRed.push(targetPiece);
+                    else capturedBlue.push(targetPiece);
+                }
+
+                chessBoard[toR][toC] = movingPiece;
+                chessBoard[fromR][fromC] = null;
+                lastMove = { fromR, fromC, toR, toC };
+                selectedCell = null;
+                legalMoves = [];
+
+                const logItem = `${currentTurn === 'blue' ? 'Đội Xanh' : 'Đội Đỏ'}: ${PIECE_META[movingPiece.type].vi} (${fromC+1},${fromR+1}) → (${toC+1},${toR+1})${targetPiece ? ' hạ ' + PIECE_META[targetPiece.type].vi : ''}`;
+                const logEl = document.getElementById('chess-log');
+                if (logEl.querySelector('.italic')) logEl.innerHTML = '';
+                const li = document.createElement('li');
+                li.className = currentTurn === 'blue' ? 'text-emerald-900 font-medium' : 'text-red-900 font-medium';
+                li.textContent = logItem;
+                logEl.prepend(li);
+
+                if (targetPiece && targetPiece.type === 'K') {
+                    gameOverSide = currentTurn;
+                    renderChessBoard();
+                    const winnerLabel = gameOverSide === 'blue' ? 'ĐỘI XANH CHIẾN THẮNG!' : 'ĐỘI ĐỎ CHIẾN THẮNG!';
+                    showModal(
+                        winnerLabel,
+                        `Tướng quân đối phương đã bị hạ trên bàn Cờ Người Núi Bân! Nhấn "Ván mới" để tái đấu.`
+                    );
+                    return;
+                }
+
+                currentTurn = currentTurn === 'blue' ? 'red' : 'blue';
+                renderChessBoard();
+
+                if (!gameOverSide && vsBot && currentTurn === 'red') {
+                    setTimeout(makeBotMove, 420);
+                }
+            }
+
+            function makeBotMove() {
+                if (gameOverSide || currentTurn !== 'red') return;
+                const allMoves = [];
+                for (let r = 0; r < 10; r++) {
+                    for (let c = 0; c < 9; c++) {
+                        if (chessBoard[r][c] && chessBoard[r][c].side === 'red') {
+                            const ms = getPseudoMoves(chessBoard, r, c);
+                            for (const m of ms) {
+                                const target = chessBoard[m.r][m.c];
+                                let score = Math.random() * 6;
+                                if (target) {
+                                    score += PIECE_META[target.type].val * 10;
+                                }
+                                if (chessBoard[r][c].type === 'P') score += m.r * 1.5;
+                                allMoves.push({ fr: r, fc: c, tr: m.r, tc: m.c, score });
+                            }
+                        }
+                    }
+                }
+                if (allMoves.length === 0) return;
+                allMoves.sort((a, b) => b.score - a.score);
+                const topPool = allMoves.slice(0, Math.min(3, allMoves.length));
+                const chosen = topPool[Math.floor(Math.random() * topPool.length)];
+                executeMove(chosen.fr, chosen.fc, chosen.tr, chosen.tc);
+            }
+
+            function handleCellClick(r, c) {
+                if (gameOverSide) return;
+                if (vsBot && currentTurn === 'red') return;
+
+                const clickedPiece = chessBoard[r][c];
+                const isLegalDest = legalMoves.some(m => m.r === r && m.c === c);
+
+                if (selectedCell && isLegalDest) {
+                    executeMove(selectedCell.r, selectedCell.c, r, c);
+                    return;
+                }
+
+                if (clickedPiece && clickedPiece.side === currentTurn) {
+                    if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+                        selectedCell = null;
+                        legalMoves = [];
+                    } else {
+                        selectedCell = { r, c };
+                        legalMoves = getPseudoMoves(chessBoard, r, c);
+                    }
+                    renderChessBoard();
+                } else {
+                    selectedCell = null;
+                    legalMoves = [];
+                    renderChessBoard();
+                }
+            }
+
+            function renderChessBoard() {
+                const cellsWrap = document.getElementById('xiangqi-cells');
+                cellsWrap.innerHTML = '';
+
+                for (let r = 0; r < 10; r++) {
+                    for (let c = 0; c < 9; c++) {
+                        const cell = document.createElement('button');
+                        cell.type = 'button';
+                        cell.setAttribute('aria-label', `Ô hàng ${r + 1} cột ${c + 1}`);
+                        cell.className = 'relative flex items-center justify-center focus:outline-none group';
+                        cell.onclick = () => handleCellClick(r, c);
+
+                        const isSelected = selectedCell && selectedCell.r === r && selectedCell.c === c;
+                        const isLegal = legalMoves.some(m => m.r === r && m.c === c);
+                        const isLastFrom = lastMove && lastMove.fromR === r && lastMove.fromC === c;
+                        const isLastTo = lastMove && lastMove.toR === r && lastMove.toC === c;
+                        const piece = chessBoard[r][c];
+
+                        if (isLastFrom || isLastTo) {
+                            const marker = document.createElement('span');
+                            marker.className = 'absolute inset-1.5 rounded-full bg-amber-400/35 pointer-events-none';
+                            cell.appendChild(marker);
+                        }
+
+                        if (isLegal) {
+                            const dot = document.createElement('span');
+                            if (piece) {
+                                dot.className = 'absolute inset-1 rounded-full ring-2 ring-rose-600 bg-rose-500/20 animate-pulse pointer-events-none z-10';
+                            } else {
+                                dot.className = 'w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-emerald-700/80 ring-2 ring-white/80 shadow pointer-events-none z-10';
+                            }
+                            cell.appendChild(dot);
+                        }
+
+                        if (piece) {
+                            const meta = PIECE_META[piece.type];
+                            const isBlue = piece.side === 'blue';
+                            const token = document.createElement('div');
+                            token.className = `relative z-10 w-[82%] h-[82%] rounded-full flex flex-col items-center justify-center shadow-md border-2 transition-transform ${
+                                isBlue
+                                    ? 'bg-gradient-to-b from-emerald-50 to-emerald-100 border-emerald-700 text-emerald-950'
+                                    : 'bg-gradient-to-b from-red-50 to-amber-50 border-tayson-red text-red-900'
+                            } ${isSelected ? 'scale-110 ring-4 ring-amber-400' : 'group-hover:scale-105'}`;
+
+                            token.innerHTML = `
+                                <span class="text-[9px] sm:text-[10px] leading-none">${meta.badge}</span>
+                                <span class="font-serif font-black text-xs sm:text-base leading-none mt-0.5">${isBlue ? meta.blueChar : meta.redChar}</span>
+                                <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-tighter leading-none mt-0.5 opacity-85">${meta.vi}</span>
+                            `;
+                            cell.appendChild(token);
+                        }
+
+                        cellsWrap.appendChild(cell);
+                    }
+                }
+
+                const turnBadge = document.getElementById('chess-turn-badge');
+                const statusText = document.getElementById('chess-status-text');
+                document.getElementById('chess-move-counter').textContent = `Nước đi: ${moveHistory.length}`;
+
+                if (gameOverSide) {
+                    turnBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 text-white font-bold text-xs sm:text-sm shadow';
+                    turnBadge.innerHTML = `<span>🏆 ${gameOverSide === 'blue' ? 'Đội Xanh thắng' : 'Đội Đỏ thắng'}</span>`;
+                    statusText.textContent = 'Ván đấu đã kết thúc — Nhấn "Ván mới" để chơi lại.';
+                } else if (currentTurn === 'blue') {
+                    turnBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow';
+                    turnBadge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-200 animate-pulse"></span><span>Lượt đi: Đội Xanh</span>`;
+                    statusText.textContent = selectedCell
+                        ? `Đã chọn ${PIECE_META[chessBoard[selectedCell.r][selectedCell.c].type].vi} — Nhấn ô chấm xanh/đỏ để đi`
+                        : 'Chọn một quân Đội Xanh để xem nước đi hợp lệ';
+                } else {
+                    turnBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-tayson-red text-white font-bold text-xs sm:text-sm shadow';
+                    turnBadge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-pulse"></span><span>Lượt đi: Đội Đỏ${vsBot ? ' (Đang tính toán...)' : ''}</span>`;
+                    statusText.textContent = vsBot
+                        ? 'Đội Đỏ đang đáp trả trên bàn cờ...'
+                        : 'Chọn một quân Đội Đỏ để điều khiển nước đi';
+                }
+
+                const capRedEl = document.getElementById('captured-red');
+                const capBlueEl = document.getElementById('captured-blue');
+                capRedEl.innerHTML = capturedRed.length
+                    ? capturedRed.map(p => `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-900 border border-red-300 font-bold text-xs">${PIECE_META[p.type].badge} ${PIECE_META[p.type].vi}</span>`).join('')
+                    : '<span class="text-stone-500 italic">Chưa có</span>';
+                capBlueEl.innerHTML = capturedBlue.length
+                    ? capturedBlue.map(p => `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300 font-bold text-xs">${PIECE_META[p.type].badge} ${PIECE_META[p.type].vi}</span>`).join('')
+                    : '<span class="text-stone-500 italic">Chưa có</span>';
+            }
+
+            function toggleChessMode() {
+                vsBot = !vsBot;
+                document.getElementById('chess-mode-label').textContent = vsBot ? 'Chế độ: Đấu với máy (Đỏ)' : 'Chế độ: 2 người chơi';
+                if (!gameOverSide && vsBot && currentTurn === 'red') {
+                    makeBotMove();
+                } else {
+                    renderChessBoard();
+                }
+            }
+
+            function undoChessMove() {
+                if (moveHistory.length === 0) return;
+                const steps = (vsBot && currentTurn === 'blue' && moveHistory.length >= 2 && !gameOverSide) ? 2 : 1;
+                const logEl = document.getElementById('chess-log');
+
+                for (let i = 0; i < steps; i++) {
+                    const last = moveHistory.pop();
+                    if (!last) break;
+                    chessBoard[last.fromR][last.fromC] = last.movingPiece;
+                    chessBoard[last.toR][last.toC] = last.capturedPiece;
+                    if (last.capturedPiece) {
+                        if (last.capturedPiece.side === 'red') capturedRed.pop();
+                        else capturedBlue.pop();
+                    }
+                    currentTurn = last.prevTurn;
+                    lastMove = last.prevLastMove;
+                    gameOverSide = last.prevGameOver;
+                    if (logEl.firstElementChild && !logEl.firstElementChild.classList.contains('italic')) {
+                        logEl.removeChild(logEl.firstElementChild);
+                    }
+                }
+                if (!logEl.children.length) {
+                    logEl.innerHTML = '<li class="text-stone-500 italic">Chưa có nước đi nào. Đội Xanh đi trước!</li>';
+                }
+                selectedCell = null;
+                legalMoves = [];
+                renderChessBoard();
+            }
+
+            function resetChessGame() {
+                chessBoard = createInitialBoard();
+                currentTurn = 'blue';
+                selectedCell = null;
+                legalMoves = [];
+                moveHistory = [];
+                capturedRed = [];
+                capturedBlue = [];
+                lastMove = null;
+                gameOverSide = null;
+                document.getElementById('chess-log').innerHTML = '<li class="text-stone-500 italic">Chưa có nước đi nào. Đội Xanh đi trước!</li>';
+                renderChessBoard();
+            }
+
+            renderChessBoard();
+
+            // 7. Custom Modal Helpers & Copy Invite
+            function showModal(title, message) {
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-message').textContent = message;
+                const modal = document.getElementById('custom-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeModal() {
+                const modal = document.getElementById('custom-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            function copyEventInvite() {
+                const inviteText = `TRÂN TRỌNG KÍNH MỜI THAM DỰ LỄ KỶ NIỆM 238 NĂM NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ TẠI NÚI BÂN VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (01/01 - 03/01/2027) tại Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, TP. Huế.`;
+                try {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = inviteText;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                } catch (copyErr) {
+                    console.warn('Sao chép không hỗ trợ trực tiếp trong môi trường này:', copyErr);
+                }
+
+                showModal(
+                    'Đã Sao Chép Giấy Mời!',
+                    'Nội dung Giấy mời điện tử đã được sao chép vào bộ nhớ tạm. Bạn có thể dán để chia sẻ ngay với gia đình và bạn bè!'
+                );
+            }
+
+            // 8. Scroll Reveal Animation
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        } catch (err) {
+            console.error('Lỗi khởi tạo trang sự kiện Núi Bân:', err);
+        }
     </script>
 </body>
 </html>
