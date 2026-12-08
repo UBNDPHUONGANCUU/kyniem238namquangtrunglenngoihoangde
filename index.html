@@ -171,8 +171,15 @@
 
     <!-- ==================== 1. HERO BANNER HÀO HÙNG ==================== -->
     <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-tayson-dark text-white">
-        <!-- Rich Gradient & Bronze Drum SVG Backdrop -->
-        <div class="absolute inset-0 bg-hero-pattern z-0"></div>
+        <!-- Hero Background Image -->
+        <img
+            src="https://cdn.upanhlaylink.com/i/c1vuNRXi.png"
+            alt="Ảnh nền lễ kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân"
+            referrerpolicy="no-referrer"
+            class="absolute inset-0 w-full h-full object-cover object-center z-0 opacity-55 pointer-events-none"
+        />
+        <!-- Rich Gradient Overlay for Readability -->
+        <div class="absolute inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at 50% 35%, rgba(120, 35, 10, 0.35) 0%, rgba(92, 11, 11, 0.78) 65%, rgba(45, 5, 5, 0.90) 100%);"></div>
         
         <!-- Giant Rotating Bronze Drum Motif -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15 z-0">
@@ -226,9 +233,9 @@
             <!-- Main Headline -->
             <h1 class="font-serif font-black text-3xl sm:text-5xl md:text-6xl lg:text-[64px] leading-tight tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)] mb-5">
                 LỄ KỶ NIỆM <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-300">238 NĂM</span><br>
-                NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ TẠI NÚI BÂN
+                NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ
                 <span class="block text-xl sm:text-3xl md:text-4xl font-bold text-amber-100 mt-3">
-                    VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (1789 – 2027)
+                    VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (01/01/2027 – 03/01/2027)
                 </span>
             </h1>
 
@@ -236,7 +243,7 @@
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base text-amber-50/95 my-7">
                 <div class="flex items-center gap-2.5 bg-black/30 border border-amber-500/30 px-4 py-2.5 rounded-xl backdrop-blur-sm">
                     <i data-lucide="calendar" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
-                    <span><strong>01/01 – 03/01/2027</strong> (Thứ Sáu – Chủ Nhật)</span>
+                    <span><strong>01/01/2027 – 03/01/2027</strong> (03 ngày • Thứ Sáu – Chủ Nhật)</span>
                 </div>
                 <div class="flex items-center gap-2.5 bg-black/30 border border-amber-500/30 px-4 py-2.5 rounded-xl backdrop-blur-sm">
                     <i data-lucide="map-pin" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
@@ -247,7 +254,7 @@
             <!-- Live Countdown Timer to 07:00 on 01/01/2027 -->
             <div class="max-w-2xl mx-auto my-8 p-4 sm:p-6 rounded-2xl bg-gradient-to-b from-tayson-red/80 to-black/60 border border-amber-400/40 shadow-2xl backdrop-blur-md">
                 <p id="countdown-label" class="text-xs sm:text-sm uppercase tracking-widest text-amber-300 font-semibold mb-3">
-                    Đếm ngược đến giờ Khai hội Quảng diễn (07:00 • 01/01/2027)
+                    Đếm ngược đến giờ Quảng diễn đường phố (07h00 • 01/01/2027)
                 </p>
                 <div id="countdown-boxes" class="grid grid-cols-4 gap-2 sm:gap-4">
                     <div class="bg-tayson-dark/90 border border-amber-500/30 rounded-xl p-3 sm:p-4">
@@ -319,7 +326,7 @@
                             </span>
                             <h3 class="font-serif text-2xl font-bold text-amber-100">Đàn Tế Trời Đất Núi Bân</h3>
                             <p class="text-sm text-amber-100/80 leading-relaxed">
-                                Ngày 25 tháng Chạp năm Mậu Thân (22/12/1788), tại Núi Bân, Bắc Bình Vương Nguyễn Huệ cho đắp đàn tế cáo trời đất, chính thức lên ngôi Hoàng đế lấy niên hiệu <strong>Quang Trung</strong>, phát lệnh xuất quân thần tốc đại phá 29 vạn quân Thanh mùa Xuân Kỷ Dậu 1789.
+                                Ngày 25 tháng Chạp năm Mậu Thân (22/12/1788), tại Núi Bân, Bắc Bình Vương Nguyễn Huệ cho đắp đàn tế cáo trời đất, chính thức lên ngôi Hoàng đế lấy niên hiệu <strong>Quang Trung</strong>, phát lệnh xuất quân thần tốc đại phá quân Thanh.
                             </p>
                         </div>
                     </div>
@@ -337,11 +344,11 @@
                     </h2>
 
                     <p class="text-stone-700 text-base sm:text-lg leading-relaxed">
-                        Kỷ niệm <strong>238 năm</strong> sự kiện trọng đại của dân tộc (1789 – 2027), <strong>UBND Phường An Cựu, thành phố Huế</strong> long trọng tổ chức chuỗi hoạt động văn hóa, nghệ thuật sử thi và trải nghiệm dân gian đặc sắc ngay dưới chân Tượng đài Hoàng đế Quang Trung – Núi Bân.
+                        Kỷ niệm <strong>238 năm</strong> sự kiện trọng đại của dân tộc, <strong>UBND Phường An Cựu, thành phố Huế</strong> tổ chức chuỗi hoạt động văn hóa, nghệ thuật sử thi và trải nghiệm dân gian trong <strong>03 ngày, từ ngày 01/01/2027 đến ngày 03/01/2027</strong> tại Tượng đài Hoàng đế Quang Trung – Núi Bân.
                     </p>
 
                     <p class="text-stone-700 text-base leading-relaxed">
-                        Giữa không gian thiên nhiên xanh mát của núi rừng đầu Xuân 2027, Nhân dân và du khách không chỉ được sống lại những trang sử vàng hào hùng qua đại cảnh sân khấu hóa và màn quảng diễn đường phố rộn ràng, mà còn được trực tiếp hòa mình vào <strong>11 trò chơi dân gian</strong>, không gian nghề truyền thống Huế, ẩm thực quê hương và những trận <strong>Cờ Người</strong> đỉnh cao.
+                        Giữa không gian thiên nhiên xanh mát đầu năm 2027, Nhân dân và du khách được hòa mình vào quảng diễn đường phố, chương trình nghệ thuật sử thi – sân khấu hóa <em>“Núi Bân – Hào khí Tây Sơn”</em>, biểu diễn cờ người, hội thi trò chơi dân gian cùng không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian.
                     </p>
 
                     <!-- 3 Key Pillars -->
@@ -351,7 +358,7 @@
                                 <i data-lucide="flame" class="w-5 h-5"></i>
                             </div>
                             <h4 class="font-serif font-bold text-lg text-tayson-dark mb-1">Sử Thi Hào Hùng</h4>
-                            <p class="text-xs sm:text-sm text-stone-600">Quảng diễn đường phố & chương trình nghệ thuật “Hoàng đế Quang Trung lên ngôi”.</p>
+                            <p class="text-xs sm:text-sm text-stone-600">Quảng diễn đường phố & nghệ thuật sử thi – sân khấu hóa Nguyễn Huệ lên ngôi Hoàng đế.</p>
                         </div>
 
                         <div class="p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm hover:shadow-md transition">
@@ -359,15 +366,15 @@
                                 <i data-lucide="trees" class="w-5 h-5"></i>
                             </div>
                             <h4 class="font-serif font-bold text-lg text-tayson-forest mb-1">Trải Nghiệm Xanh</h4>
-                            <p class="text-xs sm:text-sm text-stone-600">11 trò chơi dân gian & nghề truyền thống Huế giữa rừng thông Núi Bân xanh mát.</p>
+                            <p class="text-xs sm:text-sm text-stone-600">Không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian suốt 3 ngày 01–03/01/2027.</p>
                         </div>
 
                         <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm hover:shadow-md transition">
                             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
                                 <i data-lucide="swords" class="w-5 h-5"></i>
                             </div>
-                            <h4 class="font-serif font-bold text-lg text-amber-800 mb-1">Hội Thi Cờ Người</h4>
-                            <p class="text-xs sm:text-sm text-stone-600">Màn đấu trí kết hợp võ thuật cổ truyền kịch tính giữa Đội Xanh và Đội Đỏ.</p>
+                            <h4 class="font-serif font-bold text-lg text-amber-800 mb-1">Biểu Diễn Cờ Người</h4>
+                            <p class="text-xs sm:text-sm text-stone-600">Biểu diễn cờ người đặc sắc cùng hội thi trò chơi dân gian rộn ràng ngày hội.</p>
                         </div>
                     </div>
                 </div>
@@ -375,19 +382,19 @@
         </div>
     </section>
 
-    <!-- ==================== 3. LỊCH TRÌNH CHUỖI HOẠT ĐỘNG (01/01 – 03/01/2027) ==================== -->
+    <!-- ==================== 3. LỊCH TRÌNH CHUỖI HOẠT ĐỘNG (01/01/2027 – 03/01/2027) ==================== -->
     <section id="lich-trinh" class="py-16 sm:py-24 bg-tayson-parchment border-y border-amber-200/80 relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+            <div class="text-center max-w-4xl mx-auto mb-12 reveal">
                 <span class="inline-block px-4 py-1 rounded-full bg-tayson-red/10 text-tayson-red font-bold text-xs uppercase tracking-widest mb-3">
-                    Chương Trình Chính Thức • UBND Phường An Cựu
+                    Chương Trình Chính Thức • Thời Gian: Từ ngày 01/01/2027 đến ngày 03/01/2027 (03 ngày)
                 </span>
-                <h2 class="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl text-tayson-dark mb-4">
-                    Núi Bân – Hào Khí Quang Trung (01 – 03/01/2027)
+                <h2 class="font-serif font-extrabold text-2xl sm:text-4xl md:text-[42px] text-tayson-dark leading-tight mb-3">
+                    CHƯƠNG TRÌNH CÁC HOẠT ĐỘNG KỶ NIỆM 238 NĂM NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH
                 </h2>
-                <p class="text-stone-600 text-sm sm:text-base">
-                    Kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân và xuất binh ra Bắc đại phá quân Thanh tại <strong>Tượng đài Hoàng đế Quang Trung – Núi Bân, phường An Cựu, TP. Huế</strong>.
+                <p class="text-stone-700 text-sm sm:text-base font-medium">
+                    Thời gian tổ chức: <strong>03 ngày, từ ngày 01/01/2027 đến ngày 03/01/2027</strong> • Tại <strong>Tượng đài Hoàng đế Quang Trung – Núi Bân, phường An Cựu, TP. Huế</strong>.
                 </p>
             </div>
 
@@ -395,289 +402,157 @@
             <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-10 reveal" role="tablist">
                 <button onclick="switchScheduleDay('day1')" id="tab-day1" class="schedule-tab active-tab flex items-center justify-between sm:justify-center gap-3 px-6 py-4 rounded-2xl font-bold text-left sm:text-center transition-all shadow-md bg-tayson-red text-white border-2 border-amber-400">
                     <div>
-                        <span class="block text-xs uppercase tracking-wider text-amber-200">Ngày Thứ Nhất • Thứ Sáu</span>
-                        <span class="font-serif text-lg sm:text-xl">01/01/2027</span>
+                        <span class="block text-xs uppercase tracking-wider text-amber-200">I. Thứ Sáu</span>
+                        <span class="font-serif text-lg sm:text-xl">NGÀY 01/01/2027</span>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 text-xs">Sáng • Chiều • Tối</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 text-xs">4 Khung Giờ</span>
                 </button>
 
                 <button onclick="switchScheduleDay('day2')" id="tab-day2" class="schedule-tab flex items-center justify-between sm:justify-center gap-3 px-6 py-4 rounded-2xl font-bold text-left sm:text-center transition-all bg-white text-stone-700 hover:bg-amber-50 border-2 border-amber-200/80">
                     <div>
-                        <span class="block text-xs uppercase tracking-wider text-stone-500">Ngày Thứ Hai • Thứ Bảy</span>
-                        <span class="font-serif text-lg sm:text-xl">02/01/2027</span>
+                        <span class="block text-xs uppercase tracking-wider text-stone-500">II. Thứ Bảy</span>
+                        <span class="font-serif text-lg sm:text-xl">NGÀY 02/01/2027</span>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs">Sáng • Chiều • Tối</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs">4 Khung Giờ</span>
                 </button>
 
                 <button onclick="switchScheduleDay('day3')" id="tab-day3" class="schedule-tab flex items-center justify-between sm:justify-center gap-3 px-6 py-4 rounded-2xl font-bold text-left sm:text-center transition-all bg-white text-stone-700 hover:bg-amber-50 border-2 border-amber-200/80">
                     <div>
-                        <span class="block text-xs uppercase tracking-wider text-stone-500">Ngày Thứ Ba • Chủ Nhật</span>
-                        <span class="font-serif text-lg sm:text-xl">03/01/2027</span>
+                        <span class="block text-xs uppercase tracking-wider text-stone-500">III. Chủ Nhật</span>
+                        <span class="font-serif text-lg sm:text-xl">NGÀY 03/01/2027</span>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs">Hội Thi & Bế Mạc</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs">2 Khung Giờ</span>
                 </button>
             </div>
 
             <!-- Schedule Panels -->
             <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-amber-200/90 reveal">
                 
-                <!-- DAY 1 CONTENT -->
-                <div id="panel-day1" class="schedule-panel space-y-8">
+                <!-- I. NGÀY 01/01/2027 (THỨ SÁU) -->
+                <div id="panel-day1" class="schedule-panel space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
                         <div>
-                            <h3 class="font-serif font-bold text-2xl text-tayson-red">Ngày 01/01/2027 (Thứ Sáu)</h3>
-                            <p class="text-sm text-stone-600">Quảng diễn đường phố – Khai mạc – Biểu diễn Cờ người – Nghệ thuật Sử thi sân khấu hóa</p>
+                            <h3 class="font-serif font-bold text-2xl text-tayson-red">I. NGÀY 01/01/2027 (THỨ SÁU)</h3>
+                            <p class="text-sm text-stone-600">Quảng diễn đường phố – Khai mạc – Biểu diễn cờ người – Nghệ thuật sử thi “Núi Bân – Hào khí Tây Sơn”</p>
                         </div>
                         <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-50 text-tayson-red text-xs font-bold">
-                            <i data-lucide="sparkles" class="w-4 h-4"></i> Điểm nhấn Khai hội
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Ngày Khai Hội
                         </span>
                     </div>
 
-                    <!-- BUỔI SÁNG -->
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-900 font-extrabold text-xs uppercase tracking-wider mb-4">
-                            <i data-lucide="sunrise" class="w-4 h-4 text-amber-600"></i>
-                            <span>Buổi Sáng (07h00 – 11h30)</span>
-                        </div>
-                        <div class="relative border-l-2 border-amber-400 ml-3 sm:ml-6 space-y-6 py-1">
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-red border-4 border-amber-200"></span>
-                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
-                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">07h00 – 08h00</span>
-                                    <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Quảng diễn đường phố</h4>
-                                </div>
-                                <p class="text-stone-600 text-sm sm:text-base">
-                                    Xuất phát từ <strong>đường Duy Tân</strong> tiến đến <strong>Tượng đài Hoàng đế Quang Trung – Núi Bân</strong>, mở đầu không khí lễ hội rộn ràng sắc màu văn hóa.
-                                </p>
-                            </div>
-
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-500 border-4 border-amber-100"></span>
-                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
-                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">08h00 – 08h30</span>
-                                    <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Khai mạc chương trình</h4>
-                                </div>
-                                <p class="text-stone-600 text-sm sm:text-base">
-                                    Nghi thức khai mạc Lễ kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân và xuất binh ra Bắc đại phá quân Thanh.
-                                </p>
-                            </div>
-
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-forest border-4 border-emerald-100"></span>
-                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
-                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-emerald-100 text-tayson-forest font-bold text-sm">08h30 – 11h30</span>
-                                    <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Tham quan không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian</h4>
-                                </div>
-                                <p class="text-stone-600 text-sm sm:text-base">
-                                    Nhân dân và du khách tham quan các gian hàng ẩm thực Huế, sản vật địa phương và trải nghiệm 11 hoạt động dân gian tại Núi Bân.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- BUỔI CHIỀU -->
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-500/15 text-sky-900 font-extrabold text-xs uppercase tracking-wider mb-4">
-                            <i data-lucide="sun" class="w-4 h-4 text-sky-600"></i>
-                            <span>Buổi Chiều (14h00 – 17h00)</span>
-                        </div>
-                        <div class="relative border-l-2 border-sky-400 ml-3 sm:ml-6 space-y-6 py-1">
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-600 border-4 border-sky-100"></span>
-                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
-                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-sky-100 text-sky-900 font-bold text-sm">14h00 – 17h00</span>
-                                    <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Biểu diễn cờ người; tham quan, trải nghiệm các trò chơi dân gian</h4>
-                                </div>
-                                <p class="text-stone-600 text-sm sm:text-base">
-                                    Màn đấu trí Cờ người kết hợp biểu diễn võ thuật đẹp mắt cùng tiếng trống hội rộn ràng, song hành với các hoạt động trải nghiệm dân gian xuyên suốt.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- BUỔI TỐI -->
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-tayson-red/15 text-tayson-red font-extrabold text-xs uppercase tracking-wider mb-4">
-                            <i data-lucide="moon-star" class="w-4 h-4 text-tayson-red"></i>
-                            <span>Buổi Tối (19h00 – 21h00)</span>
-                        </div>
-                        <div class="relative border-l-2 border-tayson-red ml-3 sm:ml-6 space-y-6 py-1">
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[10px] top-1.5 w-5 h-5 rounded-full bg-tayson-red ring-4 ring-amber-300"></span>
-                                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-50 to-amber-50 border border-amber-300">
-                                    <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
-                                        <span class="inline-block w-fit px-3 py-1 rounded-lg bg-tayson-red text-white font-bold text-sm">19h00 – 21h00</span>
-                                        <h4 class="font-serif font-extrabold text-lg sm:text-xl text-tayson-red">Chương trình nghệ thuật sử thi – sân khấu hóa “Hoàng đế Quang Trung lên ngôi”</h4>
-                                    </div>
-                                    <p class="text-stone-700 text-sm sm:text-base">
-                                        Chủ đề <strong>“Núi Bân – Hào khí Tây Sơn”</strong>: Đại cảnh sân khấu hóa hoành tráng tái hiện lễ tế cáo trời đất, đăng quang Hoàng đế và khí thế xuất quân thần tốc đại phá quân Thanh.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="overflow-x-auto rounded-2xl border border-amber-200/80">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-tayson-red text-amber-100 text-xs sm:text-sm uppercase tracking-wider">
+                                    <th class="py-3.5 px-4 sm:px-6 font-bold whitespace-nowrap">Thời gian</th>
+                                    <th class="py-3.5 px-4 sm:px-6 font-bold">Nội dung chương trình</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-amber-100 text-sm sm:text-base text-stone-800">
+                                <tr class="hover:bg-amber-50/60 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-tayson-red whitespace-nowrap align-top">07h00 – 08h00</td>
+                                    <td class="py-4 px-4 sm:px-6 font-medium">Quảng diễn đường phố.</td>
+                                </tr>
+                                <tr class="hover:bg-amber-50/60 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-tayson-red whitespace-nowrap align-top">08h00 – 11h30</td>
+                                    <td class="py-4 px-4 sm:px-6 font-medium">Khai mạc chương trình; tham quan không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian.</td>
+                                </tr>
+                                <tr class="hover:bg-amber-50/60 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-tayson-red whitespace-nowrap align-top">14h00 – 17h00</td>
+                                    <td class="py-4 px-4 sm:px-6 font-medium">Biểu diễn cờ người; tham quan không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian.</td>
+                                </tr>
+                                <tr class="bg-gradient-to-r from-red-50/90 to-amber-50/90 hover:from-red-50 hover:to-amber-50 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-extrabold text-tayson-red whitespace-nowrap align-top">19h00 – 21h00</td>
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-stone-900">Chương trình nghệ thuật sử thi – sân khấu hóa Nguyễn Huệ lên ngôi Hoàng đế, chủ đề “Núi Bân – Hào khí Tây Sơn”.</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <!-- DAY 2 CONTENT -->
-                <div id="panel-day2" class="schedule-panel hidden space-y-8">
+                <!-- II. NGÀY 02/01/2027 (THỨ BẢY) -->
+                <div id="panel-day2" class="schedule-panel hidden space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
                         <div>
-                            <h3 class="font-serif font-bold text-2xl text-tayson-red">Ngày 02/01/2027 (Thứ Bảy)</h3>
-                            <p class="text-sm text-stone-600">Lễ dâng hương – Biểu diễn Cờ người – Hội thi trò chơi dân gian 08 cụm thi đua – Văn nghệ Chào năm mới</p>
+                            <h3 class="font-serif font-bold text-2xl text-tayson-red">II. NGÀY 02/01/2027 (THỨ BẢY)</h3>
+                            <p class="text-sm text-stone-600">Lễ dâng hoa, dâng hương – Biểu diễn cờ người – Hội thi trò chơi dân gian – Văn nghệ “Chào năm mới – 2027”</p>
                         </div>
                         <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-                            <i data-lucide="award" class="w-4 h-4"></i> Tri Ân & Hội Thi Cộng Đồng
+                            <i data-lucide="award" class="w-4 h-4"></i> Ngày Thứ Hai
                         </span>
                     </div>
 
-                    <!-- BUỔI SÁNG -->
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-900 font-extrabold text-xs uppercase tracking-wider mb-4">
-                            <i data-lucide="sunrise" class="w-4 h-4 text-amber-600"></i>
-                            <span>Buổi Sáng (07h00 – 11h30)</span>
-                        </div>
-                        <div class="relative border-l-2 border-amber-400 ml-3 sm:ml-6 space-y-6 py-1">
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-red border-4 border-amber-200"></span>
-                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
-                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">07h00 – 08h00</span>
-                                    <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Lễ dâng hoa, dâng hương tưởng niệm Hoàng đế Quang Trung</h4>
-                                </div>
-                                <p class="text-stone-600 text-sm sm:text-base">
-                                    Nghi thức trang trọng bày tỏ lòng thành kính và tri ân công lao to lớn của vị anh hùng dân tộc Quang Trung – Nguyễn Huệ tại Tượng đài Núi Bân.
-                                </p>
-                            </div>
-
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></span>
-                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-1">
-                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-red-100 text-tayson-red font-bold text-sm">08h00 – 11h30</span>
-                                    <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Biểu diễn cờ người; tham quan không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian</h4>
-                                </div>
-                                <p class="text-stone-600 text-sm sm:text-base">
-                                    Trận biểu diễn Cờ người buổi sáng đầy kịch tính cùng chuỗi hoạt động tham quan văn hóa, ẩm thực và trải nghiệm dân gian phục vụ Nhân dân, du khách.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- BUỔI CHIỀU -->
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/15 text-tayson-forest font-extrabold text-xs uppercase tracking-wider mb-4">
-                            <i data-lucide="sun" class="w-4 h-4 text-tayson-forest"></i>
-                            <span>Buổi Chiều (14h00 – 17h00)</span>
-                        </div>
-                        <div class="relative border-l-2 border-emerald-500 ml-3 sm:ml-6 space-y-6 py-1">
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-forest border-4 border-emerald-100"></span>
-                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
-                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-emerald-100 text-tayson-forest font-bold text-sm">14h00 – 17h00</span>
-                                    <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Hội thi trò chơi dân gian giữa 08 đội thuộc 08 cụm thi đua của 24 tổ dân phố</h4>
-                                </div>
-                                <p class="text-stone-600 text-sm sm:text-base mb-3">
-                                    Tranh tài sôi nổi giữa 08 cụm thi đua của 24 tổ dân phố phường An Cựu với 03 nội dung thi đấu đồng đội hấp dẫn, song song hoạt động tham quan và trải nghiệm các trò chơi dân gian dành cho Nhân dân và du khách:
-                                </p>
-                                <div class="grid sm:grid-cols-3 gap-2.5">
-                                    <div class="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-tayson-forest font-bold text-xs sm:text-sm flex items-center gap-2">
-                                        <i data-lucide="flag" class="w-4 h-4 text-tayson-red flex-shrink-0"></i>
-                                        <span>Hành quân thần tốc</span>
-                                    </div>
-                                    <div class="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-tayson-forest font-bold text-xs sm:text-sm flex items-center gap-2">
-                                        <i data-lucide="zap" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
-                                        <span>Nhảy bao bố tiếp sức</span>
-                                    </div>
-                                    <div class="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-tayson-forest font-bold text-xs sm:text-sm flex items-center gap-2">
-                                        <i data-lucide="droplets" class="w-4 h-4 text-sky-600 flex-shrink-0"></i>
-                                        <span>Chuyền nước tiếp sức</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- BUỔI TỐI -->
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-900 font-extrabold text-xs uppercase tracking-wider mb-4">
-                            <i data-lucide="moon-star" class="w-4 h-4 text-amber-600"></i>
-                            <span>Buổi Tối (19h00 – 21h00)</span>
-                        </div>
-                        <div class="relative border-l-2 border-amber-500 ml-3 sm:ml-6 space-y-6 py-1">
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[10px] top-1.5 w-5 h-5 rounded-full bg-amber-500 ring-4 ring-amber-200"></span>
-                                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300">
-                                    <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
-                                        <span class="inline-block w-fit px-3 py-1 rounded-lg bg-amber-600 text-white font-bold text-sm">19h00 – 21h00</span>
-                                        <h4 class="font-serif font-extrabold text-lg sm:text-xl text-amber-900">Chương trình văn nghệ “Chào năm mới – 2027”</h4>
-                                    </div>
-                                    <p class="text-stone-700 text-sm sm:text-base">
-                                        Đêm giao lưu âm nhạc, ca múa nhạc đặc sắc ca ngợi quê hương đất nước, mùa xuân xứ Huế và đón chào năm mới 2027 rộn ràng trên Núi Bân.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="overflow-x-auto rounded-2xl border border-amber-200/80">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-tayson-red text-amber-100 text-xs sm:text-sm uppercase tracking-wider">
+                                    <th class="py-3.5 px-4 sm:px-6 font-bold whitespace-nowrap">Thời gian</th>
+                                    <th class="py-3.5 px-4 sm:px-6 font-bold">Nội dung chương trình</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-amber-100 text-sm sm:text-base text-stone-800">
+                                <tr class="hover:bg-amber-50/60 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-tayson-red whitespace-nowrap align-top">07h00 – 08h00</td>
+                                    <td class="py-4 px-4 sm:px-6 font-medium">Lễ dâng hoa, dâng hương tưởng niệm Hoàng đế Quang Trung.</td>
+                                </tr>
+                                <tr class="hover:bg-amber-50/60 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-tayson-red whitespace-nowrap align-top">08h00 – 11h30</td>
+                                    <td class="py-4 px-4 sm:px-6 font-medium">Biểu diễn cờ người; tham quan không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian.</td>
+                                </tr>
+                                <tr class="hover:bg-amber-50/60 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-tayson-red whitespace-nowrap align-top">14h00 – 17h00</td>
+                                    <td class="py-4 px-4 sm:px-6 font-medium">Hội thi trò chơi dân gian; tham quan không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian.</td>
+                                </tr>
+                                <tr class="bg-gradient-to-r from-amber-50/90 to-orange-50/90 hover:from-amber-50 hover:to-orange-50 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-extrabold text-amber-900 whitespace-nowrap align-top">19h00 – 21h00</td>
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-stone-900">Chương trình văn nghệ “Chào năm mới – 2027”.</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <!-- DAY 3 CONTENT -->
-                <div id="panel-day3" class="schedule-panel hidden space-y-8">
+                <!-- III. NGÀY 03/01/2027 (CHỦ NHẬT) -->
+                <div id="panel-day3" class="schedule-panel hidden space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
                         <div>
-                            <h3 class="font-serif font-bold text-2xl text-tayson-red">Ngày 03/01/2027 (Chủ Nhật)</h3>
-                            <p class="text-sm text-stone-600">Tiếp tục Hội thi trò chơi dân gian – Tổng kết, trao giải và Bế mạc chương trình</p>
+                            <h3 class="font-serif font-bold text-2xl text-tayson-red">III. NGÀY 03/01/2027 (CHỦ NHẬT)</h3>
+                            <p class="text-sm text-stone-600">Hội thi trò chơi dân gian – Tổng kết, trao giải Hội thi và bế mạc</p>
                         </div>
                         <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 text-tayson-forest text-xs font-bold">
-                            <i data-lucide="trophy" class="w-4 h-4"></i> Trao Giải & Bế Mạc
+                            <i data-lucide="trophy" class="w-4 h-4"></i> Tổng Kết & Bế Mạc
                         </span>
                     </div>
 
-                    <!-- BUỔI SÁNG -->
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-900 font-extrabold text-xs uppercase tracking-wider mb-4">
-                            <i data-lucide="sunrise" class="w-4 h-4 text-amber-600"></i>
-                            <span>Buổi Sáng (07h30 – 11h30)</span>
-                        </div>
-                        <div class="relative border-l-2 border-amber-400 ml-3 sm:ml-6 space-y-8 py-1">
-                            <!-- Event 1 -->
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tayson-forest border-4 border-emerald-100"></span>
-                                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
-                                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-emerald-100 text-tayson-forest font-bold text-sm">07h30 – 10h30</span>
-                                    <h4 class="font-serif font-bold text-lg sm:text-xl text-stone-900">Tiếp tục Hội thi trò chơi dân gian & tham quan không gian văn hóa, ẩm thực</h4>
-                                </div>
-                                <p class="text-stone-600 text-sm sm:text-base mb-3">
-                                    Các đội thi tiếp tục tranh tài sôi nổi ở 03 môn thi đấu tập thể giàu tinh thần đoàn kết, kết hợp tham quan không gian văn hóa, ẩm thực và trải nghiệm 11 trò chơi dân gian:
-                                </p>
-                                <div class="grid sm:grid-cols-3 gap-2.5">
-                                    <div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-xs sm:text-sm flex items-center gap-2">
-                                        <i data-lucide="footprints" class="w-4 h-4 text-amber-700 flex-shrink-0"></i>
-                                        <span>Đi guốc tập thể</span>
-                                    </div>
-                                    <div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-xs sm:text-sm flex items-center gap-2">
-                                        <i data-lucide="shield" class="w-4 h-4 text-tayson-red flex-shrink-0"></i>
-                                        <span>Đẩy gậy</span>
-                                    </div>
-                                    <div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-xs sm:text-sm flex items-center gap-2">
-                                        <i data-lucide="users" class="w-4 h-4 text-tayson-forest flex-shrink-0"></i>
-                                        <span>Kéo co</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Event 2 -->
-                            <div class="relative pl-7 sm:pl-9">
-                                <span class="absolute -left-[10px] top-1.5 w-5 h-5 rounded-full bg-tayson-red ring-4 ring-amber-300"></span>
-                                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-50 to-amber-50 border border-amber-300">
-                                    <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
-                                        <span class="inline-block w-fit px-3 py-1 rounded-lg bg-tayson-red text-white font-bold text-sm">10h30 – 11h30</span>
-                                        <h4 class="font-serif font-extrabold text-lg sm:text-xl text-tayson-red">Tổng kết, trao giải Hội thi và bế mạc chương trình</h4>
-                                    </div>
-                                    <p class="text-stone-700 text-sm sm:text-base">
-                                        Tổng kết chuỗi hoạt động kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân, trao giải cho các cụm thi đua xuất sắc và chính thức bế mạc chương trình lúc <strong>11h30</strong>.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="overflow-x-auto rounded-2xl border border-amber-200/80">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-tayson-red text-amber-100 text-xs sm:text-sm uppercase tracking-wider">
+                                    <th class="py-3.5 px-4 sm:px-6 font-bold whitespace-nowrap">Thời gian</th>
+                                    <th class="py-3.5 px-4 sm:px-6 font-bold">Nội dung chương trình</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-amber-100 text-sm sm:text-base text-stone-800">
+                                <tr class="hover:bg-amber-50/60 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-tayson-red whitespace-nowrap align-top">07h00 – 09h00</td>
+                                    <td class="py-4 px-4 sm:px-6 font-medium">Hội thi trò chơi dân gian; tham quan không gian văn hóa, ẩm thực và trải nghiệm các trò chơi dân gian.</td>
+                                </tr>
+                                <tr class="bg-gradient-to-r from-red-50/90 to-amber-50/90 hover:from-red-50 hover:to-amber-50 transition">
+                                    <td class="py-4 px-4 sm:px-6 font-extrabold text-tayson-red whitespace-nowrap align-top">09h00 – 10h00</td>
+                                    <td class="py-4 px-4 sm:px-6 font-bold text-stone-900">Tổng kết, trao giải Hội thi và bế mạc.</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
+                </div>
+
+                <!-- Full 3-Day Summary Note -->
+                <div class="mt-6 pt-5 border-t border-amber-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-stone-700">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="calendar-check" class="w-4 h-4 text-tayson-red flex-shrink-0"></i>
+                        <span><strong>Thời gian tổ chức:</strong> 03 ngày, từ ngày 01/01/2027 đến ngày 03/01/2027.</span>
+                    </div>
+                    <span class="text-xs font-semibold text-tayson-red uppercase tracking-wider">UBND Phường An Cựu • TP. Huế</span>
                 </div>
 
             </div>
@@ -791,7 +666,7 @@
                             <h4 class="font-bold text-xs uppercase tracking-wider text-amber-900">Hoạt động tiêu biểu tại khu vực:</h4>
                             <ul id="zone-highlights" class="text-sm text-stone-700 space-y-1.5 list-disc list-inside">
                                 <li>Check-in cổng chào sử thi Tây Sơn – Quang Trung</li>
-                                <li>Đón đoàn Quảng diễn đường phố từ đường Duy Tân</li>
+                                <li>Đón đoàn Quảng diễn đường phố từ 07h00 ngày 01/01/2027</li>
                                 <li>Trải nghiệm nhịp trống xuất quân đầu năm</li>
                             </ul>
                         </div>
@@ -817,7 +692,7 @@
             <div class="reveal">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                     <div>
-                        <span class="text-tayson-red font-bold text-xs uppercase tracking-widest">Không Gian Trải Nghiệm Xuyên Suốt 03 Ngày (01 – 03/01/2027)</span>
+                        <span class="text-tayson-red font-bold text-xs uppercase tracking-widest">Không Gian Trải Nghiệm Xuyên Suốt 03 Ngày (01/01/2027 – 03/01/2027)</span>
                         <h3 class="font-serif font-extrabold text-2xl sm:text-3xl text-tayson-dark mt-1">
                             11 Hoạt Động Trải Nghiệm Dân Gian & Văn Hóa Tại Núi Bân
                         </h3>
@@ -841,7 +716,7 @@
                             <i data-lucide="sparkles" class="w-5 h-5"></i>
                         </div>
                         <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
-                            Cùng với 11 hoạt động trải nghiệm là <strong>không gian văn hóa, ẩm thực và giao lưu cộng đồng</strong>, tạo điểm đến hấp dẫn cho Nhân dân và du khách trong những ngày đầu năm mới 2027.
+                            Xuyên suốt 3 ngày <strong>01/01/2027 – 03/01/2027</strong> là không gian tham quan văn hóa, ẩm thực, trải nghiệm các trò chơi dân gian và hội thi trò chơi dân gian sôi nổi chào đón Nhân dân và du khách.
                         </p>
                     </div>
                     <span class="px-4 py-2 rounded-xl bg-tayson-red text-amber-100 font-bold text-xs uppercase tracking-wider whitespace-nowrap">
@@ -863,7 +738,7 @@
                     <i data-lucide="swords" class="w-4 h-4"></i> Điểm Nhấn Đặc Sắc Ngày Hội
                 </span>
                 <h2 class="font-serif font-black text-3xl sm:text-5xl text-white mb-4">
-                    CỜ NGƯỜI – ĐẤU TRÍ, SO TÀI, RỘN RÀNG NGÀY HỘI!
+                    BIỂU DIỄN CỜ NGƯỜI – ĐẤU TRÍ, SO TÀI, RỘN RÀNG NGÀY HỘI!
                 </h2>
                 <p class="text-amber-100/90 text-sm sm:text-base leading-relaxed">
                     Trải nghiệm bàn cờ tướng hình người ngay trên trình duyệt: mỗi quân cờ là một võ sĩ – tướng lĩnh hóa thân trên sa bàn (<strong>Tướng, Sĩ, Tượng, Xe, Pháo, Mã, Tốt</strong>), có thể chọn quân và điều khiển nước đi trực tiếp!
@@ -877,8 +752,8 @@
                         I
                     </div>
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Buổi Biểu Diễn Thứ Nhất (Chiều)</span>
-                        <h3 class="font-serif font-bold text-lg sm:text-xl text-white mt-0.5">14h00 – 17h00 • Thứ Sáu, 01/01/2027</h3>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Ngày 01/01/2027 (Thứ Sáu) • Chiều</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-white mt-0.5">14h00 – 17h00 • Biểu diễn cờ người</h3>
                         <p class="text-xs sm:text-sm text-amber-100/80 mt-1 flex items-center gap-1.5">
                             <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
                             <span>Sân Tượng đài Hoàng đế Quang Trung, đường Ngự Bình, P. An Cựu</span>
@@ -891,8 +766,8 @@
                         II
                     </div>
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Buổi Biểu Diễn Thứ Hai (Sáng)</span>
-                        <h3 class="font-serif font-bold text-lg sm:text-xl text-white mt-0.5">08h00 – 11h30 • Thứ Bảy, 02/01/2027</h3>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Ngày 02/01/2027 (Thứ Bảy) • Sáng</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-white mt-0.5">08h00 – 11h30 • Biểu diễn cờ người</h3>
                         <p class="text-xs sm:text-sm text-amber-100/80 mt-1 flex items-center gap-1.5">
                             <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
                             <span>Sân Tượng đài Hoàng đế Quang Trung, đường Ngự Bình, P. An Cựu</span>
@@ -944,7 +819,6 @@
                             <div id="xiangqi-board-wrap" class="relative w-full aspect-[9/10] select-none rounded-lg overflow-hidden border border-amber-950/60 bg-[#F2D69E]">
                                 <!-- SVG Grid Lines -->
                                 <svg viewBox="0 0 900 1000" class="w-full h-full block">
-                                    <!-- Horizontal lines (10 rows, cell = 100, center offset = 50) -->
                                     <g stroke="#5C2D0C" stroke-width="3">
                                         <line x1="50" y1="50" x2="850" y2="50"/>
                                         <line x1="50" y1="150" x2="850" y2="150"/>
@@ -957,7 +831,6 @@
                                         <line x1="50" y1="850" x2="850" y2="850"/>
                                         <line x1="50" y1="950" x2="850" y2="950"/>
                                     </g>
-                                    <!-- Vertical lines top half (cols 0..8) -->
                                     <g stroke="#5C2D0C" stroke-width="3">
                                         <line x1="50" y1="50" x2="50" y2="450"/>
                                         <line x1="150" y1="50" x2="150" y2="450"/>
@@ -969,7 +842,6 @@
                                         <line x1="750" y1="50" x2="750" y2="450"/>
                                         <line x1="850" y1="50" x2="850" y2="450"/>
                                     </g>
-                                    <!-- Vertical lines bottom half -->
                                     <g stroke="#5C2D0C" stroke-width="3">
                                         <line x1="50" y1="550" x2="50" y2="950"/>
                                         <line x1="150" y1="550" x2="150" y2="950"/>
@@ -981,17 +853,14 @@
                                         <line x1="750" y1="550" x2="750" y2="950"/>
                                         <line x1="850" y1="550" x2="850" y2="950"/>
                                     </g>
-                                    <!-- Outer border lines across river -->
                                     <line x1="50" y1="450" x2="50" y2="550" stroke="#5C2D0C" stroke-width="3"/>
                                     <line x1="850" y1="450" x2="850" y2="550" stroke="#5C2D0C" stroke-width="3"/>
-                                    <!-- Palaces diagonals -->
                                     <g stroke="#5C2D0C" stroke-width="2.5">
                                         <line x1="350" y1="50" x2="550" y2="250"/>
                                         <line x1="550" y1="50" x2="350" y2="250"/>
                                         <line x1="350" y1="750" x2="550" y2="950"/>
                                         <line x1="550" y1="750" x2="350" y2="950"/>
                                     </g>
-                                    <!-- River Text -->
                                     <text x="250" y="514" fill="#7C2D12" font-family="Playfair Display, serif" font-weight="bold" font-size="34" text-anchor="middle" opacity="0.75">SÔNG HƯƠNG</text>
                                     <text x="650" y="514" fill="#7C2D12" font-family="Playfair Display, serif" font-weight="bold" font-size="34" text-anchor="middle" opacity="0.75">SÔNG HƯƠNG</text>
                                 </svg>
@@ -1074,17 +943,17 @@
 
                         <div class="my-6 space-y-4 text-sm sm:text-base">
                             <p class="text-center font-medium text-stone-800">
-                                Đến tham dự chuỗi hoạt động <strong>Lễ Kỷ Niệm 238 Năm Nguyễn Huệ Lên Ngôi Hoàng Đế Tại Núi Bân Và Xuất Binh Ra Bắc Đại Phá Quân Thanh</strong> • Chủ đề: <span class="text-tayson-red font-bold">“Núi Bân – Hào khí Tây Sơn”</span>.
+                                Đến tham dự chuỗi hoạt động <strong>Kỷ Niệm 238 Năm Nguyễn Huệ Lên Ngôi Hoàng Đế Và Xuất Binh Ra Bắc Đại Phá Quân Thanh</strong> (từ ngày <strong>01/01/2027</strong> đến ngày <strong>03/01/2027</strong>) • Chủ đề: <span class="text-tayson-red font-bold">“Núi Bân – Hào khí Tây Sơn”</span>.
                             </p>
 
                             <div class="p-4 rounded-2xl bg-white/65 border border-amber-500/40 space-y-3">
                                 <div>
-                                    <h4 class="font-serif font-bold text-tayson-red">✦ Chương trình Nghệ thuật Sử thi – Sân khấu hóa “Hoàng đế Quang Trung lên ngôi”</h4>
-                                    <p class="text-xs sm:text-sm text-stone-700 mt-0.5"><strong>Thời gian:</strong> 19:00 (đón khách từ 18:30), Thứ Sáu ngày 01/01/2027</p>
+                                    <h4 class="font-serif font-bold text-tayson-red">✦ Chương trình Nghệ thuật sử thi – sân khấu hóa Nguyễn Huệ lên ngôi Hoàng đế (“Núi Bân – Hào khí Tây Sơn”)</h4>
+                                    <p class="text-xs sm:text-sm text-stone-700 mt-0.5"><strong>Thời gian:</strong> 19h00 – 21h00, Thứ Sáu ngày 01/01/2027</p>
                                 </div>
                                 <div class="border-t border-amber-300/60 pt-2.5">
-                                    <h4 class="font-serif font-bold text-tayson-red">✦ Lễ Dâng hoa, Dâng hương tưởng niệm Hoàng đế Quang Trung</h4>
-                                    <p class="text-xs sm:text-sm text-stone-700 mt-0.5"><strong>Thời gian:</strong> 07:00 (đón khách từ 06:30), Thứ Bảy ngày 02/01/2027</p>
+                                    <h4 class="font-serif font-bold text-tayson-red">✦ Lễ Dâng hoa, dâng hương tưởng niệm Hoàng đế Quang Trung</h4>
+                                    <p class="text-xs sm:text-sm text-stone-700 mt-0.5"><strong>Thời gian:</strong> 07h00 – 08h00, Thứ Bảy ngày 02/01/2027</p>
                                 </div>
                                 <div class="border-t border-amber-300/60 pt-2.5">
                                     <p class="text-xs sm:text-sm text-stone-800">
@@ -1117,20 +986,20 @@
                             Điểm Hẹn Văn Hóa Đầu Năm 2027
                         </h3>
                         <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                            Suốt 3 ngày từ <strong>01/01 đến 03/01/2027</strong>, không gian Núi Bân – đường Ngự Bình mở cửa chào đón Nhân dân và du khách tham quan miễn phí các khu trưng bày, gian hàng văn hóa – ẩm thực và khu trải nghiệm dân gian.
+                            Thời gian tổ chức: <strong>03 ngày, từ ngày 01/01/2027 đến ngày 03/01/2027</strong> tại không gian Núi Bân – phường An Cựu, TP. Huế.
                         </p>
                         <ul class="space-y-3 text-sm text-stone-700 pt-2 border-t border-stone-100">
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle" class="w-4 h-4 text-tayson-forest mt-0.5 flex-shrink-0"></i>
-                                <span><strong>Quảng diễn đường phố:</strong> 07h00 – 08h00 ngày 01/01/2027 từ đường Duy Tân lên Núi Bân.</span>
+                                <span><strong>01/01/2027:</strong> Quảng diễn đường phố (07h00–08h00); Khai mạc & tham quan, trải nghiệm (08h00–11h30); Biểu diễn cờ người (14h00–17h00); Nghệ thuật sử thi “Núi Bân – Hào khí Tây Sơn” (19h00–21h00).</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle" class="w-4 h-4 text-tayson-red mt-0.5 flex-shrink-0"></i>
-                                <span><strong>Nghệ thuật Sử thi “Hoàng đế Quang Trung lên ngôi”:</strong> 19h00 – 21h00 ngày 01/01/2027.</span>
+                                <span><strong>02/01/2027:</strong> Dâng hoa, dâng hương (07h00–08h00); Biểu diễn cờ người (08h00–11h30); Hội thi trò chơi dân gian (14h00–17h00); Văn nghệ “Chào năm mới – 2027” (19h00–21h00).</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle" class="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0"></i>
-                                <span><strong>Hội thi dân gian 08 cụm thi đua & Bế mạc:</strong> Diễn ra ngày 02–03/01/2027, bế mạc 11h30 ngày 03/01/2027.</span>
+                                <span><strong>03/01/2027:</strong> Hội thi trò chơi dân gian & tham quan, trải nghiệm (07h00–09h00); Tổng kết, trao giải Hội thi và bế mạc (09h00–10h00).</span>
                             </li>
                         </ul>
                     </div>
@@ -1170,7 +1039,7 @@
                 <div>
                     <h4 class="font-serif font-bold text-xl text-amber-300 mb-2">Núi Bân – Hào Khí Tây Sơn</h4>
                     <p class="text-sm text-amber-100/75 leading-relaxed">
-                        Lễ kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế tại Núi Bân và xuất binh ra Bắc đại phá quân Thanh (1789 – 2027). Một vùng đất lịch sử – Một bản hùng ca bất diệt – Một điểm hẹn đầu năm 2027!
+                        Kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế và xuất binh ra Bắc đại phá quân Thanh. Thời gian tổ chức: 03 ngày, từ ngày 01/01/2027 đến ngày 03/01/2027.
                     </p>
                 </div>
 
@@ -1183,7 +1052,7 @@
                         </li>
                         <li class="flex items-start gap-2">
                             <i data-lucide="calendar" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
-                            <span>Thời gian: <strong>Từ 01/01 đến 03/01/2027</strong></span>
+                            <span>Thời gian: <strong>Từ ngày 01/01/2027 đến ngày 03/01/2027</strong></span>
                         </li>
                         <li class="flex items-start gap-2">
                             <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
@@ -1307,7 +1176,7 @@
                     desc: 'Không gian chào đón du khách ngay trục chính tiến lên Núi Bân, tái hiện khí thế hành quân thần tốc của nghĩa quân Tây Sơn với hệ thống cờ phướn rực rỡ, trống trận hào hùng và các thử thách vận động mở màn.',
                     highlights: [
                         'Check-in cổng chào sử thi Tây Sơn – Quang Trung',
-                        'Đón đoàn Quảng diễn đường phố từ đường Duy Tân',
+                        'Đón đoàn Quảng diễn đường phố từ 07h00 ngày 01/01/2027',
                         'Trải nghiệm nhịp trống xuất quân đầu năm'
                     ]
                 },
@@ -1370,11 +1239,11 @@
                     badge: 'HỆ THỐNG 16 GIAN HÀNG LỄ HỘI',
                     badgeClass: 'bg-red-100 text-tayson-red',
                     title: '16 Gian Hàng Văn Hóa & Ẩm Thực (08 Trái – 08 Phải)',
-                    desc: 'Bố trí đối xứng hai bên trục đường tiến lên Tượng đài Quang Trung, tạo nên tuyến phố lễ hội sầm uất phục vụ Nhân dân và du khách suốt 3 ngày 01–03/01/2027.',
+                    desc: 'Bố trí đối xứng hai bên trục đường tiến lên Tượng đài Quang Trung, tạo nên tuyến phố lễ hội sầm uất phục vụ Nhân dân và du khách suốt 3 ngày 01/01/2027 – 03/01/2027.',
                     highlights: [
                         '08 gian hàng bên trái: Thủ công mỹ nghệ, quà lưu niệm Huế',
                         '08 gian hàng bên phải: Ẩm thực dân gian, nước giải khát & OCOP',
-                        'Mở cửa phục vụ xuyên suốt từ ngày 01/01 đến 11h30 ngày 03/01/2027'
+                        'Mở cửa phục vụ xuyên suốt từ ngày 01/01/2027 đến ngày 03/01/2027'
                     ]
                 }
             };
@@ -1874,7 +1743,7 @@
             }
 
             function copyEventInvite() {
-                const inviteText = `TRÂN TRỌNG KÍNH MỜI THAM DỰ LỄ KỶ NIỆM 238 NĂM NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ TẠI NÚI BÂN VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (01/01 - 03/01/2027) tại Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, TP. Huế.`;
+                const inviteText = `TRÂN TRỌNG KÍNH MỜI THAM DỰ CHƯƠNG TRÌNH CÁC HOẠT ĐỘNG KỶ NIỆM 238 NĂM NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (01/01/2027 – 03/01/2027) tại Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, TP. Huế.`;
                 try {
                     const textarea = document.createElement('textarea');
                     textarea.value = inviteText;
