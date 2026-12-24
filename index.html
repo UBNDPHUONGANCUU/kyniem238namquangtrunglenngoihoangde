@@ -152,11 +152,12 @@
                 </a>
 
                 <!-- Desktop Menu -->
-                <nav class="hidden lg:flex items-center space-x-6 xl:space-x-7 text-sm font-medium text-amber-50">
+                <nav class="hidden lg:flex items-center space-x-5 xl:space-x-6 text-sm font-medium text-amber-50">
                     <a href="#lich-su" class="hover:text-amber-400 transition py-2">Dấu Ấn Lịch Sử</a>
                     <a href="#lich-trinh" class="hover:text-amber-400 transition py-2">Lịch Trình 01–03/01</a>
                     <a href="#so-do" class="hover:text-amber-400 transition py-2">Sơ Đồ & Trải Nghiệm</a>
                     <a href="#co-nguoi" class="hover:text-amber-400 transition py-2">Hội Thi Cờ Người</a>
+                    <a href="#thong-cao" class="hover:text-amber-400 transition py-2">Thông Cáo Báo Chí</a>
                     <a href="#giay-moi" class="hover:text-amber-400 transition py-2">Giấy Mời & Chỉ Dẫn</a>
                 </nav>
 
@@ -179,6 +180,7 @@
             <a href="#lich-trinh" class="block px-3.5 py-3 rounded-xl text-amber-100 hover:bg-tayson-red/60 font-medium text-sm">Lịch Trình Lễ Hội (01–03/01/2027)</a>
             <a href="#so-do" class="block px-3.5 py-3 rounded-xl text-amber-100 hover:bg-tayson-red/60 font-medium text-sm">Sơ Đồ 6 Phân Khu & 11 Trải Nghiệm</a>
             <a href="#co-nguoi" class="block px-3.5 py-3 rounded-xl text-amber-100 hover:bg-tayson-red/60 font-medium text-sm">Cờ Người Tương Tác (Đội Xanh vs Đội Đỏ)</a>
+            <a href="#thong-cao" class="block px-3.5 py-3 rounded-xl text-amber-100 hover:bg-tayson-red/60 font-medium text-sm">Thông Cáo Báo Chí</a>
             <a href="#giay-moi" class="block px-3.5 py-3 rounded-xl text-amber-100 hover:bg-tayson-red/60 font-medium text-sm">Giấy Mời Điện Tử & Chỉ Dẫn</a>
             <div class="pt-2">
                 <a href="#co-nguoi" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-amber-500 text-tayson-dark font-bold text-sm shadow">
@@ -936,7 +938,152 @@
         </div>
     </section>
 
-    <!-- ==================== 6. GIẤY MỜI ĐIỆN TỬ & CHỈ DẪN THAM QUAN ==================== -->
+    <!-- ==================== 6. THÔNG CÁO BÁO CHÍ ==================== -->
+    <section id="thong-cao" class="py-14 sm:py-24 bg-tayson-parchment border-y border-amber-200/80 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 reveal">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tayson-red/10 text-tayson-red font-bold text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest mb-3">
+                    <i data-lucide="newspaper" class="w-4 h-4"></i> Tài Liệu Chính Thức Dành Cho Báo Chí
+                </span>
+                <h2 class="font-serif font-extrabold text-2xl sm:text-4xl md:text-[42px] text-tayson-dark leading-tight">
+                    Thông Cáo Báo Chí
+                </h2>
+            </div>
+
+            <!-- Official Press Release Paper Card -->
+            <article class="bg-white rounded-3xl p-5 sm:p-10 md:p-12 imperial-border shadow-2xl reveal">
+                <!-- Document Letterhead -->
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b-2 border-tayson-red/25 text-center sm:text-left">
+                    <div>
+                        <p class="font-bold text-xs sm:text-sm uppercase tracking-wider text-tayson-dark">ỦY BAN NHÂN DÂN PHƯỜNG AN CỰU</p>
+                        <p class="font-bold text-xs sm:text-sm uppercase tracking-wider text-tayson-red mt-0.5">BAN TỔ CHỨC CHƯƠNG TRÌNH</p>
+                        <div class="w-24 h-0.5 bg-amber-500 mx-auto sm:mx-0 mt-2"></div>
+                    </div>
+                    <div class="sm:text-right">
+                        <p class="italic text-xs sm:text-sm text-stone-600">An Cựu, ngày 23 tháng 12 năm 2026</p>
+                        <button type="button" onclick="copyPressRelease()" class="mt-2.5 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-tayson-red hover:bg-tayson-crimson text-amber-100 font-bold text-xs shadow transition touch-action-btn">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Sao chép thông cáo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Press Release Title -->
+                <div class="text-center my-6 sm:my-8 space-y-2">
+                    <h3 class="font-serif font-black text-2xl sm:text-3xl md:text-4xl text-tayson-red tracking-wide">
+                        THÔNG CÁO BÁO CHÍ
+                    </h3>
+                    <p class="font-serif font-bold text-base sm:text-xl text-tayson-dark leading-snug max-w-3xl mx-auto">
+                        Chương trình kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế<br class="hidden sm:block"> và xuất binh ra Bắc đại phá quân Thanh
+                    </p>
+                    <p class="inline-block px-4 py-1 rounded-full bg-amber-100/80 text-amber-900 font-bold text-xs sm:text-sm border border-amber-300/70">
+                        Chủ đề: “Núi Bân – Hào khí Tây Sơn”
+                    </p>
+                </div>
+
+                <!-- Press Release Body -->
+                <div id="press-release-body" class="space-y-5 sm:space-y-6 text-stone-800 text-sm sm:text-base leading-relaxed text-justify">
+                    <p>
+                        Từ ngày <strong>01 đến ngày 03/01/2027</strong>, UBND phường An Cựu tổ chức Chương trình kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế và xuất binh ra Bắc đại phá quân Thanh, với chủ đề <strong>“Núi Bân – Hào khí Tây Sơn”</strong>, tại Khu Tượng đài Hoàng đế Quang Trung, đường Ngự Bình, phường An Cựu, thành phố Huế.
+                    </p>
+                    <p>
+                        Núi Bân là địa danh ghi dấu sự kiện Nguyễn Huệ lên ngôi Hoàng đế, lấy niên hiệu Quang Trung, trước khi thống lĩnh đại quân tiến ra Bắc, làm nên chiến thắng Ngọc Hồi - Đống Đa mùa Xuân Kỷ Dậu 1789. Chương trình nhằm tri ân công lao của Anh hùng dân tộc - Hoàng đế Quang Trung, giáo dục truyền thống yêu nước, khơi dậy niềm tự hào dân tộc và phát huy giá trị di sản gắn với phát triển văn hóa, du lịch của địa phương.
+                    </p>
+
+                    <!-- 1. Các hoạt động nổi bật -->
+                    <div class="pt-2 space-y-3">
+                        <h4 class="font-serif font-bold text-lg sm:text-xl text-tayson-red flex items-center gap-2 text-left">
+                            <span class="w-7 h-7 rounded-lg bg-tayson-red text-amber-100 inline-flex items-center justify-center text-sm font-sans font-bold flex-shrink-0">1</span>
+                            <span>Các hoạt động nổi bật</span>
+                        </h4>
+                        <div class="space-y-3 pl-0 sm:pl-9">
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-tayson-paper border border-amber-200/80">
+                                <p><strong>Quảng diễn đường phố:</strong> Diễn ra lúc 07 giờ 00 ngày 01/01/2027, xuất phát từ Trường Đại học Ngoại ngữ, Đại học Huế (số 57 đường Nguyễn Khoa Chiêm), qua đường Nguyễn Khoa Chiêm, đường Ngự Bình và kết thúc tại Tượng đài Hoàng đế Quang Trung. Hoạt động mang đến sắc màu văn hóa đa dạng, lan tỏa tinh thần đoàn kết và niềm tự hào dân tộc. Khai mạc chương trình lúc 08 giờ 00 cùng ngày.</p>
+                            </div>
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-tayson-paper border border-amber-200/80">
+                                <p><strong>Chương trình nghệ thuật sử thi - sân khấu hóa “Nguyễn Huệ lên ngôi Hoàng đế”:</strong> Diễn ra lúc 19 giờ 00 ngày 01/01/2027, là điểm nhấn của chuỗi hoạt động. Thông qua âm nhạc, múa, võ thuật, đại cảnh sân khấu và hiệu ứng âm thanh, ánh sáng, chương trình tái hiện sự kiện đăng quang tại Núi Bân, cuộc hành quân thần tốc và chiến thắng mùa Xuân Kỷ Dậu.</p>
+                            </div>
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-tayson-paper border border-amber-200/80">
+                                <p><strong>Lễ dâng hoa, dâng hương tưởng niệm Hoàng đế Quang Trung:</strong> Tổ chức vào sáng ngày 02/01/2027, thể hiện đạo lý uống nước nhớ nguồn và lòng biết ơn đối với công lao của các bậc tiền nhân.</p>
+                            </div>
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-tayson-paper border border-amber-200/80">
+                                <p><strong>Thi đấu và biểu diễn cờ người:</strong> Tổ chức vào chiều ngày 01/01/2027 và sáng ngày 02/01/2027, kết hợp tranh tài cờ tướng với nghệ thuật trình diễn truyền thống.</p>
+                            </div>
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-tayson-paper border border-amber-200/80">
+                                <p><strong>Hội thi trò chơi dân gian:</strong> Diễn ra chiều ngày 02/01/2027 và sáng ngày 03/01/2027, với sự tham gia của 08 đội thuộc 08 cụm thi đua của 24 tổ dân phố. Các phần thi gồm hành quân thần tốc, nhảy bao bố tiếp sức, chuyền nước tiếp sức, đi guốc tập thể, đẩy gậy và kéo co.</p>
+                            </div>
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-tayson-paper border border-amber-200/80">
+                                <p><strong>Không gian văn hóa và trải nghiệm:</strong> Duy trì xuyên suốt ba ngày (01/01/2027 - 03/01/2027), gồm giới thiệu sản phẩm nghề truyền thống, ẩm thực, trải nghiệm làm nón, in tranh, ghép tranh, làm hoa, chụp ảnh trang phục, cờ tướng nhỏ, cầu thăng bằng, ném vòng, Thần công Ngọc Hồi, bịt mắt đánh trống và phi tiêu. Các hoạt động tạo điều kiện để nhân dân và du khách trực tiếp tham gia, khám phá và cảm nhận bản sắc văn hóa.</p>
+                            </div>
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-tayson-paper border border-amber-200/80">
+                                <p><strong>Chương trình nghệ thuật “Chào năm mới 2027”:</strong> Diễn ra lúc 19 giờ 00 ngày 02/01/2027, mang đến không khí vui tươi, sôi động, tạo không gian giao lưu văn hóa, nghệ thuật và gắn kết cộng đồng trong những ngày đầu năm mới.</p>
+                            </div>
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-tayson-paper border border-amber-200/80">
+                                <p><strong>Tổng kết, trao giải và bế mạc:</strong> Tổ chức vào sáng ngày 03/01/2027, ghi nhận những đóng góp của các lực lượng tham gia và kết quả các hoạt động hội thi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Công tác chuẩn bị -->
+                    <div class="pt-2 space-y-3">
+                        <h4 class="font-serif font-bold text-lg sm:text-xl text-tayson-red flex items-center gap-2 text-left">
+                            <span class="w-7 h-7 rounded-lg bg-tayson-red text-amber-100 inline-flex items-center justify-center text-sm font-sans font-bold flex-shrink-0">2</span>
+                            <span>Công tác chuẩn bị và sự tham gia của cộng đồng</span>
+                        </h4>
+                        <div class="space-y-3 pl-0 sm:pl-9">
+                            <p>
+                                UBND phường An Cựu đang tập trung hoàn thiện kịch bản, tham vấn chuyên môn về lịch sử và văn hóa, tổ chức tập luyện cho nghệ sĩ, diễn viên và các lực lượng tham gia; chỉnh trang cảnh quan, bố trí không gian trải nghiệm, chuẩn bị các điều kiện phục vụ nhân dân và du khách. Công tác bảo đảm an ninh trật tự, an toàn giao thông, phòng cháy, chữa cháy, y tế, an toàn thực phẩm, vệ sinh môi trường và ứng phó thời tiết bất lợi được chú trọng.
+                            </p>
+                            <p>
+                                Chương trình hướng đến sự tham gia rộng rãi của Mặt trận Tổ quốc, các đoàn thể, lực lượng vũ trang, tổ dân phố, nghệ nhân và nhân dân, để cộng đồng trở thành chủ thể trong gìn giữ và phát huy các giá trị lịch sử, văn hóa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Định hướng phát huy giá trị di sản -->
+                    <div class="pt-2 space-y-3">
+                        <h4 class="font-serif font-bold text-lg sm:text-xl text-tayson-red flex items-center gap-2 text-left">
+                            <span class="w-7 h-7 rounded-lg bg-tayson-red text-amber-100 inline-flex items-center justify-center text-sm font-sans font-bold flex-shrink-0">3</span>
+                            <span>Định hướng phát huy giá trị di sản</span>
+                        </h4>
+                        <div class="space-y-3 pl-0 sm:pl-9">
+                            <p>
+                                UBND phường An Cựu kiến nghị UBND thành phố đưa chương trình “Núi Bân - Hào khí Tây Sơn” trở thành sự kiện thường niên trong chuỗi hoạt động Festival Huế, phù hợp với định hướng của Đề án “Tổ chức Festival Huế và các sự kiện văn hóa, thể thao có quy mô quốc gia, quốc tế tại thành phố Huế đến năm 2030”. Qua đó, từng bước xây dựng Núi Bân trở thành điểm đến văn hóa, lịch sử đặc sắc; phát huy giá trị di sản gắn với phát triển du lịch, giáo dục truyền thống yêu nước, khơi dậy niềm tự hào dân tộc và góp phần làm phong phú các hoạt động Festival Huế.
+                            </p>
+                            <p class="italic text-stone-700">
+                                Ban Tổ chức trân trọng kính mời các cơ quan báo chí đồng hành thông tin, quảng bá chương trình; kính mời nhân dân và du khách đến tham quan, trải nghiệm trong những ngày đầu năm mới 2027.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Press Contact & Signature -->
+                <div class="mt-8 pt-6 border-t-2 border-amber-300/70 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-300/80 space-y-1">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-tayson-red flex items-center gap-1.5">
+                            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                            <span>Thông tin liên hệ báo chí</span>
+                        </p>
+                        <p class="font-bold text-sm sm:text-base text-tayson-dark">Bà Nguyễn Thị Mỹ Linh</p>
+                        <p class="text-xs sm:text-sm text-stone-700">Trưởng phòng Văn hóa - Xã hội phường An Cựu</p>
+                        <a href="tel:0934868277" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-tayson-red hover:text-tayson-crimson pt-1">
+                            <span>Điện thoại: 0934 868 277</span>
+                        </a>
+                    </div>
+
+                    <div class="text-center sm:text-right flex-shrink-0">
+                        <p class="font-serif font-extrabold text-sm sm:text-base uppercase tracking-wider text-tayson-dark">
+                            BAN TỔ CHỨC CHƯƠNG TRÌNH
+                        </p>
+                        <p class="text-xs text-stone-500 mt-1">UBND Phường An Cựu • TP. Huế</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== 7. GIẤY MỜI ĐIỆN TỬ & CHỈ DẪN THAM QUAN ==================== -->
     <section id="giay-moi" class="py-14 sm:py-24 dong-son-bg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -1098,7 +1245,7 @@
 
     <!-- ==================== MOBILE BOTTOM QUICK BAR ==================== -->
     <nav aria-label="Điều hướng nhanh trên điện thoại" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-tayson-dark/95 backdrop-blur-md border-t border-amber-500/35 shadow-[0_-6px_20px_rgba(0,0,0,0.35)]">
-        <div class="grid grid-cols-4 text-[11px] font-semibold text-amber-100">
+        <div class="grid grid-cols-5 text-[10px] font-semibold text-amber-100">
             <a href="#lich-trinh" class="flex flex-col items-center justify-center py-2.5 gap-1 hover:text-amber-300 active:bg-tayson-red/50 touch-action-btn">
                 <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
                 <span>Lịch trình</span>
@@ -1110,6 +1257,10 @@
             <a href="#co-nguoi" class="flex flex-col items-center justify-center py-2.5 gap-1 hover:text-amber-300 active:bg-tayson-red/50 touch-action-btn">
                 <i data-lucide="swords" class="w-4 h-4 text-amber-400"></i>
                 <span>Cờ người</span>
+            </a>
+            <a href="#thong-cao" class="flex flex-col items-center justify-center py-2.5 gap-1 hover:text-amber-300 active:bg-tayson-red/50 touch-action-btn">
+                <i data-lucide="newspaper" class="w-4 h-4 text-amber-400"></i>
+                <span>Thông cáo</span>
             </a>
             <a href="#giay-moi" class="flex flex-col items-center justify-center py-2.5 gap-1 hover:text-amber-300 active:bg-tayson-red/50 touch-action-btn">
                 <i data-lucide="mail-open" class="w-4 h-4 text-amber-400"></i>
@@ -1770,7 +1921,7 @@
 
             renderChessBoard();
 
-            // 7. Custom Modal Helpers & Copy Invite
+            // 7. Custom Modal Helpers, Copy Invite & Copy Press Release
             function showModal(title, message) {
                 document.getElementById('modal-title').textContent = title;
                 document.getElementById('modal-message').textContent = message;
@@ -1795,12 +1946,10 @@
                 }
             });
 
-            function copyEventInvite() {
-                const inviteText = `TRÂN TRỌNG KÍNH MỜI THAM DỰ CHƯƠNG TRÌNH CÁC HOẠT ĐỘNG KỶ NIỆM 238 NĂM NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (01/01/2027 – 03/01/2027) tại Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, TP. Huế.`;
-
+            function copyTextToClipboard(text, title, message) {
                 const fallbackCopy = () => {
                     const textarea = document.createElement('textarea');
-                    textarea.value = inviteText;
+                    textarea.value = text;
                     textarea.setAttribute('readonly', '');
                     textarea.style.position = 'fixed';
                     textarea.style.opacity = '0';
@@ -1811,16 +1960,33 @@
                 };
 
                 if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-                    navigator.clipboard.writeText(inviteText).catch(() => {
+                    navigator.clipboard.writeText(text).catch(() => {
                         try { fallbackCopy(); } catch (e) {}
                     });
                 } else {
                     try { fallbackCopy(); } catch (e) {}
                 }
 
-                showModal(
+                showModal(title, message);
+            }
+
+            function copyEventInvite() {
+                const inviteText = `TRÂN TRỌNG KÍNH MỜI THAM DỰ CHƯƠNG TRÌNH CÁC HOẠT ĐỘNG KỶ NIỆM 238 NĂM NGUYỄN HUỆ LÊN NGÔI HOÀNG ĐẾ VÀ XUẤT BINH RA BẮC ĐẠI PHÁ QUÂN THANH (01/01/2027 – 03/01/2027) tại Tượng đài Hoàng đế Quang Trung – Núi Bân, đường Ngự Bình, phường An Cựu, TP. Huế.`;
+                copyTextToClipboard(
+                    inviteText,
                     'Đã Sao Chép Giấy Mời!',
                     'Nội dung Giấy mời điện tử đã được sao chép vào bộ nhớ tạm. Bạn có thể dán để chia sẻ ngay với gia đình và bạn bè!'
+                );
+            }
+
+            function copyPressRelease() {
+                const prBody = document.getElementById('press-release-body');
+                const bodyText = prBody ? prBody.innerText.replace(/\n{3,}/g, '\n\n').trim() : '';
+                const fullText = `ỦY BAN NHÂN DÂN PHƯỜNG AN CỰU\nBAN TỔ CHỨC CHƯƠNG TRÌNH\nAn Cựu, ngày 23 tháng 12 năm 2026\n\nTHÔNG CÁO BÁO CHÍ\nChương trình kỷ niệm 238 năm Nguyễn Huệ lên ngôi Hoàng đế và xuất binh ra Bắc đại phá quân Thanh\nChủ đề: “Núi Bân – Hào khí Tây Sơn”\n\n${bodyText}\n\nThông tin liên hệ báo chí: Bà Nguyễn Thị Mỹ Linh - Trưởng phòng Văn hóa - Xã hội phường An Cựu. Điện thoại: 0934 868 277.\nBAN TỔ CHỨC CHƯƠNG TRÌNH`;
+                copyTextToClipboard(
+                    fullText,
+                    'Đã Sao Chép Thông Cáo Báo Chí!',
+                    'Toàn văn Thông cáo báo chí ngày 23/12/2026 đã được sao chép vào bộ nhớ tạm để gửi cơ quan báo chí hoặc đăng tải.'
                 );
             }
 
